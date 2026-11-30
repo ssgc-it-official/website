@@ -12,8 +12,8 @@
                 <div class="row">
                     <div class="col-2">&nbsp;</div>
                     <div class="col-8 d-flex flex-column bg-primary py-5 rounded-3 shadow-lg text-white px-5 lh-lg">
-                        <div class="text-center">
-                            <h5 class="text-white">{{ $heading }}</h5>
+                        <div class="text-center py-2">
+{{--                            <h5 class="text-white">{{ $heading }}</h5>--}}
                         </div>
                         <div>
                             <a href="{{ $href }}" download>

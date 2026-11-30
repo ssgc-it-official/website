@@ -33,5 +33,7 @@ class DatabaseSeeder extends Seeder
         $this->call(BlacklistedFirmsTableSeeder::class);
         $this->call(MediaTableSeeder::class);
         $this->call(FinancialReportsTableSeeder::class);
+        $this->call(DocumentSectionsTableSeeder::class);
+        $this->call(CompanyOfficesTableSeeder::class);
     }
 }

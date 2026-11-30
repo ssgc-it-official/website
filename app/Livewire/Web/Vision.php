@@ -16,7 +16,7 @@ class Vision extends Component
     {
         $navItems = MenuItem::activeTree();
 
-        $title = 'Vison';
+        $title = 'Vison & Mission';
 
         return view('livewire.web.vision')
             ->layout('layouts.template-1', compact('navItems', 'title'));
