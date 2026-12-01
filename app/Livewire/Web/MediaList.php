@@ -24,6 +24,13 @@ class MediaList extends Component
 
     public function render()
     {
+        if ($this->category->slug === 'advertisements') {
+            return view('livewire.web.media-list', [
+                'posts'  => null,
+                'images' => $this->category->galleryImagesQuery()->paginate(12),
+            ]);
+        }
+
         $posts = MediaPost::with('media')
             ->where('category_id', $this->category->id)
             ->where('is_active', true)
