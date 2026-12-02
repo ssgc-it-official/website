@@ -55215,3 +55215,20 @@ ul.mega-menu-item.parent-nav {
 .button-1:hover {
     background-color: var(--primary-300);
 }
+
+.input-blue {
+    color: var(--color-heading-1);
+    background-color: var(--color-info);
+    border-radius:7px !important;
+}
+
+.input-orange {
+    color: var(--color-heading-1);
+    background-color: var(--primary-500);
+    border-radius:7px !important;
+}
+
+.input-orange:hover {
+    color: white;
+    background-color: var(--primary-700);
+}

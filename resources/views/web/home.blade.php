@@ -904,8 +904,8 @@
     </div>
 
 
-    <div class="mouse-cursor cursor-outer"></div>
-    <div class="mouse-cursor cursor-inner"></div>
+{{--    <div class="mouse-cursor cursor-outer"></div>--}}
+{{--    <div class="mouse-cursor cursor-inner"></div>--}}
 
     <div id="anywhere-home" class="">
     </div>

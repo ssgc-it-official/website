@@ -28,6 +28,7 @@
     <!-- fontawesome css -->
     <link rel="preload" href="{{ asset('assets/css/plugins/fontawesome.css') }}" as="style" onload="this.rel='stylesheet'">
     <link rel="preload" href="{{ asset('assets/css/plugins/swiper.css') }}" as="style" onload="this.rel='stylesheet'">
+
     <!-- <link rel="preload" href="{{ asset('assets/css/plugins/aos.css') }}" as="style" onload="this.rel='stylesheet'"> -->
     <link rel="preload" href="{{ asset('assets/css/plugins/unicons.css') }}" as="style" onload="this.rel='stylesheet'">
     <link rel="preload" href="{{ asset('assets/css/plugins/metismenu.css') }}" as="style" onload="this.rel='stylesheet'">
@@ -35,6 +36,7 @@
     <link rel="preload" href="{{ asset('assets/css/plugins/hover-revel.css') }}" as="style" onload="this.rel='stylesheet'">
     <link rel="preload" href="{{ asset('assets/css/plugins/timepickers.min.css') }}" as="style" onload="this.rel='stylesheet'">
     <link rel="preload" href="{{ asset('assets/css/plugins/odometer.css') }}" as="style" onload="this.rel='stylesheet'">
+
     <!-- bootstrap css -->
     <link rel="preload" href="{{ asset('assets/css/vendor/bootstrap.min.css') }}" as="style" onload="this.rel='stylesheet'">
     <link rel="preload" as="image" href="{{ asset('assets/images/about/about-banner-1.webp') }}">

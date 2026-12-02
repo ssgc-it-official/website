@@ -464,8 +464,8 @@
 </div>
 
 
-<div class="mouse-cursor cursor-outer"></div>
-<div class="mouse-cursor cursor-inner"></div>
+{{--<div class="mouse-cursor cursor-outer"></div>--}}
+{{--<div class="mouse-cursor cursor-inner"></div>--}}
 
 
 <!-- cart area start -->
@@ -477,8 +477,9 @@
     <div class="product-area">
         <div class="product-item">
             <div class="product-detail">
-                <a href="shop-details.html" class="product-thumb"><img src="{{ asset('assets/images/slider/image1.webp') }}"
-                                                                       alt="product-thumb"></a>
+                <a href="shop-details.html" class="product-thumb"><img
+                        src="{{ asset('assets/images/slider/image1.webp') }}"
+                        alt="product-thumb"></a>
                 <div class="item-wrapper">
                     <a href="shop-details.html"><span class="product-name">Concrete Mixer Pro</span></a>
                     <div class="item-wrapper">
@@ -501,8 +502,9 @@
 
         <div class="product-item">
             <div class="product-detail">
-                <a href="shop-details.html" class="product-thumb"><img src="{{ asset('assets/images/slider/image2.webp') }}"
-                                                                       alt="product-thumb"></a>
+                <a href="shop-details.html" class="product-thumb"><img
+                        src="{{ asset('assets/images/slider/image2.webp') }}"
+                        alt="product-thumb"></a>
                 <div class="item-wrapper">
                     <a href="shop-details.html"><span class="product-name">Heavy Duty Drill 1700W</span></a>
                     <div class="item-wrapper">
@@ -525,8 +527,9 @@
 
         <div class="product-item last-child">
             <div class="product-detail">
-                <a href="shop-details.html" class="product-thumb"><img src="{{ asset('assets/images/slider/image5.webp') }}"
-                                                                       alt="product-thumb"></a>
+                <a href="shop-details.html" class="product-thumb"><img
+                        src="{{ asset('assets/images/slider/image5.webp') }}"
+                        alt="product-thumb"></a>
                 <div class="item-wrapper">
                     <a href="shop-details.html"><span class="product-name">Steel Beam Cutter 10KW</span></a>
                     <div class="item-wrapper">
@@ -549,8 +552,9 @@
 
         <div class="product-item">
             <div class="product-detail">
-                <a href="shop-details.html" class="product-thumb"><img src="{{ asset('assets/images/slider/image1.webp') }}"
-                                                                       alt="product-thumb"></a>
+                <a href="shop-details.html" class="product-thumb"><img
+                        src="{{ asset('assets/images/slider/image1.webp') }}"
+                        alt="product-thumb"></a>
                 <div class="item-wrapper">
                     <a href="shop-details.html"><span class="product-name">Concrete Mixer Pro</span></a>
                     <div class="item-wrapper">
@@ -656,7 +660,8 @@
                 <div class="tmp-grid-layout lg-col-3 md-col-2">
                     <div class="feature-post-item style-small d-flex align-items-center hover-image-rotate item-grid ">
                         <a href="service-details.html" class="img-style">
-                            <img src="{{ asset('assets/images/blog/feature-item-small-1.webp') }}" decoding="async" loading="lazy"
+                            <img src="{{ asset('assets/images/blog/feature-item-small-1.webp') }}" decoding="async"
+                                 loading="lazy"
                                  width="123" height="92" alt="feature">
                         </a>
                         <div class="content">
@@ -673,7 +678,8 @@
 
                     <div class="feature-post-item style-small d-flex align-items-center hover-image-rotate item-grid ">
                         <a href="service-details.html" class="img-style">
-                            <img src="{{ asset('assets/images/blog/feature-item-small-2.webp') }}" decoding="async" loading="lazy"
+                            <img src="{{ asset('assets/images/blog/feature-item-small-2.webp') }}" decoding="async"
+                                 loading="lazy"
                                  width="123" height="92" alt="feature">
                         </a>
                         <div class="content">
@@ -690,7 +696,8 @@
 
                     <div class="feature-post-item style-small d-flex align-items-center hover-image-rotate item-grid ">
                         <a href="service-details.html" class="img-style">
-                            <img src="{{ asset('assets/images/blog/feature-item-small-3.webp') }}" decoding="async" loading="lazy"
+                            <img src="{{ asset('assets/images/blog/feature-item-small-3.webp') }}" decoding="async"
+                                 loading="lazy"
                                  width="123" height="92" alt="feature">
                         </a>
                         <div class="content">
@@ -707,7 +714,8 @@
 
                     <div class="feature-post-item style-small d-flex align-items-center hover-image-rotate item-grid ">
                         <a href="service-details.html" class="img-style">
-                            <img src="{{ asset('assets/images/blog/feature-item-small-4.webp') }}" decoding="async" loading="lazy"
+                            <img src="{{ asset('assets/images/blog/feature-item-small-4.webp') }}" decoding="async"
+                                 loading="lazy"
                                  width="123" height="92" alt="feature">
                         </a>
                         <div class="content">
@@ -724,7 +732,8 @@
 
                     <div class="feature-post-item style-small d-flex align-items-center hover-image-rotate item-grid ">
                         <a href="service-details.html" class="img-style">
-                            <img src="{{ asset('assets/images/blog/feature-item-small-5.webp') }}" decoding="async" loading="lazy"
+                            <img src="{{ asset('assets/images/blog/feature-item-small-5.webp') }}" decoding="async"
+                                 loading="lazy"
                                  width="123" height="92" alt="feature">
                         </a>
                         <div class="content">
@@ -741,7 +750,8 @@
 
                     <div class="feature-post-item style-small d-flex align-items-center hover-image-rotate item-grid ">
                         <a href="service-details.html" class="img-style">
-                            <img src="{{ asset('assets/images/blog/feature-item-small-6.webp') }}" decoding="async" loading="lazy"
+                            <img src="{{ asset('assets/images/blog/feature-item-small-6.webp') }}" decoding="async"
+                                 loading="lazy"
                                  width="123" height="92" alt="feature">
                         </a>
                         <div class="content">
@@ -812,6 +822,7 @@
 
 <!-- header style two End -->
 
+<x-flame-pointer/>
 
 </body>
 

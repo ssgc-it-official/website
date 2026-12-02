@@ -98,5 +98,7 @@
 
 <!-- Header Style Two End -->
 
+<x-flame-pointer/>
+
 </body>
 </html>
