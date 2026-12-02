@@ -1,57 +1,636 @@
 @extends('layouts.homepage')
+
+@section('title', 'Sui Southern Gas Company Limited | Natural gas for Sindh and Balochistan')
+
 @section('content')
-<!-- Header Start -->
-<div class="loader-wrapper">
-    <div class="loader">
-    </div>
+
+<!-- Loader -->
+<div class="loader-wrapper" aria-hidden="true">
+    <div class="loader"></div>
     <div class="loader-section section-left"></div>
     <div class="loader-section section-right"></div>
 </div>
 
-<!-- header srea start -->
+<!-- Header Start -->
 <header class="header-one header-four header--sticky header-sticky-smooth">
-    <!-- header top -->
+
+    <!-- Header top -->
     <div class="header-top overflow-visible">
         <div class="container-header">
             <div class="row">
                 <div class="col-lg-12">
                     <div class="header-top-wrapper">
-                        <!-- left area header top -->
+
                         <div class="left">
-                            <!-- single map area -->
                             <div class="single-component info-con">
-                                <div class="icon">
-                                    <i class="fal fa-clock"></i>
-                                </div>
-                                <div class="info">
-                                    <span>Sun - Fri (9:00 - 5:00)</span>
-                                </div>
+                                <div class="icon"><i class="fal fa-clock"></i></div>
+                                <div class="info"><span>Sun – Fri, 9:00 am – 5:00 pm</span></div>
                             </div>
-                            <!-- single map area -->
-                            <!-- single map area -->
+
                             <div class="single-component info-con">
-                                <div class="icon">
-                                    <i class="fal fa-phone"></i>
-                                </div>
-                                <div class="info">
-                                    <span><a href="call-to_00449922299.html">1199</a></span>
-                                </div>
+                                <div class="icon"><i class="fal fa-phone"></i></div>
+                                <div class="info"><span><a href="tel:1199">Helpline 1199</a></span></div>
                             </div>
-                            <!-- single map area -->
-                            <!-- single map area -->
+
                             <div class="single-component info-con">
-                                <div class="icon">
-                                    <i class="fal fa-map-marker-alt"></i>
-                                </div>
-                                <div class="info">
-                                    <span>ST-4/B, Sir Shah Suleman Road</span>
-                                </div>
+                                <div class="icon"><i class="fal fa-map-marker-alt"></i></div>
+                                <div class="info"><span>ST-4/B, Sir Shah Suleman Road</span></div>
                             </div>
-                            <!-- single map area -->
                         </div>
-                        <!-- right area strat -->
+
                         <div class="right">
+                            {{-- Replace with SSGC's official accounts --}}
                             <ul class="social-wrapper-1 hover-bg-white">
+                                <li class="single"><a target="_blank" rel="noopener noreferrer"
+                                        href="https://www.facebook.com/" aria-label="Facebook"><i
+                                            class="fab fa-facebook-f"></i></a></li>
+                                <li class="single"><a target="_blank" rel="noopener noreferrer" href="https://x.com/"
+                                        aria-label="X"><i class="fab fa-twitter"></i></a></li>
+                                <li class="single"><a target="_blank" rel="noopener noreferrer"
+                                        href="https://www.instagram.com/" aria-label="Instagram"><i
+                                            class="fab fa-instagram"></i></a></li>
+                            </ul>
+
+                            <div class="header-info ml--10">
+                                <ul class="tmp-dropdown-menu switcher-language">
+                                    <li class="has-child-menu">
+                                        <a href="#">
+                                            <span class="menu-item">English</span>
+                                            <i class="right-icon fa-solid fa-chevron-down"></i>
+                                        </a>
+                                        <ul class="sub-menu">
+                                            <li>
+                                                <a href="#" lang="ur" hreflang="ur"><span
+                                                        class="menu-item">اردو</span></a>
+                                            </li>
+                                        </ul>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header main -->
+    <div class="header-main header-main-2">
+        <div class="container-3">
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="header-mid-one-wrapper wrapper-two">
+
+                        <div class="logo-area">
+                            <a href="{{ route('home') }}">
+                                <img src="{{ asset('assets/images/logo/02-main.svg') }}"
+                                    alt="Sui Southern Gas Company – home">
+                            </a>
+                        </div>
+
+                        <nav class="nav-area" aria-label="Main">
+                            <ul class="mainmenu">
+                                @foreach ($navItems as $item)
+                                @include('partials.navbar-item', ['item' => $item])
+                                @endforeach
+                            </ul>
+                        </nav>
+
+                        <div class="header-right">
+                            <div class="cart-search-area">
+                                <a class="search-btn hover-bg-light" href="#canvasSearch" data-bs-toggle="offcanvas"
+                                    aria-label="Search">
+                                    <img src="{{ asset('assets/images/shop/search.svg') }}" alt="">
+                                </a>
+                                <div class="dot-btn hover-bg-light">
+                                    <span class="offcanvas-trigger">
+                                        <span class="offcanvas-bars"><span></span><span></span><span></span></span>
+                                    </span>
+                                </div>
+                            </div>
+
+                            <div class="single-component">
+                                <a href="{{ route('login') }}" wire:navigate
+                                    class="tmp-btn btn-primary button-flip btn-sm">
+                                    <span data-text="Customer login">Customer login</span>
+                                </a>
+                                <div class="menu-area d-block" id="menu-btn">
+                                    <div class="icon">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="16"
+                                            viewBox="0 0 18 16" fill="none" role="img" aria-label="Open menu">
+                                            <rect width="18" height="2" fill="#0C0A0A"></rect>
+                                            <rect y="7" width="18" height="2" fill="#0C0A0A"></rect>
+                                            <rect y="14" width="18" height="2" fill="#0C0A0A"></rect>
+                                        </svg>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+<!-- Header End -->
+
+<!-- Hero slider -->
+@php
+// 'image' is optional: null keeps the theme's CSS background for that slide class.
+$slides = [
+[
+'class' => '', 'image' => null,
+'badge' => 'Since 1954', 'tagline' => 'Powering Southern Pakistan',
+'title' => 'Sui Southern Gas Company Limited',
+'text' => 'Pakistan’s leading integrated gas company, delivering safe and reliable natural gas to homes, industries and
+businesses across Sindh and Balochistan.',
+'helpline' => true,
+'buttons' => [
+['label' => 'Apply for a new connection', 'url' => '#', 'style' => 'btn-primary', 'icon' => 'fa-arrow-right'],
+['label' => 'Pay your bill', 'url' => '#', 'style' => 'btn-border', 'icon' => 'fa-arrow-right'],
+],
+],
+[
+'class' => 'image-two', 'image' => null,
+'badge' => 'Customer services', 'tagline' => 'Online, anytime',
+'title' => 'Check, pay and manage your gas bill online',
+'text' => 'View your bill with your 10-digit consumer number, subscribe to eBill, and track your connection application
+with the SSGC Connect app.',
+'helpline' => false,
+'buttons' => [
+['label' => 'View your bill', 'url' => '#', 'style' => 'btn-primary', 'icon' => 'fa-arrow-right'],
+['label' => 'Register a complaint', 'url' => '#', 'style' => 'btn-border', 'icon' => 'fa-arrow-right'],
+],
+],
+[
+'class' => 'image-three', 'image' => null,
+'badge' => 'Safety first', 'tagline' => 'Gas emergency?',
+'title' => 'Smell gas? Call 1199 immediately',
+'text' => 'Turn off all appliances, open windows, avoid electrical switches and leave the area before calling our 24/7
+emergency helpline.',
+'helpline' => false,
+'buttons' => [
+['label' => 'Call 1199 now', 'url' => 'tel:1199', 'style' => 'btn-primary', 'icon' => 'fa-phone'],
+],
+],
+];
+@endphp
+
+<div class="swiper mySwiper-slider-classic" aria-roledescription="carousel" aria-label="Featured announcements">
+    <div class="swiper-wrapper">
+        @foreach ($slides as $slide)
+        <div class="swiper-slide">
+            <div class="banner-area-slider-classic {{ $slide['class'] }} bg_image" @if ($slide['image'])
+                style="background-image: url('{{ asset($slide['image']) }}')" @endif>
+                <div class="container">
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="banner-main-wrapper-one pt--150 pt_md--80 pt_sm--40">
+
+                                <div class="pre-title">
+                                    <p><span>{{ $slide['badge'] }}</span> {{ $slide['tagline'] }}</p>
+                                </div>
+
+                                {{-- Only one h1 per page --}}
+                                @if ($loop->first)
+                                <h1 class="title">{{ $slide['title'] }}</h1>
+                                @else
+                                <h2 class="title">{{ $slide['title'] }}</h2>
+                                @endif
+
+                                <p class="disc">{{ $slide['text'] }}</p>
+
+                                <div class="button-area d-flex flex-wrap gap-3">
+                                    @foreach ($slide['buttons'] as $btn)
+                                    <a href="{{ $btn['url'] }}" class="tmp-btn {{ $btn['style'] }} hover-icon-reverse">
+                                        <span class="icon-reverse-wrapper">
+                                            <span class="btn-text">{{ $btn['label'] }}</span>
+                                            <span class="btn-icon"><i class="fa-solid {{ $btn['icon'] }}"></i></span>
+                                            <span class="btn-icon"><i class="fa-solid {{ $btn['icon'] }}"></i></span>
+                                        </span>
+                                    </a>
+                                    @endforeach
+                                </div>
+
+                                @if ($slide['helpline'])
+                                <div class="banner-helpline mt--30">
+                                    <p><i class="fa-solid fa-phone"></i> 24/7 helpline: <strong>1199</strong></p>
+                                </div>
+                                @endif
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        @endforeach
+    </div>
+
+    <div class="navigation-area">
+        <button type="button" class="swiper-btn swiper-button-prev" aria-label="Previous slide">
+            <span class="custom-overfolow-btn">
+                <i class="invers-icon fal fa-arrow-left"></i>
+                <i class="invers-icon-top fal fa-arrow-left"></i>
+            </span>
+        </button>
+        <button type="button" class="swiper-btn swiper-button-next" aria-label="Next slide">
+            <span class="custom-overfolow-btn">
+                <i class="invers-icon fal fa-arrow-right"></i>
+                <i class="invers-icon-top fal fa-arrow-right"></i>
+            </span>
+        </button>
+    </div>
+</div>
+
+<!-- Service Area Start -->
+@php
+// Replace each 'url' with route('...') or a real path.
+$links = [
+['title' => 'Pay or view bill', 'text' => 'Check your balance and pay online.', 'url' => '#',
+'icon' => '
+<path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1-2-1Z" />
+<path d="M16 8H8" />
+<path d="M16 12H8" />
+<path d="M13 16H8" />'],
+['title' => 'Register for e-bill', 'text' => 'Get your bill by email every month.', 'url' => '#',
+'icon' => '
+<rect width="20" height="16" x="2" y="4" rx="2" />
+<path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />'],
+['title' => 'Update your CNIC', 'text' => 'Keep your account details current.', 'url' => '#',
+'icon' => '
+<rect width="20" height="14" x="2" y="5" rx="2" />
+<circle cx="8" cy="11" r="2" />
+<path d="M5 16c.5-1.5 1.7-2 3-2s2.5.5 3 2" />
+<path d="M14 10h5" />
+<path d="M14 14h3" />'],
+['title' => 'New RLNG connection forms', 'text' => 'Download the domestic gas application forms.', 'url' => '#',
+'icon' => '
+<path
+    d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5Z" />
+'],
+['title' => 'RLNG supply contract (Urdu)', 'text' => 'Read the domestic customer supply contract.', 'url' => '#',
+'icon' => '
+<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" />
+<path d="M14 2v6h6" />
+<path d="M8 13h8" />
+<path d="M8 17h5" />'],
+['title' => 'Defaulters’ list', 'text' => 'See accounts with overdue payments.', 'url' => '#',
+'icon' => '
+<path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7" />
+<path d="M7 8h5" />
+<path d="M7 12h4" />
+<path d="M7 16h3" />
+<circle cx="18" cy="6" r="3" />
+<path d="M18 5v1.5" />
+<path d="M18 7.6v.01" />'],
+['title' => 'Careers', 'text' => 'Explore jobs and apply with us.', 'url' => '#',
+'icon' => '
+<rect width="20" height="14" x="2" y="7" rx="2" />
+<path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />'],
+];
+@endphp
+
+<section class="tmp-service-area bg-white pt--50 qa" aria-label="Quick links">
+    <div class="container-3">
+        <div class="section-inner">
+            <ul class="qa-grid" role="list">
+                @foreach ($links as $i => $link)
+                <li data-sal="slide-up" data-sal-duration="800" data-sal-delay="{{ $i * 100 }}">
+                    <a href="{{ $link['url'] }}" class="qa-card">
+                        <span class="qa-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor"
+                                stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                                {!! $link['icon'] !!}
+                            </svg>
+                        </span>
+                        <span class="qa-body">
+                            <span class="qa-title">{{ $link['title'] }}</span>
+                            <span class="qa-text">{{ $link['text'] }}</span>
+                        </span>
+                        <svg class="qa-arrow" viewBox="0 0 24 24" width="20" height="20" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                            aria-hidden="true">
+                            <path d="M9 6l6 6-6 6" />
+                        </svg>
+                    </a>
+                </li>
+                @endforeach
+            </ul>
+        </div>
+    </div>
+</section>
+<!-- Service Area Start -->
+@include('layouts.payment-partner')
+
+<!-- Testimonials Area Start -->
+<section class="tmp-testimonials-area4 tmp-section-gap">
+    <div class="container-3">
+        <div class="row g-5">
+            <div class="col-lg-5">
+                <div class="section-title-area-4">
+                    <p class="sub-title cg" data-sal="slide-up" data-sal-duration="800" data-sal-delay="100">OUR
+                        TESTIMONIALS</p>
+                    <h2 class="section-title tmp-title-split" data-sal="slide-up" data-sal-duration="800"
+                        data-sal-delay="300">Our Happy Customer <br>
+                        Feedback</h2>
+                </div>
+            </div>
+            <div class="col-lg-7">
+                <div class="testimonial-slider-inner2">
+                    <div class="swiper tmpTestimonialSlider4">
+                        <div class="swiper-wrapper">
+                            <div class="swiper-slide">
+                                <div class="testimonial-wrapper5">
+                                    <div class="image-area">
+                                        <img src="assets/images/team/36.webp" width="224" alt="">
+                                    </div>
+                                    <div class="content-area">
+                                        <p class="desc">We switched to constx energy last year with Constx, and it's
+                                            been a wonderful experience. The installation team was professional and
+                                            efficient, and we've seen significant savings on our energy bills.</p>
+                                        <h3>Bm Alamin</h3>
+                                        <p class="designation">Designer</p>
+                                        <ul>
+                                            <li><i class="fa-solid fa-star"></i></li>
+                                            <li><i class="fa-solid fa-star"></i></li>
+                                            <li><i class="fa-solid fa-star"></i></li>
+                                            <li><i class="fa-solid fa-star"></i></li>
+                                            <li><i class="fa-solid fa-star"></i></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="swiper-slide">
+                                <div class="testimonial-wrapper5">
+                                    <div class="image-area">
+                                        <img src="assets/images/team/11.webp" width="224" alt="">
+                                    </div>
+                                    <div class="content-area">
+                                        <p class="desc">We switched to constx energy last year with Constx, and it's
+                                            been a wonderful experience. The installation team was professional and
+                                            efficient, and we've seen significant savings on our energy bills.</p>
+                                        <h3>Irin Pervin</h3>
+                                        <p class="designation">Designer</p>
+                                        <ul>
+                                            <li><i class="fa-solid fa-star"></i></li>
+                                            <li><i class="fa-solid fa-star"></i></li>
+                                            <li><i class="fa-solid fa-star"></i></li>
+                                            <li><i class="fa-solid fa-star"></i></li>
+                                            <li><i class="fa-solid fa-star"></i></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="swiper-navigation">
+                        <div class="swiper-btn swiper-button-prev2">
+                            <div class="custom-overfolow-btn">
+                                <i class="invers-icon fal fa-arrow-left"></i>
+                                <i class="invers-icon-top fal fa-arrow-left"></i>
+                            </div>
+                        </div>
+                        <div class="swiper-btn swiper-button-next2">
+                            <div class="custom-overfolow-btn">
+                                <i class="invers-icon fal fa-arrow-right"></i>
+                                <i class="invers-icon-top fal fa-arrow-right"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- preview gallery image slide area -->
+<div class="preview-slider-image-area-start tmp-section-gapTop">
+    <div class="container-3">
+        <div class="row">
+            <div class="col-lg-12">
+                <!-- preview-slider single -->
+                <div class="preview-slider-image-wrapper">
+
+
+                    <div class="swiper large-gallery-slider">
+                        <div class="swiper-wrapper">
+                            <div class="swiper-slide">
+                                <div class="single-priview-image">
+                                    <img src="assets/images/gallery/07.webp" alt="solar company">
+                                    <a class="rounded-player-2 popup-video position-center with-animation btn-white-color"
+                                        href="https://www.youtube.com/watch?v=do7aB3efxiY">
+                                        <span class="play-icon"></span>
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="swiper-slide">
+                                <div class="single-priview-image">
+                                    <img src="assets/images/gallery/08.webp" alt="solar company">
+                                    <a class="rounded-player-2 popup-video position-center with-animation btn-white-color"
+                                        href="https://www.youtube.com/watch?v=do7aB3efxiY">
+                                        <span class="play-icon"></span>
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="swiper-slide">
+                                <div class="single-priview-image">
+                                    <img src="assets/images/gallery/09.webp" alt="solar company">
+                                    <a class="rounded-player-2 popup-video position-center with-animation btn-white-color"
+                                        href="https://www.youtube.com/watch?v=do7aB3efxiY">
+                                        <span class="play-icon"></span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="swiper-button-next">
+                            <div class="custom-overfolow-btn">
+                                <i class="invers-icon fal fa-arrow-right"></i>
+                                <i class="invers-icon-top fal fa-arrow-right"></i>
+                            </div>
+                        </div>
+                        <div class="swiper-button-prev">
+                            <div class="custom-overfolow-btn">
+                                <i class="invers-icon fal fa-arrow-left"></i>
+                                <i class="invers-icon-top fal fa-arrow-left"></i>
+                            </div>
+                        </div>
+                    </div>
+
+
+
+
+
+
+
+                </div>
+                <!-- preview-slider single end -->
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="tmp-event-area-start tmp-section-gapTop">
+    <div class="container-3">
+        <div class="row">
+            <div class="col-lg-12">
+
+                <div class="section-title-area-3">
+                    <p class="sub-title cg" data-sal="slide-up" data-sal-duration="800" data-sal-delay="100">SSGC Events
+                    </p>
+                    <h2 class="section-title tmp-title-split" data-sal="slide-up" data-sal-duration="800"
+                        data-sal-delay="300">Latest Events</h2>
+                </div>
+
+            </div>
+        </div>
+        <div class="container-3">
+            <div class="section-inner">
+                <div class="row g-5">
+                    @foreach($events as $event)
+                    <div class="col-xl-4 col-lg-6 col-md-6">
+                        <div class="blog-card-style-two inner">
+                            <div class="image-area">
+                                <a href="{{route('media.show', [$event->category->slug, $event->slug]) }}">
+                                    <img src="{{ $event->getFirstMediaUrl('cover') ?: asset('assets/images/blog/33.webp') }}"
+                                        alt="">
+                                </a>
+                            </div>
+                            <div class="blog-content-area-2">
+                                <div class="text">
+                                    <ul class="blog-meta">
+                                        <li>
+                                            <p>{{ \Carbon\Carbon::parse($event->publish_at)->format('j F Y') }}</p>
+                                        </li>
+                                    </ul>
+                                    <h2 class="blog-title"><a href="{{route('media.show', [$event->category->slug, $event->slug]) }}">{{ $event->title }}</a></h2>
+                                </div>
+                                <div class="button-area">
+                                    <div class="tmp-button-overlay-with-text btn-sm p-0">
+                                        <a href="blog-details.html"
+                                            class="tmp-icon-overlay-link-btn with-text-btn primary-btn">
+                                            <span class="tmp-btn-overlay">
+                                                <i class="tmp-icon fa-solid fa-arrow-right"></i>
+                                                <i class="tmp-icon-bottom fa-solid fa-arrow-right"></i>
+                                            </span>
+                                        </a>
+                                        <a class="text-btn"
+                                            href="{{route('media.show', [$event->category->slug, $event->slug]) }}">Read
+                                            More</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    @endforeach
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- our event area end -->
+
+<div class="tmp-event-area-start tmp-section-gapTop">
+    <div class="container-3">
+        <div class="row">
+            <div class="col-lg-12">
+
+                <div class="section-title-area-3">
+                    <p class="sub-title cg" data-sal="slide-up" data-sal-duration="800" data-sal-delay="100">SSGC News
+                    </p>
+                    <h2 class="section-title tmp-title-split" data-sal="slide-up" data-sal-duration="800"
+                        data-sal-delay="300">Latest News</h2>
+                </div>
+
+            </div>
+        </div>
+        <div class="container-3">
+            <div class="section-inner">
+                <div class="row g-5">
+                    @foreach($news as $new)
+                    <div class="col-xl-4 col-lg-6 col-md-6">
+                        <div class="blog-card-style-two inner">
+                            <div class="image-area">
+                                <a href="{{route('media.show', [$new->category->slug, $new->slug]) }}">
+                                    <img src="{{ $new->getFirstMediaUrl('cover') ?: asset('assets/images/blog/33.webp') }}"
+                                        alt="">
+                                </a>
+                            </div>
+                            <div class="blog-content-area-2">
+                                <div class="text">
+                                    <ul class="blog-meta">
+                                        <li>
+                                            <p>{{ \Carbon\Carbon::parse($new->publish_at)->format('j F Y') }}</p>
+                                        </li>
+                                    </ul>
+                                    <h2 class="blog-title"><a href="{{route('media.show', [$new->category->slug, $new->slug]) }}">{{ $new->title }}</a></h2>
+                                </div>
+                                <div class="button-area">
+                                    <div class="tmp-button-overlay-with-text btn-sm p-0">
+                                        <a href="blog-details.html"
+                                            class="tmp-icon-overlay-link-btn with-text-btn primary-btn">
+                                            <span class="tmp-btn-overlay">
+                                                <i class="tmp-icon fa-solid fa-arrow-right"></i>
+                                                <i class="tmp-icon-bottom fa-solid fa-arrow-right"></i>
+                                            </span>
+                                        </a>
+                                        <a class="text-btn"
+                                            href="{{route('media.show', [$new->category->slug, $new->slug]) }}">Read
+                                            More</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    @endforeach
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- tmp footer area start -->
+<div class="tmp-footer-area footer-one footer-five footer-bg pt--200 mt--120">
+    <div class="container-3">
+        <div class="footer-cta-area cta-two">
+            <div class="cta-image-area">
+                <img src="assets/images/cta/02.webp" width="390" alt="">
+                <img src="assets/images/cta/cta-round2.svg" alt="">
+                <img src="assets/images/cta/solar1.webp" alt="">
+                <img src="assets/images/cta/solar2.webp" alt="">
+            </div>
+            <div class="cta-area-inner">
+                <h3 class="cta-title">Join the Future of Construction <br> Contact Us Now</h3>
+                <div class="cta-button-area">
+                    <a href="contact.html" class="tmp-btn btn-primary bg-white button-flip btn-md">
+                        <span data-text="GET A QUOTE">GET A QUOTE</span>
+                    </a>
+                </div>
+            </div>
+            <div class="shape-area">
+                <img src="assets/images/cta/cta-round.svg" alt="">
+                <img src="assets/images/cta/cta-round.svg" alt="">
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-lg-12 p-0">
+                <div class="main-footer-one-area pt--80 pb--60">
+                    <div class="single-footer-inner logo-area">
+                        <div class="body one">
+                            <div class="logo mb--20">
+                                <a href="index.html">
+                                    <img src="assets/images/logo/02-main.svg" alt="">
+                                </a>
+                            </div>
+                            <p class="desc">
+                                We are providing high-quality construction for about ten years
+                            </p>
+                            <ul class="social-wrapper-1 hover-bg-white ml_-10">
                                 <li class="single"><a target="_blank" href="https://www.facebook.com/"><i
                                             class="fab fa-facebook-f"></i></a></li>
                                 <li class="single"><a target="_blank" href="https://x.com/"><i
@@ -61,1514 +640,113 @@
                                 <li class="single"><a target="_blank" href="https://dribbble.com/"><i
                                             class="fal fa-globe"></i></a></li>
                             </ul>
-
-                            <div class="header-info ml--10">
-                                <ul class="tmp-dropdown-menu switcher-language">
-                                    <li class="has-child-menu">
-                                        <a href="#">
-                                            <img class="left-image" src="assets/images/others/en-us.png"
-                                                alt="Language Images">
-                                            <span class="menu-item">English</span>
-                                            <i class="right-icon fa-solid fa-chevron-down"></i>
-                                        </a>
-                                        <ul class="sub-menu">
-                                            <li>
-                                                <a href="#">
-                                                    <img class="left-image" src="assets/images/others/fr.png"
-                                                        alt="Language Images">
-                                                    <span class="menu-item">Français</span>
-                                                </a>
-                                            </li>
-                                            <li>
-                                                <a href="#">
-                                                    <img class="left-image" src="assets/images/others/de.png"
-                                                        alt="Language Images">
-                                                    <span class="menu-item">Deutsch</span>
-                                                </a>
-                                            </li>
-                                        </ul>
-                                    </li>
-                                </ul>
-                            </div>
-
-                            <div class="header-info ml--5">
-                                <ul class="tmp-dropdown-menu switcher-language">
-                                    <li class="has-child-menu">
-                                        <a href="#">
-                                            <span class="menu-item">USD</span>
-                                            <i class="right-icon fa-solid fa-chevron-down"></i>
-                                        </a>
-                                        <ul class="sub-menu hover-reverse">
-                                            <li>
-                                                <a href="#">
-                                                    <span class="menu-item">EUR</span>
-                                                </a>
-                                            </li>
-                                            <li>
-                                                <a href="#">
-                                                    <span class="menu-item">GBP</span>
-                                                </a>
-                                            </li>
-                                        </ul>
-                                    </li>
-                                </ul>
-                            </div>
-
-
                         </div>
                     </div>
-                </div>
-            </div>
-        </div>
-    </div>
-    <!-- header bottom -->
-    <!-- header style hear -->
-    <div class="header-main header-main-2">
-        <div class="container-3">
-            <div class="row">
-                <div class="col-lg-12">
-                    <div class="header-mid-one-wrapper wrapper-two">
-                        <div class="logo-area">
-                            <a href="{{ route('home') }}">
-                                <img src="assets/images/logo/02-main.svg" alt="logo">
-                            </a>
-                        </div>
-                        <div class="nav-area">
-                            <ul class="mainmenu">
-                                @forelse($navItems as $item)
-                                @include('partials.navbar-item', ['item' => $item])
-                                @empty
-                                <li class="nav-item">
-                                    <a href="#" class="nav-link text-muted">No items published &mdash; Click to add</a>
-                                </li>
-                                @endforelse
-                            </ul>
-                        </div>
-                        <div class="header-right">
-                            <div class="cart-search-area">
-                                <!-- <a href="javascript:void(0)" class="cart-btn cart cart-icon hover-bg-light">
-                                    <img src="assets/images/shop/cart.svg" alt="">
-                                    <span class="bg-green">2</span>
-                                </a> -->
-                                <a class="search-btn hover-bg-  light" href="#canvasSearch" data-bs-toggle="offcanvas">
-                                    <img src="{{ asset('assets/images/shop/search.svg') }}" alt="">
-                                </a>
-                                <div class="dot-btn hover-bg-light">
-                                    <!-- <img src="assets/images/shop/dot.svg" alt=""> -->
-                                    <span class="offcanvas-trigger">
-                                        <span class="offcanvas-bars">
-                                            <span></span>
-                                            <span></span>
-                                            <span></span>
-                                        </span>
-                                    </span>
-                                </div>
-                            </div>
-                            <!-- single map area -->
-                            <div class="single-component">
-                                <a href="{{ route('login') }}" wire:navigate
-                                    class="tmp-btn btn-primary button-flip btn-sm">
-                                    <span data-text="Get Started">Get Started</span>
-                                </a>
-                                <div class="menu-area d-block" id="menu-btn">
-                                    <div class="icon">
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="16"
-                                            viewBox="0 0 18 16" fill="none">
-                                            <rect width="18" height="2" fill="#0C0A0A"></rect>
-                                            <rect y="7" width="18" height="2" fill="#0C0A0A"></rect>
-                                            <rect y="14" width="18" height="2" fill="#0C0A0A"></rect>
-                                        </svg>
-                                    </div>
-                                </div>
-                            </div>
-                            <!-- single map area -->
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-    <!-- header style hearm end -->
-</header>
-<div class="swiper mySwiper-slider-classic">
-    <div class="swiper-wrapper">
-
-        <!-- Slide 1: Brand / main services -->
-        <div class="swiper-slide">
-            <div class="banner-area-slider-classic bg_image">
-                <div class="container">
-                    <div class="row">
-                        <div class="col-lg-12">
-                            <div class="banner-main-wrapper-one pt--150 pt_md--80 pt_sm--40">
-                                <div class="pre-title">
-                                    <p><span>Since 1954</span> Powering Southern Pakistan</p>
-                                </div>
-
-                                <h1 class="title">
-                                    Sui Southern Gas <br>
-                                    Company Limited
-                                </h1>
-
-                                <p class="disc">
-                                    Pakistan's leading integrated gas company, delivering safe and reliable natural gas
-                                    <br>
-                                    to homes, industries and businesses across Sindh and Balochistan.
-                                </p>
-
-                                <div class="button-area d-flex flex-wrap gap-3">
-                                    <a href="#" class="tmp-btn btn-primary hover-icon-reverse">
-                                        <span class="icon-reverse-wrapper">
-                                            <span class="btn-text">Apply for New Connection</span>
-                                            <span class="btn-icon"><i class="fa-solid fa-arrow-right"></i></span>
-                                            <span class="btn-icon"><i class="fa-solid fa-arrow-right"></i></span>
-                                        </span>
-                                    </a>
-                                    <a href="#" class="tmp-btn btn-border hover-icon-reverse">
-                                        <span class="icon-reverse-wrapper">
-                                            <span class="btn-text">Pay Your Bill</span>
-                                            <span class="btn-icon"><i class="fa-solid fa-arrow-right"></i></span>
-                                            <span class="btn-icon"><i class="fa-solid fa-arrow-right"></i></span>
-                                        </span>
-                                    </a>
-                                </div>
-
-                                <div class="banner-helpline mt--30">
-                                    <p><i class="fa-solid fa-phone"></i> 24/7 Helpline: <strong>1199</strong></p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Slide 2: Online customer services -->
-        <div class="swiper-slide">
-            <div class="banner-area-slider-classic image-two bg_image">
-                <div class="container">
-                    <div class="row">
-                        <div class="col-lg-12">
-                            <div class="banner-main-wrapper-one pt--150 pt_md--80 pt_sm--40">
-                                <div class="pre-title">
-                                    <p><span>Customer Services</span> Online, Anytime</p>
-                                </div>
-
-                                <h1 class="title">
-                                    Check, Pay &amp; Manage <br>
-                                    Your Gas Bill Online
-                                </h1>
-
-                                <p class="disc">
-                                    View your bill with your 10-digit consumer number, subscribe to eBill,
-                                    <br>
-                                    and track your connection application with the SSGC Connect app.
-                                </p>
-
-                                <div class="button-area d-flex flex-wrap gap-3">
-                                    <a href="#" class="tmp-btn btn-primary hover-icon-reverse">
-                                        <span class="icon-reverse-wrapper">
-                                            <span class="btn-text">View Your Bill</span>
-                                            <span class="btn-icon"><i class="fa-solid fa-arrow-right"></i></span>
-                                            <span class="btn-icon"><i class="fa-solid fa-arrow-right"></i></span>
-                                        </span>
-                                    </a>
-                                    <a href="#" class="tmp-btn btn-border hover-icon-reverse">
-                                        <span class="icon-reverse-wrapper">
-                                            <span class="btn-text">Register a Complaint</span>
-                                            <span class="btn-icon"><i class="fa-solid fa-arrow-right"></i></span>
-                                            <span class="btn-icon"><i class="fa-solid fa-arrow-right"></i></span>
-                                        </span>
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Slide 3: Safety -->
-        <div class="swiper-slide">
-            <div class="banner-area-slider-classic image-three bg_image">
-                <div class="container">
-                    <div class="row">
-                        <div class="col-lg-12">
-                            <div class="banner-main-wrapper-one pt--150 pt_md--80 pt_sm--40">
-                                <div class="pre-title">
-                                    <p><span>Safety First</span> Gas Emergency?</p>
-                                </div>
-
-                                <h1 class="title">
-                                    Smell Gas? <br>
-                                    Call 1199 Immediately
-                                </h1>
-
-                                <p class="disc">
-                                    Turn off all appliances, open windows, avoid electrical switches
-                                    <br>
-                                    and leave the area before calling our 24/7 emergency helpline.
-                                </p>
-
-                                <div class="button-area">
-                                    <a href="tel:1199" class="tmp-btn btn-primary hover-icon-reverse">
-                                        <span class="icon-reverse-wrapper">
-                                            <span class="btn-text">Call 1199 Now</span>
-                                            <span class="btn-icon"><i class="fa-solid fa-phone"></i></span>
-                                            <span class="btn-icon"><i class="fa-solid fa-phone"></i></span>
-                                        </span>
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-    </div>
-
-    <div class="navigation-area">
-        <div class="swiper-btn swiper-button-prev">
-            <div class="custom-overfolow-btn">
-                <i class="invers-icon fal fa-arrow-left"></i>
-                <i class="invers-icon-top fal fa-arrow-left"></i>
-            </div>
-        </div>
-        <div class="swiper-btn swiper-button-next">
-            <div class="custom-overfolow-btn">
-                <i class="invers-icon fal fa-arrow-right"></i>
-                <i class="invers-icon-top fal fa-arrow-right"></i>
-            </div>
-        </div>
-    </div>
-</div>
-<!-- header srea end -->
-
-
-<!-- Header End -->
-
-<!-- Banner Area Start -->
-{{-- <section class="tmp-banner-slider-area banner-five pagination-controler">
-    <div class="swiper thumbBannerSlide">
-        <div class="swiper-wrapper">
-            <div class="swiper-slide">
-                <div class="banner-five-main-wrapper banner-style-default bg-style slider-img-seven">
-                    <div class="container-3">
-                        <div class="row">
-                            <div class="col-xl-7 col-lg-6">
-                                <div class="banner-three-wrapper pt--200">
-                                    <span class="b_one-pre cw">
-                                        Fueling Growth, Powering the Future
-                                    </span>
-                                    <h1 class="title-banner cw">
-                                        Sui Southern <br> Gas Company Ltd.
-                                    </h1>
-                                    <p class="desc cw">We embrace innovative energy technologies and sustainable
-                                        practices to deliver safe, reliable, and efficient gas solutions while building
-                                        a cleaner, more sustainable future.</p>
-                                    <div class="button-area-banner">
-                                        <a href="contact.html" class="tmp-btn btn-primary hover-icon-reverse">
-                                            <span class="icon-reverse-wrapper">
-                                                <span class="btn-text">Get Started</span>
-                                                <span class="btn-icon"><i class="fa-solid fa-arrow-right"></i></span>
-                                                <span class="btn-icon"><i class="fa-solid fa-arrow-right"></i></span>
-                                            </span>
-                                        </a>
-                                        <a href="contact.html"
-                                            class="tmp-btn btn-border-white btn-border hover-icon-reverse">
-                                            <span class="icon-reverse-wrapper">
-                                                <span class="btn-text">Buy Now</span>
-                                                <span class="btn-icon"><i class="fa-solid fa-arrow-right"></i></span>
-                                                <span class="btn-icon"><i class="fa-solid fa-arrow-right"></i></span>
-                                            </span>
-                                        </a>
-                                    </div>
-                                    <div class="author-rating-area">
-                                        <div class="author">
-                                            <ul>
-                                                <li class="avatar" data-tooltip="John Jordan" tabindex="0"><img
-                                                        src="assets/images/banner/author-01.webp" alt=""></li>
-                                                <li class="avatar" data-tooltip="John Jordan" tabindex="0"><img
-                                                        src="assets/images/banner/author-02.webp" alt=""></li>
-                                                <li class="avatar" data-tooltip="John Jordan" tabindex="0"><img
-                                                        src="assets/images/banner/author-03.webp" alt=""></li>
-                                                <li class="avatar" data-tooltip="John Jordan" tabindex="0"><img
-                                                        src="assets/images/banner/author-04.webp" alt=""></li>
-                                            </ul>
-                                        </div>
-                                        <div class="star-rating">
-                                            <ul>
-                                                <li><i class="fas fa-star"></i></li>
-                                                <li><i class="fas fa-star"></i></li>
-                                                <li><i class="fas fa-star"></i></li>
-                                                <li><i class="fas fa-star"></i></li>
-                                                <li><i class="fas fa-star"></i></li>
-                                            </ul>
-                                            <p class="text cw">5.5K Review</p>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="warm"></div>
-                </div>
-            </div>
-            <div class="swiper-slide">
-                <div class="banner-five-main-wrapper banner-style-default bg-style slider-img-ten">
-                    <div class="container-3">
-                        <div class="row">
-                            <div class="col-xl-7 col-lg-6">
-                                <div class="banner-three-wrapper pt--200">
-                                    <span class="b_one-pre cw">
-                                        Innovate, Grow, and Transform Your World
-                                    </span>
-                                    <h1 class="title-banner cw">
-                                        Building the Future With Confidence
-                                    </h1>
-                                    <p class="desc cw">Solar panels produce clean energy that emits no greenhouse
-                                        gases or pollutants. This means cleaner air and a healthier environment.</p>
-                                    <div class="button-area-banner">
-                                        <a href="contact.html" class="tmp-btn btn-primary hover-icon-reverse">
-                                            <span class="icon-reverse-wrapper">
-                                                <span class="btn-text">Get Started</span>
-                                                <span class="btn-icon"><i class="fa-solid fa-arrow-right"></i></span>
-                                                <span class="btn-icon"><i class="fa-solid fa-arrow-right"></i></span>
-                                            </span>
-                                        </a>
-                                        <a href="contact.html"
-                                            class="tmp-btn btn-border-white btn-border hover-icon-reverse">
-                                            <span class="icon-reverse-wrapper">
-                                                <span class="btn-text">Buy Now</span>
-                                                <span class="btn-icon"><i class="fa-solid fa-arrow-right"></i></span>
-                                                <span class="btn-icon"><i class="fa-solid fa-arrow-right"></i></span>
-                                            </span>
-                                        </a>
-                                    </div>
-                                    <div class="author-rating-area">
-                                        <div class="author">
-                                            <ul>
-                                                <li class="avatar" data-tooltip="John Jordan" tabindex="2"><img
-                                                        src="assets/images/banner/author-01.webp" alt=""></li>
-                                                <li class="avatar" data-tooltip="John Jordan" tabindex="2"><img
-                                                        src="assets/images/banner/author-02.webp" alt=""></li>
-                                                <li class="avatar" data-tooltip="John Jordan" tabindex="2"><img
-                                                        src="assets/images/banner/author-03.webp" alt=""></li>
-                                                <li class="avatar" data-tooltip="John Jordan" tabindex="2"><img
-                                                        src="assets/images/banner/author-04.webp" alt=""></li>
-                                            </ul>
-                                        </div>
-                                        <div class="star-rating">
-                                            <ul>
-                                                <li><i class="fas fa-star"></i></li>
-                                                <li><i class="fas fa-star"></i></li>
-                                                <li><i class="fas fa-star"></i></li>
-                                                <li><i class="fas fa-star"></i></li>
-                                                <li><i class="fas fa-star"></i></li>
-                                            </ul>
-                                            <p class="text cw">5.5K Review</p>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="warm"></div>
-                </div>
-            </div>
-            <div class="swiper-slide">
-                <div class="banner-five-main-wrapper banner-style-default bg-style slider-img-nine">
-                    <div class="container-3">
-                        <div class="row">
-                            <div class="col-xl-7 col-lg-6">
-                                <div class="banner-three-wrapper pt--200">
-                                    <span class="b_one-pre cw">
-                                        Innovate, Grow, and Transform Your World
-                                    </span>
-                                    <h1 class="title-banner cw">
-                                        Crafting Durable Spaces Innovation
-                                    </h1>
-                                    <p class="desc cw">Solar panels produce clean energy that emits no greenhouse
-                                        gases or pollutants. This means cleaner air and a healthier environment.</p>
-                                    <div class="button-area-banner">
-                                        <a href="contact.html" class="tmp-btn btn-primary hover-icon-reverse">
-                                            <span class="icon-reverse-wrapper">
-                                                <span class="btn-text">Get Started</span>
-                                                <span class="btn-icon"><i class="fa-solid fa-arrow-right"></i></span>
-                                                <span class="btn-icon"><i class="fa-solid fa-arrow-right"></i></span>
-                                            </span>
-                                        </a>
-                                        <a href="contact.html"
-                                            class="tmp-btn btn-border-white btn-border hover-icon-reverse">
-                                            <span class="icon-reverse-wrapper">
-                                                <span class="btn-text">Buy Now</span>
-                                                <span class="btn-icon"><i class="fa-solid fa-arrow-right"></i></span>
-                                                <span class="btn-icon"><i class="fa-solid fa-arrow-right"></i></span>
-                                            </span>
-                                        </a>
-                                    </div>
-                                    <div class="author-rating-area">
-                                        <div class="author">
-                                            <div class="author">
-                                                <ul>
-                                                    <li class="avatar" data-tooltip="John Jordan" tabindex="2"><img
-                                                            src="assets/images/banner/author-01.webp" alt=""></li>
-                                                    <li class="avatar" data-tooltip="John Jordan" tabindex="2"><img
-                                                            src="assets/images/banner/author-02.webp" alt=""></li>
-                                                    <li class="avatar" data-tooltip="John Jordan" tabindex="2"><img
-                                                            src="assets/images/banner/author-03.webp" alt=""></li>
-                                                    <li class="avatar" data-tooltip="John Jordan" tabindex="2"><img
-                                                            src="assets/images/banner/author-04.webp" alt=""></li>
-                                                </ul>
-                                            </div>
-                                        </div>
-                                        <div class="star-rating">
-                                            <ul>
-                                                <li><i class="fas fa-star"></i></li>
-                                                <li><i class="fas fa-star"></i></li>
-                                                <li><i class="fas fa-star"></i></li>
-                                                <li><i class="fas fa-star"></i></li>
-                                                <li><i class="fas fa-star"></i></li>
-                                            </ul>
-                                            <p class="text cw">5.5K Review</p>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="warm"></div>
-                </div>
-            </div>
-        </div>
-    </div>
-    <div class="pagination-area2">
-        <div class="container position-relative">
-            <div class="banner-blog-thumbs">
-                <div class="swiper SlideThumb">
-                    <div class="swiper-wrapper">
-                        <div class="swiper-slide">
-                            <div class="banner-single-thumb">
-                                <div class="icon">
-                                    <img src="assets/images/banner/icon-07.svg" alt="">
-                                </div>
-                                <div class="content">
-                                    <h2 class="title">Long-Term Guarantee</h2>
-                                    <p>We offer durable service with a guarantee for years.</p>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="swiper-slide">
-                            <div class="banner-single-thumb">
-                                <div class="icon">
-                                    <img src="assets/images/banner/icon-08.svg" alt="">
-                                </div>
-                                <div class="content">
-                                    <h2 class="title">Fast & Easy Service</h2>
-                                    <p>Our construction process is quick, and user-friendly.</p>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="swiper-slide">
-                            <div class="banner-single-thumb">
-                                <div class="icon">
-                                    <img src="assets/images/banner/icon-09.svg" alt="">
-                                </div>
-                                <div class="content">
-                                    <h2 class="title">Quality You Can Trust</h2>
-                                    <p>We ensure strong materials and lasting structure.</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                </div>
-            </div>
-        </div>
-    </div>
-    <div class="swiper-pagination tmp-swiper-dot dot-color-white dot-transparent"></div>
-</section> --}}
-<!-- Banner Area End -->
-<section class="tmp-about-area4 tmp-section-gap">
-    <div class="container-3">
-        <div class="section-inner">
-            <div class="row">
-                <div class="col-lg-5">
-                    <div class="about-image-area5">
-                        <img loading="lazy" src="assets/images/about/12.webp" alt="construction_image">
-                        <div class="counter-area" data-parallax='{"x": -60, "y": 0}'>
-                            <div class="counter-wrapper">
-                                <div class="icon"><img loading="lazy" src="assets/images/about/icon-01.svg"
-                                        alt="construction_image"></div>
-                                <h3 class="title-main"><span class="counter"><span class="odometer"
-                                            data-count="30">00</span></span><span class="prefix">+</span></h3>
-                                <p class="disc">
-                                    Years Of Experiance
-                                </p>
-                            </div>
-                        </div>
-                        <a class="rounded-player-2 popup-video position-right-bottom with-animation btn-white-color"
-                            href="https://www.youtube.com/watch?v=do7aB3efxiY">
-                            <span class="play-icon"></span>
-                        </a>
-                        <img loading="lazy" src="assets/images/about/shape-01.svg" alt="construction_image"
-                            class="shape one">
-                        <img loading="lazy" src="assets/images/about/shape-02.svg" alt="construction_image"
-                            class="shape two">
-                    </div>
-                </div>
-                <div class="col-lg-6">
-                    <div class="right-side-content">
-                        <div class="section-title-area-4">
-                            <p class="sub-title cg" data-sal="slide-up" data-sal-duration="800" data-sal-delay="100">
-                                ABOUT COMPANY</p>
-                            <h2 class="section-title tmp-title-split" data-sal="slide-up" data-sal-duration="800"
-                                data-sal-delay="300">Powering Your Business <br> the Smart Way</h2>
-                            <p class="desc" data-sal="slide-up" data-sal-duration="800" data-sal-delay="500">Our team of
-                                experts conducts thorough site evaluations and consultations to determine the best
-                                Construction solutions.</p>
-                        </div>
-                        <div class="about-feature-list-area">
-                            <div class="text" data-sal="slide-up" data-sal-duration="800" data-sal-delay="200">
-                                <h3>Why Choose us</h3>
-                                <ul>
-                                    <li><img loading="lazy" src="assets/images/about/tik.svg"
-                                            alt="construction_image">Expertise and Experience</li>
-                                    <li><img loading="lazy" src="assets/images/about/tik.svg"
-                                            alt="construction_image">Customer-Centric Approach</li>
-                                    <li><img loading="lazy" src="assets/images/about/tik.svg"
-                                            alt="construction_image">Quality Assurance</li>
-                                    <li><img loading="lazy" src="assets/images/about/tik.svg"
-                                            alt="construction_image">Sustainability Commitment</li>
-                                </ul>
-                            </div>
-                            <div class="image cp-none" data-sal="slide-up" data-sal-duration="800" data-sal-delay="400">
-                                <img loading="lazy" src="assets/images/about/11.webp" width="308"
-                                    alt="construction_image">
-                            </div>
-                        </div>
-                        <div class="button-area">
-                            <div class="call-btn" data-sal="slide-up" data-sal-duration="800" data-sal-delay="300">
-                                <div class="icon">
-                                    <svg width="24" height="25" viewBox="0 0 24 25" fill="none"
-                                        xmlns="http://www.w3.org/2000/svg">
-                                        <path
-                                            d="M16.1719 6.0625C18.2812 7.79688 19.5 10.3281 19.5 13C19.5 15.7188 18.2812 18.25 16.1719 19.9375C15.9375 20.125 15.7031 20.2188 15.4219 20.2188C15.0938 20.2188 14.8125 20.0781 14.5781 19.7969C14.1562 19.3281 14.25 18.625 14.7188 18.2031C16.3125 16.9375 17.25 15.0156 17.25 13C17.25 11.0312 16.3125 9.10938 14.7188 7.84375C14.25 7.42188 14.1562 6.71875 14.5781 6.25C14.9531 5.78125 15.6562 5.6875 16.1719 6.0625ZM19.0312 2.59375C22.1719 5.17188 24 8.96875 24 13C24 17.0781 22.1719 20.875 19.0312 23.4531C18.7969 23.6406 18.5625 23.7344 18.3281 23.7344C18 23.7344 17.6719 23.5938 17.4375 23.3125C17.0625 22.8438 17.1094 22.1406 17.5781 21.7188C20.2031 19.5625 21.75 16.4219 21.75 13C21.75 9.625 20.2031 6.48438 17.5781 4.32812C17.1094 3.90625 17.0625 3.20312 17.4375 2.73438C17.8594 2.26562 18.5625 2.17188 19.0312 2.59375ZM7.40625 10.6562L6.09375 10.5625C5.67188 12.1562 5.67188 13.8906 6.09375 15.4844L7.45312 15.3438C8.39062 15.25 9.28125 15.8125 9.65625 16.7031L11.0625 20.2656C11.4375 21.25 11.1094 22.375 10.2188 22.8906L7.35938 24.6719C6.98438 24.9062 6.60938 25 6.1875 25C5.67188 25 5.10938 24.8125 4.6875 24.3906C1.64062 21.3438 0 17.3125 0 13C0 8.73438 1.64062 4.70312 4.6875 1.65625C5.39062 0.953125 6.51562 0.8125 7.35938 1.375L10.2188 3.15625C11.1094 3.67188 11.4375 4.79688 11.0625 5.78125L9.65625 9.34375C9.28125 10.2344 8.39062 10.7969 7.40625 10.6562ZM4.21875 17.0781C3.32812 14.4531 3.32812 11.5938 4.21875 8.96875C4.35938 8.5 4.875 8.17188 5.39062 8.21875L7.64062 8.45312L9 4.9375L6.23438 3.29688C3.65625 5.92188 2.25 9.34375 2.25 13C2.25 16.7031 3.65625 20.1719 6.28125 22.7969L9.04688 21.0156L7.54688 17.5469L5.39062 17.8281C4.82812 17.875 4.35938 17.5469 4.21875 17.0781ZM13.3125 9.53125C14.3906 10.4219 15 11.6875 15 13C15 14.3594 14.3906 15.625 13.3125 16.5156C13.125 16.6562 12.8438 16.75 12.6094 16.75C12.2812 16.75 11.9531 16.6094 11.7188 16.3281C11.3438 15.8594 11.3906 15.1562 11.9062 14.7344C12.4219 14.3125 12.75 13.7031 12.75 13C12.75 12.3438 12.4219 11.7344 11.9062 11.3125C11.3906 10.8906 11.3438 10.1875 11.7188 9.71875C12.1406 9.25 12.8438 9.15625 13.3125 9.53125Z"
-                                            fill="#FF5E14" />
-                                    </svg>
-                                </div>
-                                <div class="text">
-                                    <p>Have any question? Give us call</p>
-                                    <a class="hover-moving-primary" href="call-to:+346-6778-89877">+346-6778-89877</a>
-                                </div>
-                            </div>
-                            <a href="about.html" class="tmp-btn btn-primary hover-icon-reverse" data-sal="slide-up"
-                                data-sal-duration="800" data-sal-delay="300">
-                                <span class="icon-reverse-wrapper">
-                                    <span class="btn-text">Explore More</span>
-                                    <span class="btn-icon"><i class="fa-solid fa-arrow-right"></i></span>
-                                    <span class="btn-icon"><i class="fa-solid fa-arrow-right"></i></span>
-                                </span>
-                            </a>
-
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-<!-- About Area End -->
-
-
-<!-- Service Area Start -->
-<section class="tmp-service-area area-3 tmp-section-gap">
-    <div class="container-3">
-        <div class="section-title-area-4 d-flex justify-content-between align-items-center">
-            <div class="left-side-content">
-                <p class="sub-title cg" data-sal="slide-up" data-sal-duration="800" data-sal-delay="100">OUR SERVICES
-                </p>
-                <h2 class="section-title tmp-title-split" data-sal="slide-up" data-sal-duration="800"
-                    data-sal-delay="300">Our Recently <br> Completed Services</h2>
-            </div>
-            <div class="right-side-text" data-sal="slide-up" data-sal-duration="800" data-sal-delay="500">
-                <p class="desc">Safety is at the core of everything we do. We maintain strict safety protocols and
-                    provide ongoing training to our team to ensure a safe working environment. Our commitment to safety.
-                </p>
-            </div>
-        </div>
-        <div class="section-inner mt--40">
-
-            <!-- Service Area End -->
-            <div class="slider-inner">
-                <div class="float-right">
-                    <div class="swiper tmpServiceSlider">
-                        <div class="swiper-wrapper">
-                            <div class="swiper-slide">
-                                <div class="service-wrapper-3">
-                                    <div class="image-area">
-                                        <a href="service-details.html">
-                                            <img loading="lazy" src="assets/images/service/17.webp" width="531" alt="">
-                                        </a>
-                                        <div class="content">
-                                            <a href="service-details.html"
-                                                class="tmp-icon-overlay-link-btn btn-bg-dark btn-xxl">
-                                                <span class="tmp-btn-overlay">
-                                                    <i class="tmp-icon fa-solid fa-arrow-right"></i>
-                                                    <i class="tmp-icon-bottom fa-solid fa-arrow-right"></i>
-                                                </span>
-                                            </a>
-                                            <p class="desc">Design customized solar power systems tailored to the
-                                                client's specific needs.Design customized solar.</p>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="swiper-slide">
-                                <div class="service-wrapper-3">
-                                    <div class="image-area">
-                                        <a href="service-details.html">
-                                            <img loading="lazy" src="assets/images/service/40.webp" width="531" alt="">
-                                        </a>
-                                        <div class="content">
-                                            <a href="service-details.html"
-                                                class="tmp-icon-overlay-link-btn btn-bg-dark btn-xxl">
-                                                <span class="tmp-btn-overlay">
-                                                    <i class="tmp-icon fa-solid fa-arrow-right"></i>
-                                                    <i class="tmp-icon-bottom fa-solid fa-arrow-right"></i>
-                                                </span>
-                                            </a>
-                                            <p class="desc">Design customized solar power systems tailored to the
-                                                client's specific needs.Design customized solar.</p>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="swiper-slide">
-                                <div class="service-wrapper-3">
-                                    <div class="image-area">
-                                        <a href="service-details.html">
-                                            <img loading="lazy" src="assets/images/service/41.webp" width="531" alt="">
-                                        </a>
-                                        <div class="content">
-                                            <a href="service-details.html"
-                                                class="tmp-icon-overlay-link-btn btn-bg-dark btn-xxl">
-                                                <span class="tmp-btn-overlay">
-                                                    <i class="tmp-icon fa-solid fa-arrow-right"></i>
-                                                    <i class="tmp-icon-bottom fa-solid fa-arrow-right"></i>
-                                                </span>
-                                            </a>
-                                            <p class="desc">Design customized solar power systems tailored to the
-                                                client's specific needs.Design customized solar.</p>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="swiper-slide">
-                                <div class="service-wrapper-3">
-                                    <div class="image-area">
-                                        <a href="service-details.html">
-                                            <img loading="lazy" src="assets/images/service/42.webp" width="531" alt="">
-                                        </a>
-                                        <div class="content">
-                                            <a href="service-details.html"
-                                                class="tmp-icon-overlay-link-btn btn-bg-dark btn-xxl">
-                                                <span class="tmp-btn-overlay">
-                                                    <i class="tmp-icon fa-solid fa-arrow-right"></i>
-                                                    <i class="tmp-icon-bottom fa-solid fa-arrow-right"></i>
-                                                </span>
-                                            </a>
-                                            <p class="desc">Design customized solar power systems tailored to the
-                                                client's specific needs.Design customized solar.</p>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="swiper-slide">
-                                <div class="service-wrapper-3">
-                                    <div class="image-area">
-                                        <a href="service-details.html">
-                                            <img loading="lazy" src="assets/images/service/43.webp" width="531" alt="">
-                                        </a>
-                                        <div class="content">
-                                            <a href="service-details.html"
-                                                class="tmp-icon-overlay-link-btn btn-bg-dark btn-xxl">
-                                                <span class="tmp-btn-overlay">
-                                                    <i class="tmp-icon fa-solid fa-arrow-right"></i>
-                                                    <i class="tmp-icon-bottom fa-solid fa-arrow-right"></i>
-                                                </span>
-                                            </a>
-                                            <p class="desc">Design customized solar power systems tailored to the
-                                                client's specific needs.Design customized solar.</p>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="slider-button">
-                    <div class="swiper-btn swiper-button-prev">
-                        <div class="custom-overfolow-btn">
-                            <i class="invers-icon fal fa-arrow-left"></i>
-                            <i class="invers-icon-top fal fa-arrow-left"></i>
-                        </div>
-                    </div>
-                    <div class="swiper-btn swiper-button-next">
-                        <div class="custom-overfolow-btn">
-                            <i class="invers-icon fal fa-arrow-right"></i>
-                            <i class="invers-icon-top fal fa-arrow-right"></i>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-<section class="tmp-working-process-area tmp-section-gap">
-    <div class="container-3">
-        <div class="section-title-area-3">
-            <p class="sub-title cg" data-sal="slide-up" data-sal-duration="800" data-sal-delay="100">WORKING PROCESS</p>
-            <h2 class="section-title tmp-title-split" data-sal="slide-up" data-sal-duration="800" data-sal-delay="300">
-                Our Work Process</h2>
-        </div>
-        <div class="section-inner mt--60 mt_sm--30">
-            <div class="row g-5">
-                <div class="col-lg-3 col-md-6" data-sal="slide-up" data-sal-duration="800" data-sal-delay="000">
-                    <div class="working-process-wrapper5 cp-none">
-                        <div class="image-area">
-                            <a href="#">
-                                <img loading="lazy" src="assets/images/service/18.webp" alt="">
-                            </a>
-                            <div class="content">
-                                <p class="number">01</p>
-                                <h3 class="title"><a href="#">Planning Phase</a></h3>
-                                <p class="desc">Site location, client’s needs, and the required construction work.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-lg-3 col-md-6" data-sal="slide-up" data-sal-duration="800" data-sal-delay="200">
-                    <div class="working-process-wrapper5 cp-none">
-                        <div class="image-area">
-                            <a href="#">
-                                <img loading="lazy" src="assets/images/service/19.webp" alt="">
-                            </a>
-                            <div class="content">
-                                <p class="number">02</p>
-                                <h3 class="title"><a href="#">Site Checking</a></h3>
-                                <p class="desc">Site location, client’s needs, and the required construction work.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-lg-3 col-md-6" data-sal="slide-up" data-sal-duration="800" data-sal-delay="400">
-                    <div class="working-process-wrapper5 cp-none">
-                        <div class="image-area">
-                            <a href="#">
-                                <img loading="lazy" src="assets/images/service/20.webp" alt="">
-                            </a>
-                            <div class="content">
-                                <p class="number">03</p>
-                                <h3 class="title"><a href="#">Start Building</a></h3>
-                                <p class="desc">Site location, client’s needs, and the required construction work.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-lg-3 col-md-6" data-sal="slide-up" data-sal-duration="800" data-sal-delay="600">
-                    <div class="working-process-wrapper5 cp-none">
-                        <div class="image-area">
-                            <a href="#">
-                                <img loading="lazy" src="assets/images/service/21.webp" alt="">
-                            </a>
-                            <div class="content">
-                                <p class="number">04</p>
-                                <h3 class="title"><a href="#">Project Control</a></h3>
-                                <p class="desc">Site location, client’s needs, and the required construction work.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-        <div class="section-bottom-video-area bg-2 mt--60">
-            <a class="rounded-player-2 popup-video position-center with-animation btn-white-color"
-                href="https://www.youtube.com/watch?v=do7aB3efxiY">
-                <span class="play-icon"></span>
-            </a>
-        </div>
-    </div>
-</section>
-<!-- Working Process Area End -->
-
-<!-- Project Area Start -->
-<section class="tmp-project-area three tmp-section-gap project-bg">
-    <div class="container-3">
-        <div class="section-inner">
-            <div class="row g-5">
-                <div class="col-lg-6">
-                    <div class="left">
-                        <div class="section-title-area-4 mb--50">
-                            <p class="sub-title cg" data-sal="slide-up" data-sal-duration="800" data-sal-delay="100">OUR
-                                WORKS</p>
-                            <h2 class="section-title tmp-title-split" data-sal="slide-up" data-sal-duration="800"
-                                data-sal-delay="300">Building Your Future <br> with Expert Craftsmanship</h2>
-                            <p class="desc" data-sal="slide-up" data-sal-duration="800" data-sal-delay="500">Our skilled
-                                team evaluates every site carefully and <br> provides professional construction planning
-                                tailored to your project.</p>
-                        </div>
-
-                        <div class="project-wrapper2 cp-none mb--30" data-sal="slide-up" data-sal-duration="800"
-                            data-sal-delay="000">
-                            <div class="image-area">
-                                <a href="portfolio-details.html">
-                                    <img loading="lazy" src="assets/images/working-process/16.webp" alt="">
-                                </a>
-                                <div class="content">
-                                    <p class="sub-title">Prime Construction</p>
-                                    <h3 class="title"><a href="portfolio-details.html">A Showcase of Our Building
-                                            Projects</a></h3>
-                                    <a href="portfolio-details.html"
-                                        class="tmp-btn btn-border btn-bg-dark hover-icon-reverse btn-sm">
-                                        <span class="icon-reverse-wrapper">
-                                            <span class="btn-text">View Details</span>
-                                            <span class="btn-icon"><i class="fa-solid fa-arrow-right"></i></span>
-                                            <span class="btn-icon"><i class="fa-solid fa-arrow-right"></i></span>
-                                        </span>
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="project-wrapper2 cp-none" data-sal="slide-up" data-sal-duration="800"
-                            data-sal-delay="000">
-                            <div class="image-area">
-                                <a href="portfolio-details.html">
-                                    <img loading="lazy" src="assets/images/working-process/17.webp" alt="">
-                                </a>
-                                <div class="content">
-                                    <p class="sub-title">Prime Construction</p>
-                                    <h3 class="title"><a href="portfolio-details.html">An Installation from Our Major
-                                            Builds</a></h3>
-                                    <a href="portfolio-details.html"
-                                        class="tmp-btn btn-border btn-bg-dark hover-icon-reverse btn-sm">
-                                        <span class="icon-reverse-wrapper">
-                                            <span class="btn-text">View Details</span>
-                                            <span class="btn-icon"><i class="fa-solid fa-arrow-right"></i></span>
-                                            <span class="btn-icon"><i class="fa-solid fa-arrow-right"></i></span>
-                                        </span>
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-
-                    </div>
-                </div>
-
-                <div class="col-lg-6">
-                    <div class="right">
-
-                        <div class="project-wrapper2 cp-none mb--30" data-sal="slide-up" data-sal-duration="800"
-                            data-sal-delay="000">
-                            <div class="image-area">
-                                <a href="portfolio-details.html">
-                                    <img loading="lazy" src="assets/images/working-process/18.webp" alt="">
-                                </a>
-                                <div class="content">
-                                    <p class="sub-title">Prime Construction</p>
-                                    <h3 class="title"><a href="portfolio-details.html">A Development from Our Core
-                                            Projects</a></h3>
-                                    <a href="portfolio-details.html"
-                                        class="tmp-btn btn-border btn-bg-dark hover-icon-reverse btn-sm">
-                                        <span class="icon-reverse-wrapper">
-                                            <span class="btn-text">View Details</span>
-                                            <span class="btn-icon"><i class="fa-solid fa-arrow-right"></i></span>
-                                            <span class="btn-icon"><i class="fa-solid fa-arrow-right"></i></span>
-                                        </span>
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="project-wrapper2 cp-none mb--50 mb_sm--30" data-sal="slide-up"
-                            data-sal-duration="800" data-sal-delay="000">
-                            <div class="image-area">
-                                <a href="portfolio-details.html">
-                                    <img loading="lazy" src="assets/images/working-process/19.webp" alt="">
-                                </a>
-                                <div class="content">
-                                    <p class="sub-title">Prime Construction</p>
-                                    <h3 class="title"><a href="portfolio-details.html">Beginning of Our Signature
-                                            Projects</a></h3>
-                                    <a href="portfolio-details.html"
-                                        class="tmp-btn btn-border btn-bg-dark hover-icon-reverse btn-sm">
-                                        <span class="icon-reverse-wrapper">
-                                            <span class="btn-text">View Details</span>
-                                            <span class="btn-icon"><i class="fa-solid fa-arrow-right"></i></span>
-                                            <span class="btn-icon"><i class="fa-solid fa-arrow-right"></i></span>
-                                        </span>
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="bottom-content" data-sal="slide-up" data-sal-duration="800" data-sal-delay="300">
-                            <div class="shape"><img src="assets/images/working-process/shape-01.svg" alt=""></div>
-                            <p class="desc">We take pride in delivering reliable construction solutions that ensure
-                                safety, durability, and long-term value for every client we serve.</p>
-                            <a href="portfolio.html" class="tmp-btn btn-primary hover-icon-reverse">
-                                <span class="icon-reverse-wrapper">
-                                    <span class="btn-text">All Projects</span>
-                                    <span class="btn-icon"><i class="fa-solid fa-arrow-right"></i></span>
-                                    <span class="btn-icon"><i class="fa-solid fa-arrow-right"></i></span>
-                                </span>
-                            </a>
-                        </div>
-
-                    </div>
-                </div>
-            </div>
-
-        </div>
-    </div>
-</section>
-<!-- Project Area End -->
-
-<!-- Testimonials Area Start -->
-<section class="tmp-testimonials-area2 tmp-section-gapTop pb--60 bg-white">
-    <div class="container-3">
-        <div class="section-title-area-3">
-            <p class="sub-title cg" data-sal="slide-up" data-sal-duration="800" data-sal-delay="100">OUR TESTIMONIAL</p>
-            <h2 class="section-title tmp-title-split" data-sal="slide-up" data-sal-duration="800" data-sal-delay="300">
-                Chosen by Industry Leaders <br> Worldwide</h2>
-        </div>
-        <div class="slider-inner mt--60">
-            <div class="swiper tmpTestimonialSlider2">
-                <div class="swiper-wrapper">
-                    <div class="swiper-slide">
-                        <div class="testimonial-wrapper2 v2">
-                            <div class="author-area">
-                                <div class="image">
-                                    <img src="assets/images/testimonials/07.webp" alt="">
-                                </div>
-                                <div class="author-content">
-                                    <h3 class="title">Robert Wilson</h3>
-                                    <p class="designation">Project Manager</p>
-                                </div>
-                            </div>
-                            <p class="desc">Choosing BuildPro for our renovation was one of the best decisions we made.
-                                From the first site visit to the final handover, their team maintained outstanding
-                                professionalism.</p>
-                            <ul class="star-rating">
-                                <li><i class="fas fa-star"></i></li>
-                                <li><i class="fas fa-star"></i></li>
-                                <li><i class="fas fa-star"></i></li>
-                                <li><i class="fas fa-star"></i></li>
-                                <li><i class="fas fa-star"></i></li>
-                            </ul>
-                        </div>
-                    </div>
-                    <div class="swiper-slide">
-                        <div class="testimonial-wrapper2 v2">
-                            <div class="author-area">
-                                <div class="image">
-                                    <img src="assets/images/testimonials/08.webp" alt="">
-                                </div>
-                                <div class="author-content">
-                                    <h3 class="title">Michael Thomas</h3>
-                                    <p class="designation">Real Estate Developer</p>
-                                </div>
-                            </div>
-                            <p class="desc">Choosing BuildPro for our renovation was one of the best decisions we made.
-                                From the first site visit to the final handover, their team maintained outstanding
-                                professionalism.</p>
-                            <ul class="star-rating">
-                                <li><i class="fas fa-star"></i></li>
-                                <li><i class="fas fa-star"></i></li>
-                                <li><i class="fas fa-star"></i></li>
-                                <li><i class="fas fa-star"></i></li>
-                                <li><i class="fas fa-star"></i></li>
-                            </ul>
-                        </div>
-                    </div>
-                    <div class="swiper-slide">
-                        <div class="testimonial-wrapper2 v2">
-                            <div class="author-area">
-                                <div class="image">
-                                    <img src="assets/images/testimonials/07.webp" alt="">
-                                </div>
-                                <div class="author-content">
-                                    <h3 class="title">Robert Wilson</h3>
-                                    <p class="designation">Project Manager</p>
-                                </div>
-                            </div>
-                            <p class="desc">Choosing BuildPro for our renovation was one of the best decisions we made.
-                                From the first site visit to the final handover, their team maintained outstanding
-                                professionalism.</p>
-                            <ul class="star-rating">
-                                <li><i class="fas fa-star"></i></li>
-                                <li><i class="fas fa-star"></i></li>
-                                <li><i class="fas fa-star"></i></li>
-                                <li><i class="fas fa-star"></i></li>
-                                <li><i class="fas fa-star"></i></li>
-                            </ul>
-                        </div>
-                    </div>
-                    <div class="swiper-slide">
-                        <div class="testimonial-wrapper2 v2">
-                            <div class="author-area">
-                                <div class="image">
-                                    <img src="assets/images/testimonials/08.webp" alt="">
-                                </div>
-                                <div class="author-content">
-                                    <h3 class="title">Michael Thomas</h3>
-                                    <p class="designation">Real Estate Developer</p>
-                                </div>
-                            </div>
-                            <p class="desc">Choosing BuildPro for our renovation was one of the best decisions we made.
-                                From the first site visit to the final handover, their team maintained outstanding
-                                professionalism.</p>
-                            <ul class="star-rating">
-                                <li><i class="fas fa-star"></i></li>
-                                <li><i class="fas fa-star"></i></li>
-                                <li><i class="fas fa-star"></i></li>
-                                <li><i class="fas fa-star"></i></li>
-                                <li><i class="fas fa-star"></i></li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-                <div class="swiper-navigation-area">
-                    <div class="swiper-btn swiper-button-prev"><i class="fal fa-arrow-left"></i></div>
-                    <div class="swiper-btn swiper-button-next"><i class="fal fa-arrow-right"></i></div>
-                </div>
-            </div>
-
-        </div>
-    </div>
-</section>
-<!-- Testimonials Area End -->
-
-<!-- Brand Area Start -->
-<div class="tmp-brand-area area-4 tmp-section-gapBottom bg-white">
-    <div class="container-3">
-        <div class="section-inner">
-            <div class="swiper tmpBrandSlider small-brand">
-                <div class="swiper-wrapper">
-                    <div class="swiper-slide">
-                        <div class="brand-wrapper">
-                            <div class="image-area">
-                                <a href="team-details.html">
-                                    <img src="assets/images/brand/partner-5.webp" alt="">
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="swiper-slide">
-                        <div class="brand-wrapper">
-                            <div class="image-area">
-                                <a href="team-details.html">
-                                    <img src="assets/images/brand/partner-3.webp" alt="">
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="swiper-slide">
-                        <div class="brand-wrapper">
-                            <div class="image-area">
-                                <a href="team-details.html">
-                                    <img src="assets/images/brand/partner-6.webp" alt="">
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="swiper-slide">
-                        <div class="brand-wrapper">
-                            <div class="image-area">
-                                <a href="team-details.html">
-                                    <img src="assets/images/brand/partner-1.webp" alt="">
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="swiper-slide">
-                        <div class="brand-wrapper">
-                            <div class="image-area">
-                                <a href="team-details.html">
-                                    <img src="assets/images/brand/partner-2.webp" alt="">
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="swiper-slide">
-                        <div class="brand-wrapper">
-                            <div class="image-area">
-                                <a href="team-details.html">
-                                    <img src="assets/images/brand/partner-6.webp" alt="">
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="swiper-slide">
-                        <div class="brand-wrapper">
-                            <div class="image-area">
-                                <a href="team-details.html">
-                                    <img src="assets/images/brand/partner-7.webp" alt="">
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="swiper-slide">
-                        <div class="brand-wrapper">
-                            <div class="image-area">
-                                <a href="team-details.html">
-                                    <img src="assets/images/brand/partner-3.webp" alt="">
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="swiper-slide">
-                        <div class="brand-wrapper">
-                            <div class="image-area">
-                                <a href="team-details.html">
-                                    <img src="assets/images/brand/partner-1.webp" alt="">
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="swiper-slide">
-                        <div class="brand-wrapper">
-                            <div class="image-area">
-                                <a href="team-details.html">
-                                    <img src="assets/images/brand/partner-5.webp" alt="">
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="swiper-navigation">
-                    <div class="swiper-btn swiper-button-prev">
-                        <div class="custom-overfolow-btn">
-                            <i class="invers-icon fal fa-arrow-left"></i>
-                            <i class="invers-icon-top fal fa-arrow-left"></i>
-                        </div>
-                    </div>
-                    <div class="swiper-btn swiper-button-next">
-                        <div class="custom-overfolow-btn">
-                            <i class="invers-icon fal fa-arrow-right"></i>
-                            <i class="invers-icon-top fal fa-arrow-right"></i>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
-<!-- Brand Area End -->
-
-<!-- Team Area Start -->
-<section class="tmp-team-area2 tmp-section-gap">
-    <div class="container-3">
-        <div class="section-title-area-3">
-            <p class="sub-title cg" data-sal="slide-up" data-sal-duration="800" data-sal-delay="100">OUR TEAM</p>
-            <h2 class="section-title tmp-title-split" data-sal="slide-up" data-sal-duration="800" data-sal-delay="300">
-                Our Expert Team</h2>
-        </div>
-        <div class="section-inner mt--60 mt_sm--30">
-            <div class="row g-5">
-                <div class="col-lg-3 col-md-6" data-sal="slide-up" data-sal-duration="800" data-sal-delay="000">
-                    <div class="team-wrapper2">
-                        <div class="image-area">
-                            <a href="team-details.html">
-                                <img src="assets/images/team/12.webp" alt="">
-                            </a>
-                            <div class="social-wrapper">
-                                <ul>
-                                    <li><a href="#"><i class="fa-brands fa-facebook-f"></i></a></li>
-                                    <li><a href="#"><i class="fa-brands fa-twitter"></i></a></li>
-                                    <li><a href="#"><i class="fa-brands fa-youtube"></i></a></li>
-                                    <li><a href="#"><i class="fa-brands fa-linkedin-in"></i></a></li>
-                                </ul>
-                            </div>
-                        </div>
-                        <div class="content-area">
-                            <h3 class="title"><a href="team-details.html">Michael Roberts</a>
-                                <a href="team-details.html" class="tmp-icon-overlay-link-btn">
-                                    <span class="tmp-btn-overlay">
-                                        <i class="tmp-icon fa-solid fa-arrow-right"></i>
-                                        <i class="tmp-icon-bottom fa-solid fa-arrow-right"></i>
-                                    </span>
-                                </a>
-                            </h3>
-                            <p class="designation">Project Manager</p>
-                            <a href="mail-to:michael@constructx.com" class="email"><i
-                                    class="fa-regular fa-envelope"></i>micha@constx.com</a>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-lg-3 col-md-6" data-sal="slide-up" data-sal-duration="800" data-sal-delay="200">
-                    <div class="team-wrapper2">
-                        <div class="image-area">
-                            <a href="team-details.html">
-                                <img src="assets/images/team/13.webp" alt="">
-                            </a>
-                            <div class="social-wrapper">
-                                <ul>
-                                    <li><a href="#"><i class="fa-brands fa-facebook-f"></i></a></li>
-                                    <li><a href="#"><i class="fa-brands fa-twitter"></i></a></li>
-                                    <li><a href="#"><i class="fa-brands fa-youtube"></i></a></li>
-                                    <li><a href="#"><i class="fa-brands fa-linkedin-in"></i></a></li>
-                                </ul>
-                            </div>
-                        </div>
-                        <div class="content-area">
-                            <h3 class="title"><a href="team-details.html">Sarah Williams</a>
-                                <a href="team-details.html" class="tmp-icon-overlay-link-btn">
-                                    <span class="tmp-btn-overlay">
-                                        <i class="tmp-icon fa-solid fa-arrow-right"></i>
-                                        <i class="tmp-icon-bottom fa-solid fa-arrow-right"></i>
-                                    </span>
-                                </a>
-                            </h3>
-                            <p class="designation">Civil Engineer</p>
-                            <a href="mail-to:sarah@constructx.com" class="email"><i
-                                    class="fa-regular fa-envelope"></i>sar@constx.com</a>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-lg-3 col-md-6" data-sal="slide-up" data-sal-duration="800" data-sal-delay="400">
-                    <div class="team-wrapper2">
-                        <div class="image-area">
-                            <a href="team-details.html">
-                                <img src="assets/images/team/14.webp" alt="">
-                            </a>
-                            <div class="social-wrapper">
-                                <ul>
-                                    <li><a href="#"><i class="fa-brands fa-facebook-f"></i></a></li>
-                                    <li><a href="#"><i class="fa-brands fa-twitter"></i></a></li>
-                                    <li><a href="#"><i class="fa-brands fa-youtube"></i></a></li>
-                                    <li><a href="#"><i class="fa-brands fa-linkedin-in"></i></a></li>
-                                </ul>
-                            </div>
-                        </div>
-                        <div class="content-area">
-                            <h3 class="title"><a href="team-details.html">David Thompson</a>
-                                <a href="team-details.html" class="tmp-icon-overlay-link-btn">
-                                    <span class="tmp-btn-overlay">
-                                        <i class="tmp-icon fa-solid fa-arrow-right"></i>
-                                        <i class="tmp-icon-bottom fa-solid fa-arrow-right"></i>
-                                    </span>
-                                </a>
-                            </h3>
-                            <p class="designation">Site Supervisor</p>
-                            <a href="mail-to:david@constructx.com" class="email"><i
-                                    class="fa-regular fa-envelope"></i>dav@constx.com</a>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-lg-3 col-md-6" data-sal="slide-up" data-sal-duration="800" data-sal-delay="600">
-                    <div class="team-wrapper2">
-                        <div class="image-area">
-                            <a href="team-details.html">
-                                <img src="assets/images/team/15.webp" alt="">
-                            </a>
-                            <div class="social-wrapper">
-                                <ul>
-                                    <li><a href="#"><i class="fa-brands fa-facebook-f"></i></a></li>
-                                    <li><a href="#"><i class="fa-brands fa-twitter"></i></a></li>
-                                    <li><a href="#"><i class="fa-brands fa-youtube"></i></a></li>
-                                    <li><a href="#"><i class="fa-brands fa-linkedin-in"></i></a></li>
-                                </ul>
-                            </div>
-                        </div>
-                        <div class="content-area">
-                            <h3 class="title"><a href="team-details.html">Emma Wilson</a>
-                                <a href="team-details.html" class="tmp-icon-overlay-link-btn">
-                                    <span class="tmp-btn-overlay">
-                                        <i class="tmp-icon fa-solid fa-arrow-right"></i>
-                                        <i class="tmp-icon-bottom fa-solid fa-arrow-right"></i>
-                                    </span>
-                                </a>
-                            </h3>
-                            <p class="designation">Electrical Engineer</p>
-                            <a href="mail-to:emma@constructx.com" class="email"><i
-                                    class="fa-regular fa-envelope"></i>em@constx.com</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-        </div>
-    </div>
-</section>
-<!-- tmp footer area start -->
-<div class="tmp-footer-area footer-one footer-bg pt--200 mt--120">
-    <div class="container-3">
-        <div class="row">
-            <div class="col-lg-12 p-0">
-                <div class="main-footer-one-area six pt--80 pb--60">
-
-                    <!-- Company -->
                     <div class="single-footer-inner company">
                         <div class="body two">
                             <h3 class="footer-title">
                                 Company
-                                <img src="assets/images/footer/line-2.svg" alt="">
                             </h3>
                             <div class="use-full-link-wrapper">
                                 <a href="about.html" class="single hover-moving-primary">
-                                    About Company
+                                    About Us
                                 </a>
-                                <a href="service.html" class="single hover-moving-primary">
+                                <a href="#" class="single hover-moving-primary">
                                     Services
                                 </a>
-                                <a href="clients.html" class="single hover-moving-primary">
-                                    Our Projects
+                                <a href="company-history.html" class="single hover-moving-primary">
+                                    History
                                 </a>
-                                <a href="contact.html" class="single hover-moving-primary">
-                                    Contact Info
+                                <a href="service.html" class="single hover-moving-primary">
+                                    Our Clients
                                 </a>
-                                <a href="pricing.html" class="single hover-moving-primary">
-                                    Project Pricing
+                                <a href="team.html" class="single hover-moving-primary">
+                                    Contact Us
                                 </a>
                                 <a href="gallery.html" class="single hover-moving-primary">
-                                    Work Gallery
+                                    Gallery
                                 </a>
                             </div>
                         </div>
                     </div>
-
-                    <!-- Services -->
                     <div class="single-footer-inner service">
                         <div class="body three">
                             <h3 class="footer-title">
                                 Services
-                                <img src="assets/images/footer/line-2.svg" alt="">
                             </h3>
                             <div class="use-full-link-wrapper">
-                                <a href="service-details.html" class="single hover-moving-primary">
-                                    Structural Planning
+                                <a href="about.html" class="single hover-moving-primary">
+                                    Site Assessment
                                 </a>
-                                <a href="service-details.html" class="single hover-moving-primary">
-                                    Building Design
+                                <a href="#" class="single hover-moving-primary">
+                                    System Design
                                 </a>
-                                <a href="service-details.html" class="single hover-moving-primary">
-                                    Project Documentation
+                                <a href="service.html" class="single hover-moving-primary">
+                                    Documentation
                                 </a>
-                                <a href="service-details.html" class="single hover-moving-primary">
-                                    Site Construction
+                                <a href="team.html" class="single hover-moving-primary">
+                                    Our Exparts
                                 </a>
-                                <a href="service-details.html" class="single hover-moving-primary">
-                                    Repair & Renovation
+                                <a href="contact.html" class="single hover-moving-primary">
+                                    Contact Us
                                 </a>
-                                <a href="service-details.html" class="single hover-moving-primary">
-                                    Quality Inspection
+                                <a href="contact.html" class="single hover-moving-primary">
+                                    Commissioning
                                 </a>
                             </div>
                         </div>
                     </div>
-
-                    <!-- Contact -->
                     <div class="single-footer-inner contact">
                         <div class="body four">
                             <h3 class="footer-title">
                                 Need Help?
-                                <img src="assets/images/footer/line-2.svg" alt="">
                             </h3>
                             <div class="contactus-link-wrapper">
                                 <div class="single d-block">
-                                    <p class="text">Call Us Directly</p>
+                                    <p class="text">Call US Directly?</p>
                                     <div class="phone">
                                         <p>Phone:</p>
-                                        <a href="call-to_254982156213.html" class="number hover-moving-primary">
+                                        <a href="call-to:254982156213" class="number hover-moving-primary">
                                             +254 (98) 2156 213
                                         </a>
                                     </div>
                                 </div>
                                 <div class="single d-block">
-                                    <p class="text">Need Support?</p>
+                                    <p class="text">For Support?</p>
                                     <div class="phone">
                                         <p>Email:</p>
-                                        <a href="mail-to_help%40constx.com.html" class="number hover-moving-primary">
-                                            support@constx.com
+                                        <a href="mail-to:help@constx.com" class="number hover-moving-primary">
+                                            help@constx.com
                                         </a>
                                     </div>
                                 </div>
                             </div>
                         </div>
                     </div>
-
-                    <!-- Newsletter -->
                     <div class="single-footer-inner newsletter">
                         <div class="body five">
                             <h3 class="footer-title">
                                 Subscribe Now
-                                <img src="assets/images/footer/line-2.svg" alt="">
                             </h3>
                             <div class="newsletter-area">
-                                <p class="desc mb--20">
-                                    Subscribe for construction updates, project insights and industry news.
-                                </p>
+                                <p class="desc mb--20">Subscribe our newsletter to get the latest news and updates!</p>
                                 <form action="#" class="form">
                                     <div class="single-input-wrapper">
                                         <input type="email" name="email" placeholder="Enter your email" required>
-                                        <button type="submit" class="form-btn tmp-btn btn-primary"
-                                            aria-label="Subscribe"><i class="fal fa-envelope"></i></button>
+                                        <button type="submit" class="form-btn tmp-btn btn-primary"><i
+                                                class="fal fa-envelope"></i></button>
                                     </div>
                                 </form>
                             </div>
                         </div>
                     </div>
-
-                    <!-- Logo Area -->
-                    <div class="single-footer-inner logo-area">
-                        <div class="body one">
-                            <div class="logo mb--25">
-                                <a href="{{ route('home') }}">
-                                    <img src="assets/images/logo/02-main.svg" alt="">
-                                </a>
-                            </div>
-                            <p class="desc mb--10">
-                                We build strong, safe and innovative structures built to last.
-                            </p>
-
-                            <div class="social-share-wrapper-1 style-footer">
-                                <ul class="social-stylle-one justify-content-start mt--20">
-                                    <li><a target="_blank" href="https://www.facebook.com/"><i
-                                                class="fa-brands fa-facebook-f"></i></a></li>
-                                    <li><a target="_blank" href="https://x.com/"><i
-                                                class="fa-brands fa-twitter"></i></a></li>
-                                    <li><a target="_blank" href="https://www.instagram.com/"><i
-                                                class="fa-brands fa-instagram"></i></a></li>
-                                    <li><a target="_blank" href="https://www.linkedin.com/"><i
-                                                class="fa-brands fa-linkedin-in"></i></a></li>
-                                    <li><a target="_blank" href="https://www.tiktok.com/"><i
-                                                class="fa-brands fa-tiktok"></i></a></li>
-                                </ul>
-                            </div>
-
-                        </div>
-                    </div>
-
                 </div>
             </div>
         </div>
-    </div>
-
-    <!-- Copyright -->
-    <div class="copyright-area-one cg">
-        <div class="container-3">
+        <div class="copyright-area-one">
             <div class="row justify-content-between">
-                <div class="col-md-6">
-                    <div class="wrapper text-start">
+                <div class="col-lg-6 col-md-12 col-sm-12">
+                    <div class="wrapper text-start text-md-center text-lg-start">
                         <p>© Copyright
                             <span id="year"></span>
                             by <a class="hover-moving-primary" target="_blank"
@@ -1576,8 +754,8 @@
                         </p>
                     </div>
                 </div>
-                <div class="col-md-6">
-                    <ul class="copyright-links">
+                <div class="col-lg-6 col-md-12 col-sm-12">
+                    <ul class="copyright-links justify-content-md-center justify-content-lg-end">
                         <li>
                             <a class="hover-moving-primary" href="privacy-policy.html">Privacy policy</a>
                         </li>
@@ -1590,7 +768,6 @@
         </div>
     </div>
 </div>
-
 <!-- tmp footer area end -->
 
 <!-- header style two -->
@@ -1606,8 +783,8 @@
         <div class="inner-content">
             <h4 class="title">We Build Building and Great Constructive Homes.</h4>
             <p class="disc">
-                We successfully cope with tasks of varying complexity, provide long-term guarantees and regularly
-                master new technologies.
+                We successfully cope with tasks of varying complexity, provide long-term guarantees and regularly master
+                new technologies.
             </p>
             <div class="footer">
                 <h4 class="title">Got a project in mind?</h4>
@@ -1696,8 +873,8 @@
                             <ul class="submenu-third-lvl mm-collapse">
 
                                 <li><a class="mobile-menu-link" href="service-details.html">Service Details</a></li>
-                                <li><a class="mobile-menu-link" href="service-details-two.html">Service Details
-                                        Two</a></li>
+                                <li><a class="mobile-menu-link" href="service-details-two.html">Service Details Two</a>
+                                </li>
                                 <li><a class="mobile-menu-link" href="service-details-slide.html">Service Details
                                         Slide</a></li>
                                 <li><a class="mobile-menu-link" href="service-details-gallery.html">Service Details
@@ -1706,8 +883,8 @@
                                         Video</a></li>
                                 <li><a class="mobile-menu-link" href="service-details-popup-video.html">Style Video
                                         Popup</a></li>
-                                <li><a class="mobile-menu-link" href="service-details-classic.html">Style Classic
-                                        <span class="invers-badge-card">Hot</span></a></li>
+                                <li><a class="mobile-menu-link" href="service-details-classic.html">Style Classic <span
+                                            class="invers-badge-card">Hot</span></a></li>
 
                             </ul>
                         </li>
@@ -1727,12 +904,11 @@
                             <a class="main" href="#">Project Details</a>
                             <ul class="submenu-third-lvl mm-collapse">
 
-                                <li><a class="mobile-menu-link" href="portfolio-details.html">Project Details</a>
+                                <li><a class="mobile-menu-link" href="portfolio-details.html">Project Details</a></li>
+                                <li><a class="mobile-menu-link" href="portfolio-details-2.html">Project Details Two</a>
                                 </li>
-                                <li><a class="mobile-menu-link" href="portfolio-details-2.html">Project Details
-                                        Two</a></li>
-                                <li><a class="mobile-menu-link" href="portfolio-details-gallery.html">Project
-                                        Details Gallery</a></li>
+                                <li><a class="mobile-menu-link" href="portfolio-details-gallery.html">Project Details
+                                        Gallery</a></li>
                                 <li><a class="mobile-menu-link" href="portfolio-details-video.html">Project Details
                                         Video</a></li>
                                 <li><a class="mobile-menu-link" href="portfolio-details-slide.html">Project Details
@@ -1766,20 +942,20 @@
                                         Image</a></li>
                                 <li><a class="mobile-menu-link" href="blog-details-gallery.html">Blog Details
                                         Gallery</a></li>
-                                <li><a class="mobile-menu-link" href="blog-details-video.html">Blog Details
-                                        Video</a></li>
-                                <li><a class="mobile-menu-link" href="blog-details-video-popup.html">Blog Details
-                                        Video Popup</a></li>
-                                <li><a class="mobile-menu-link" href="blog-details-quote.html">Blog Details
-                                        Quote</a></li>
+                                <li><a class="mobile-menu-link" href="blog-details-video.html">Blog Details Video</a>
+                                </li>
+                                <li><a class="mobile-menu-link" href="blog-details-video-popup.html">Blog Details Video
+                                        Popup</a></li>
+                                <li><a class="mobile-menu-link" href="blog-details-quote.html">Blog Details Quote</a>
+                                </li>
                                 <li><a class="mobile-menu-link" href="blog-details-classic.html">Blog Details
                                         Classic</a></li>
                                 <li><a class="mobile-menu-link" href="blog-details-classic-video.html">Blog Classic
                                         Video</a></li>
                                 <li><a class="mobile-menu-link" href="blog-details-right-sidebar.html">Blog Details
                                         Sidebar</a></li>
-                                <li><a class="mobile-menu-link" href="blog-details-left-sidebar.html">Blog Details
-                                        Left Sidebar</a></li>
+                                <li><a class="mobile-menu-link" href="blog-details-left-sidebar.html">Blog Details Left
+                                        Sidebar</a></li>
                                 <li><a class="mobile-menu-link" href="#">Minimal Style<span
                                             class="invers-badge-card">Coming</span></a></li>
 
@@ -1814,10 +990,10 @@
     <!-- inner menu area desktop start -->
     <div class="inner-main-wrapper-desk style-one-sidebar d-none d-lg-block">
         <div class="header-area-wrapper">
-            <a href="{{ route('home') }}" class="logo">
+            <a href="index.html" class="logo">
                 <img src="assets/images/logo/02.svg" alt="logo">
             </a>
-            <a href="{{ route('home') }}" class="logo logo-yellow">
+            <a href="index.html" class="logo logo-yellow">
                 <img src="assets/images/logo/01.svg" alt="logo">
             </a>
             <button class="close-icon-menu" aria-label="close"><i class="far fa-times"></i></button>
@@ -1829,11 +1005,9 @@
             <div class="info-list-wrapper">
                 <ul>
                     <li><a href="#"><i class="fa-solid fa-phone"></i><span class="hover-moving-primary">+66 55 66 88
-                                99</span></a>
-                    </li>
+                                99</span></a></li>
                     <li><a href="#"><i class="fa-regular fa-envelope"></i><span
-                                class="hover-moving-primary">example@gmail.com</span></a>
-                    </li>
+                                class="hover-moving-primary">example@gmail.com</span></a></li>
                 </ul>
                 <ul class="mt--20">
                     <li><a href="#"><i class="fa-solid fa-location-crosshairs"></i><span
@@ -1880,6 +1054,138 @@
 
 <div class="mouse-cursor cursor-outer"></div>
 <div class="mouse-cursor cursor-inner"></div>
+
+
+<!-- cart area start -->
+<div class="cart-bar">
+    <div class="cart-header">
+        <h3 class="cart-heading">MY CART (3 ITEMS)</h3>
+        <div class="close-cart"><i class="fal fa-times"></i></div>
+    </div>
+    <div class="product-area">
+        <div class="product-item">
+            <div class="product-detail">
+                <a href="shop-details.html" class="product-thumb"><img src="assets/images/slider/image1.webp"
+                        alt="product-thumb"></a>
+                <div class="item-wrapper">
+                    <a href="shop-details.html"><span class="product-name">Concrete Mixer Pro</span></a>
+                    <div class="item-wrapper">
+                        <span class="product-qnty">1 ×</span>
+                        <span class="product-price">$198.00</span>
+                    </div>
+                </div>
+            </div>
+            <div class="cart-edit">
+                <div class="quantity-edit">
+                    <button aria-label="action" class="button"><i class="fal fa-minus minus"></i></button>
+                    <input type="text" class="input" value="3">
+                    <button aria-label="action" class="button plus">+<i class="fal fa-plus plus"></i></button>
+                </div>
+                <div class="item-wrapper d-flex mr--5 align-items-center">
+                    <a href="#" class="delete-cart"><i class="fal fa-times"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-item">
+            <div class="product-detail">
+                <a href="shop-details.html" class="product-thumb"><img src="assets/images/slider/image2.webp"
+                        alt="product-thumb"></a>
+                <div class="item-wrapper">
+                    <a href="shop-details.html"><span class="product-name">Heavy Duty Drill 1700W</span></a>
+                    <div class="item-wrapper">
+                        <span class="product-qnty">1 ×</span>
+                        <span class="product-price">$88.00</span>
+                    </div>
+                </div>
+            </div>
+            <div class="cart-edit">
+                <div class="quantity-edit">
+                    <button aria-label="action" class="button"><i class="fal fa-minus minus"></i></button>
+                    <input type="text" class="input" value="2">
+                    <button aria-label="action" class="button plus">+<i class="fal fa-plus plus"></i></button>
+                </div>
+                <div class="item-wrapper d-flex mr--5 align-items-center">
+                    <a href="#" class="delete-cart"><i class="fal fa-times"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-item last-child">
+            <div class="product-detail">
+                <a href="shop-details.html" class="product-thumb"><img src="assets/images/slider/image5.webp"
+                        alt="product-thumb"></a>
+                <div class="item-wrapper">
+                    <a href="shop-details.html"><span class="product-name">Steel Beam Cutter 10KW</span></a>
+                    <div class="item-wrapper">
+                        <span class="product-qnty">1 ×</span>
+                        <span class="product-price">$289.00</span>
+                    </div>
+                </div>
+            </div>
+            <div class="cart-edit">
+                <div class="quantity-edit">
+                    <button aria-label="action" class="button"><i class="fal fa-minus minus"></i></button>
+                    <input type="text" class="input" value="2">
+                    <button aria-label="action" class="button plus">+<i class="fal fa-plus plus"></i></button>
+                </div>
+                <div class="item-wrapper d-flex mr--5 align-items-center">
+                    <a href="#" class="delete-cart"><i class="fal fa-times"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-item">
+            <div class="product-detail">
+                <a href="shop-details.html" class="product-thumb"><img src="assets/images/slider/image1.webp"
+                        alt="product-thumb"></a>
+                <div class="item-wrapper">
+                    <a href="shop-details.html"><span class="product-name">Concrete Mixer Pro</span></a>
+                    <div class="item-wrapper">
+                        <span class="product-qnty">1 ×</span>
+                        <span class="product-price">$198.00</span>
+                    </div>
+                </div>
+            </div>
+            <div class="cart-edit">
+                <div class="quantity-edit">
+                    <button aria-label="action" class="button"><i class="fal fa-minus minus"></i></button>
+                    <input type="text" class="input" value="3">
+                    <button aria-label="action" class="button plus">+<i class="fal fa-plus plus"></i></button>
+                </div>
+                <div class="item-wrapper d-flex mr--5 align-items-center">
+                    <a href="#" class="delete-cart"><i class="fal fa-times"></i></a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="cart-bottom-area">
+        <span class="spend-shipping"><i class="fal fa-truck"></i> ADD <span class="amount">$199.00</span> MORE TO UNLOCK
+            FREE SHIPPING</span>
+        <span class="total-price">TOTAL: <span class="price">$556</span></span>
+
+        <a href="cart.html" class="tmp-btn btn-primary hover-icon-reverse mw-100">
+            <span class="icon-reverse-wrapper">
+                <span class="btn-text">VIEW CART</span>
+                <span class="btn-icon"><i class="fa-solid fa-arrow-right"></i></span>
+                <span class="btn-icon"><i class="fa-solid fa-arrow-right"></i></span>
+            </span>
+        </a>
+
+        <a href="checkout.html" class="tmp-btn btn-border hover-icon-reverse mw-100">
+            <span class="icon-reverse-wrapper">
+                <span class="btn-text">PROCEED TO CHECKOUT</span>
+                <span class="btn-icon"><i class="fa-solid fa-arrow-right"></i></span>
+                <span class="btn-icon"><i class="fa-solid fa-arrow-right"></i></span>
+            </span>
+        </a>
+    </div>
+</div>
+<!-- cart area end -->
+
+
 
 <div id="anywhere-home" class="">
 </div>
@@ -1986,8 +1292,8 @@
                                 <li><a href="#" class="text-uppercase">Interior</a></li>
                             </ul>
                             <h6 class="title">
-                                <a href="service-details.html" class="link">Interior Decoration, False Ceiling &
-                                    Design Work</a>
+                                <a href="service-details.html" class="link">Interior Decoration, False Ceiling & Design
+                                    Work</a>
                             </h6>
                         </div>
                     </div>
@@ -2051,11 +1357,33 @@
         </div>
     </div>
 </div><!-- /.open-search -->
-
-
-
 <div class="scrollbar-v show-on-scroll"></div>
 <div class="float-text show-on-scroll">
     <span><a href="#">Scroll to top</a></span>
 </div>
+
 @endsection
+
+@push('scripts')
+<script>
+    // Runs after the deferred theme scripts; 'livewire:navigated' also covers wire:navigate visits.
+    function initHeroSlider() {
+        var el = document.querySelector('.mySwiper-slider-classic');
+        if (!el || el.swiper || typeof Swiper === 'undefined') return; // skip if the theme already set it up
+
+        var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        new Swiper(el, {
+            loop: true,
+            effect: 'fade',
+            fadeEffect: { crossFade: true },
+            speed: 800,
+            autoplay: reduceMotion ? false : { delay: 6000, disableOnInteraction: false, pauseOnMouseEnter: true },
+            navigation: { nextEl: '.swiper-button-next', prevEl: '.swiper-button-prev' },
+        });
+    }
+
+    document.addEventListener('DOMContentLoaded', initHeroSlider);
+    document.addEventListener('livewire:navigated', initHeroSlider);
+</script>
+@endpush
