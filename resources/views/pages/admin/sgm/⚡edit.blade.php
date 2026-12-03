@@ -34,9 +34,9 @@ class extends Component {
         $this->sgm = $sgm;
         $this->designations = ManagementCategory::all();
 
-        $this->name = (string) $sgm->name;
-        $this->designation = (string) ($sgm->category_id ?? '');
-        $this->department = (string) $sgm->department;
+        $this->name = (string)$sgm->name;
+        $this->designation = (string)($sgm->category_id ?? '');
+        $this->department = (string)$sgm->department;
     }
 
     public function update(): void
@@ -58,9 +58,12 @@ class extends Component {
             'user_id' => Auth::id(),
         ]);
 
-        if ($this->picture) {
-            $this->sgm->clearMediaCollection('sgms');
 
+        if ($this->picture) {
+            // Delete only the first existing image
+            $this->sgm->getFirstMedia('sgms')?->delete();
+
+            // Upload the new image
             $this->sgm->addMedia($this->picture->getRealPath())
                 ->usingFileName($this->picture->getClientOriginalName())
                 ->toMediaCollection('sgms');
@@ -78,7 +81,7 @@ class extends Component {
     <h5 class="mt-4 text-xl text-gray-600">Edit Senior General Manager</h5>
 
     <!-- Session Status -->
-    <x-auth-session-status class="text-center" :status="session('status')" />
+    <x-auth-session-status class="text-center" :status="session('status')"/>
 
     <form wire:submit="update">
         <!-- Name -->
@@ -106,7 +109,7 @@ class extends Component {
                     @endforeach
                 </flux:select>
 
-                <flux:error name="designation" />
+                <flux:error name="designation"/>
             </flux:field>
         </div>
 
@@ -127,18 +130,19 @@ class extends Component {
             @if($picture)
                 <div class="mb-3">
                     <p class="mb-1 text-sm text-gray-500">{{ __('New Picture Preview') }}</p>
-                    <img src="{{ $picture->temporaryUrl() }}" alt="Preview" class="h-24 w-24 rounded object-cover" />
+                    <img src="{{ $picture->temporaryUrl() }}" alt="Preview" class="h-24 w-24 object-cover"/>
                 </div>
             @elseif($sgm->getFirstMediaUrl('sgms'))
-                <div class="mb-3">
+                <div class="my-5">
                     <p class="mb-1 text-sm text-gray-500">{{ __('Current Picture') }}</p>
-                    <img src="{{ $sgm->getFirstMediaUrl('sgms') }}" alt="{{ $sgm->name }}" class="h-24 w-24 rounded object-cover" />
+                    <img src="{{ $sgm->getFirstMediaUrl('sgms') }}" alt="{{ $sgm->name }}"
+                         class="h-24 w-24 rounded object-cover"/>
                 </div>
             @endif
 
             <flux:input
                 wire:model="picture"
-                :label="__('Profile Picture')"
+                :label="__('Change Profile Picture')"
                 type="file"
                 :placeholder="__('Attach file')"
             />

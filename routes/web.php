@@ -225,10 +225,12 @@ Route::get('document-sections/{documentSection:slug}/download', function (\App\M
 
 // urooj routes
 Route::livewire('document/{slug}', 'livewire.web.pdf-page')->name('documents.show');
+
 // Document Sections
 Route::livewire('document-sections', 'pages::document-sections.index')->name('document-sections.index');
 Route::livewire('document-sections/create', 'pages::document-sections.form')->name('document-sections.create');
 Route::livewire('document-sections/{documentSection}/edit', 'pages::document-sections.form')->name('document-sections.edit');
+
 // Flame Magazine
 // Route::livewire('flame-magazine', FlameMagazine::class)->name('flame-magazine');
 Route::livewire('media-posts', 'pages::media-posts.index')->name('media-posts.index');

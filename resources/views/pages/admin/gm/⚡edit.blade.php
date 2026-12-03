@@ -57,9 +57,11 @@ class extends Component {
         ]);
 
         if ($this->picture) {
-            $this->gm->clearMediaCollection('gms');
+            // Delete only the first existing image
+            $this->sgm->getFirstMedia('gms')?->delete();
 
-            $this->gm->addMedia($this->picture->getRealPath())
+            // Upload the new image
+            $this->sgm->addMedia($this->picture->getRealPath())
                 ->usingFileName($this->picture->getClientOriginalName())
                 ->toMediaCollection('gms');
         }
@@ -129,7 +131,7 @@ class extends Component {
                 <img
                     src="{{ $gm->getFirstMediaUrl('gms') }}"
                     alt="{{ $gm->name }}"
-                    class="h-20 w-20 rounded-lg object-cover"
+                    class="h-24 w-24 object-cover"
                 />
             </div>
         @endif
@@ -138,7 +140,7 @@ class extends Component {
         <div class="mt-4">
             <flux:input
                 wire:model="picture"
-                :label="__('Profile Picture')"
+                :label="__('Change Profile Picture')"
                 type="file"
                 :placeholder="__('Attach file')"
             />

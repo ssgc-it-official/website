@@ -12,12 +12,8 @@
 
                         <div class="row w-100 align-items-center px-3">
                             {{-- Headings --}}
-                            <div class="col-md-3 d-none d-md-block ps-5 fs-5">
-                                <div class="ps-5">
-                                    <div class="ps-4">
-                                        LOCATION
-                                    </div>
-                                </div>
+                            <div class="col-md-3 d-none d-md-block ps-4 fs-5">
+                                <div class="ps-2">LOCATION</div>
                             </div>
 
                             <div class="col-md-3 d-none d-md-block ps-4 fs-5">
@@ -34,10 +30,6 @@
                             {{-- Location Search --}}
                             <div class="col-12 col-md-3 py-2">
                                 <div class="d-flex align-items-center">
-                                    <label class="text-nowrap mb-0">
-                                        Search:
-                                    </label>
-
                                     <input class="ms-2 py-3 w-100 input-blue"
                                         style="min-width: 0; height:41px;"
                                         type="search"

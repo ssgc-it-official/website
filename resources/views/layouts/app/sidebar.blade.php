@@ -87,6 +87,21 @@
     </flux:sidebar.nav>
 
     <flux:sidebar.nav>
+        <flux:sidebar.group :heading="__('Financial Reports')" class="grid">
+            <flux:sidebar.item icon="plus" :href="route('admin.financial-reports.index')"
+                               :current="request()->routeIs('dashboard')" wire:navigate
+                               class="!bg-[#dddddd] hover:!bg-[#cccccc] hover:text-red-600">
+                {{ __('View') }}
+            </flux:sidebar.item>
+            <flux:sidebar.item icon="plus" :href="route('admin.financial-reports.create')"
+                               :current="request()->routeIs('dashboard')" wire:navigate
+                               class="!bg-[#dddddd] hover:!bg-[#cccccc] hover:text-red-600">
+                {{ __('Add') }}
+            </flux:sidebar.item>
+        </flux:sidebar.group>
+    </flux:sidebar.nav>
+
+    <flux:sidebar.nav>
         <flux:sidebar.group :heading="__('Menus')" class="grid">
             <flux:sidebar.item icon="plus" :href="route('admin.menus.index')" :current="request()->routeIs('dashboard')"
                                wire:navigate class="!bg-[#dddddd] hover:!bg-[#cccccc] hover:text-red-600">

@@ -779,7 +779,7 @@ class MenuItemsTableSeeder extends Seeder
             array (
                 'id' => 56,
                 'parent_id' => 4,
-                'title' => '71st Annual General Meeting',
+                'title' => '72nd Annual General Meeting',
                 'url' => '#',
                 'target' => '_self',
                 'icon' => NULL,
