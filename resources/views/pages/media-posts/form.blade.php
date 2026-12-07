@@ -80,6 +80,7 @@ new class extends Component {
             'gallery.*'    => ['image', 'max:4096'],
         ];
     }
+    
 
     protected function validationAttributes(): array
     {

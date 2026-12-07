@@ -10,6 +10,7 @@ class HomeController extends Controller
 {
     public function index()
     {
+
         $navItems = MenuItem::activeTree();
 
         $news = MediaPost::with('category')->where('category_id', 6)->latest()->take(3)->get();
