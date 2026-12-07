@@ -65,7 +65,7 @@ new class extends Component {
             'required', 'string', 'max:255', 'alpha_dash',
             Rule::unique('document_sections', 'slug')->ignore($this->documentSection?->id),
         ],
-        'pdf' => [$this->documentSection ? 'nullable' : 'required', 'file', 'mimes:pdf', 'max:10240'],
+        'pdf' => [$this->documentSection ? 'nullable' : 'required', 'file', 'mimes:pdf', 'max:51200'],
     ];
 }
 

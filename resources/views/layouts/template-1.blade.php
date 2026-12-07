@@ -5,38 +5,46 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description"
-          content="A modern and responsive construction website template built for construction, interior design, handyman, plumber, renovation and maintenance businesses. Clean design, fast performance and SEO optimized for professional service websites.">
+    <x-meta/>
+
     <!-- Place favicon.ico in the root directory -->
     <link rel="shortcut icon" type="image/x-icon" href="{{ asset('assets/images/fav.svg') }}">
+
     <title>
         {{ filled($title ?? null) ? $title.' - '.config('app.name', 'Laravel') : config('app.name', 'Laravel') }}
     </title>
+
     <link rel="preload" as="style"
           href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300..900&display=swap"
           onload="this.onload=null;this.rel='stylesheet'">
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Exo:ital,wght@0,100..900&display=swap"
           onload="this.onload=null;this.rel='stylesheet'">
+
     <noscript>
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300..900&display=swap">
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo:ital,wght@0,100..900&display=swap">
     </noscript>
 
     <!-- fontawesome css -->
-    <link rel="preload" href="{{ asset('assets/css/plugins/fontawesome.css') }}" as="style" onload="this.rel='stylesheet'">
+    <link rel="preload" href="{{ asset('assets/css/plugins/fontawesome.css') }}" as="style"
+          onload="this.rel='stylesheet'">
     <link rel="preload" href="{{ asset('assets/css/plugins/swiper.css') }}" as="style" onload="this.rel='stylesheet'">
+
     <!-- <link rel="preload" href="{{ asset('assets/css/plugins/aos.css') }}" as="style" onload="this.rel='stylesheet'"> -->
     <link rel="preload" href="{{ asset('assets/css/plugins/unicons.css') }}" as="style" onload="this.rel='stylesheet'">
-    <link rel="preload" href="{{ asset('assets/css/plugins/metismenu.css') }}" as="style" onload="this.rel='stylesheet'">
-    <link rel="preload" href="{{ asset('assets/css/plugins/magnific-popup.css') }}" as="style" onload="this.rel='stylesheet'">
-    <link rel="preload" href="{{ asset('assets/css/plugins/hover-revel.css') }}" as="style" onload="this.rel='stylesheet'">
-    <link rel="preload" href="{{ asset('assets/css/plugins/timepickers.min.css') }}" as="style" onload="this.rel='stylesheet'">
+    <link rel="preload" href="{{ asset('assets/css/plugins/metismenu.css') }}" as="style"
+          onload="this.rel='stylesheet'">
+    <link rel="preload" href="{{ asset('assets/css/plugins/magnific-popup.css') }}" as="style"
+          onload="this.rel='stylesheet'">
+    <link rel="preload" href="{{ asset('assets/css/plugins/hover-revel.css') }}" as="style"
+          onload="this.rel='stylesheet'">
+    <link rel="preload" href="{{ asset('assets/css/plugins/timepickers.min.css') }}" as="style"
+          onload="this.rel='stylesheet'">
     <link rel="preload" href="{{ asset('assets/css/plugins/odometer.css') }}" as="style" onload="this.rel='stylesheet'">
+
     <!-- bootstrap css -->
-    <link rel="preload" href="{{ asset('assets/css/vendor/bootstrap.min.css') }}" as="style" onload="this.rel='stylesheet'">
+    <link rel="preload" href="{{ asset('assets/css/vendor/bootstrap.min.css') }}" as="style"
+          onload="this.rel='stylesheet'">
     <link rel="preload" as="image" href="{{ asset('assets/images/about/about-banner-1.webp') }}">
 
     <style>
@@ -108,7 +116,7 @@
                             </div>
                         </div>
                         <div class="single-component">
-                            <a href="contact.html" class="tmp-btn btn-primary button-flip btn-sm">
+                            <a href="{{ route('complaints') }}" class="tmp-btn btn-primary button-flip btn-sm">
                                 <span data-text="Contact Us">Contact Us</span>
                             </a>
                             <div class="menu-area d-xl-none d-block" id="menu-btn">

@@ -18,7 +18,7 @@
                             Company Profile
                         </h1>
 
-                        <p class="desc sal-animate" data-sal="slide-up-large" data-sal-duration="1000"
+                        <p class="desc sal-animate text-justify" data-sal="slide-up-large" data-sal-duration="1000"
                            data-sal-delay="500">
                             Sui Southern Gas Company (SSGC) is Pakistan’s leading integrated public-limited large-scale
                             natural gas utility Company. The Government of Pakistan directly and indirectly owns the
@@ -50,36 +50,150 @@
                 </div>
             </div>
             <div class="row">
-                <div class="col">
-                    <div class="large-bread-crumb-left-content">
+                <div class="col p-0">
+                    <div class="large-bread-crumb-left-content p-0">
+                        <section class="container my-5 p-0">
+                            <!-- Top Highlights Banner -->
+                            <div class="rounded-4 mb-5 border shadow py-1" style="background-color: #fbf7f4;">
+                                <div class="row g-4">
 
-                        <p class="desc sal-animate" data-sal="slide-up-large" data-sal-duration="1000"
-                           data-sal-delay="500">
-                            SSGC operates South Asia’s only meter manufacturing plant which assembles and manufactures
-                            G-4
-                            and G-16 domestic gas meters in compliance with the European standards. With an annual
-                            production capacity exceeding 1.5 million units, the plant plays a critical role in meeting
-                            the
-                            nation’s demand for domestic gas meters.<br/><br/>
-                            The gas utility aims to ensure top-class customer service through a right blend of
-                            technology
-                            and human touch, while operating 23 Customer Facilitation Centers (CFCs) in Sindh and
-                            Balochistan and 1199 call centres to cater to customer’s gas-related queries.<br/><br/>
-                            SSGC-LPG Ltd. is SSGC’s wholly-owned fully integrated subsidiary Company engaged in the
-                            marketing and distribution of LPG across Pakistan. The subsidiary company has been in
-                            operation
-                            since 2012. SSGC-Alternate Energy (AE) (Pvt.) Ltd. is yet another wholly-owned subsidiary of
-                            SSGC, established in 2022 to bring unallocated gas through alternate ways to the customers
-                            on
-                            competitive terms. Diversification of business stream in order to earn non-operating income
-                            has
-                            been one of the key company objectives.<br/><br/>
-                            The last couple of years has seen an enhancement in the Company’s operational efficiency and
-                            turnaround in the financial performance and consecutive decline in reported UFG losses. The
-                            Company is also undertaking a massive rehabilitation program in its franchise areas to
-                            address
-                            system leakages and strengthen network integrity.
-                        </p>
+                                    <!-- Feature 1: Extensive Network -->
+                                    <div class="col-12 col-md-6 col-lg-3 border-end">
+                                        <div class="d-flex align-items-start gap-3">
+                                            <div
+                                                class="rounded-circle border d-flex align-items-center justify-content-center flex-shrink-0"
+                                                style="width: 52px; height: 52px; border-color: #e67e36 !important; color: #e67e36;">
+                                                <!-- Replace with your SVG or icon -->
+                                                <x-network/>
+                                            </div>
+                                            <div>
+                                                <h6 class="fw-bold mb-1 text-dark">Extensive Network</h6>
+                                                <p class="small text-muted mb-0 lh-sm">
+                                                    Over 4,200 kms of transmission and around 50,000 kms of distribution
+                                                    network.
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Feature 2: Serving Millions -->
+                                    <div class="col-12 col-md-6 col-lg-3 border-end">
+                                        <div class="d-flex align-items-start gap-3">
+                                            <div
+                                                class="rounded-circle border d-flex align-items-center justify-content-center flex-shrink-0"
+                                                style="width: 52px; height: 52px; border-color: #e67e36 !important; color: #e67e36;">
+                                                <!-- Replace with your SVG or icon -->
+                                                <x-users/>
+                                            </div>
+                                            <div>
+                                                <h6 class="fw-bold mb-1 text-dark">Serving Millions</h6>
+                                                <p class="small text-muted mb-0 lh-sm">
+                                                    Supplying natural gas to 3.5 million customers across Sindh and
+                                                    Balochistan.
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Feature 3: Domestic Gas Meters -->
+                                    <div class="col-12 col-md-6 col-lg-3 border-end">
+                                        <div class="d-flex align-items-start gap-3">
+                                            <div
+                                                class="rounded-circle border d-flex align-items-center justify-content-center flex-shrink-0"
+                                                style="width: 52px; height: 52px; border-color: #e67e36 !important; color: #e67e36;">
+                                                <!-- Replace with your SVG or icon -->
+                                                <x-meter/>
+                                            </div>
+                                            <div>
+                                                <h6 class="fw-bold mb-1 text-dark">Domestic Gas Meters</h6>
+                                                <p class="small text-muted mb-0 lh-sm">
+                                                    Manufacturing G-4 and G-16 gas meters in compliance with European
+                                                    standards.
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Feature 4: Customer Support -->
+                                    <div class="col-12 col-md-6 col-lg-3">
+                                        <div class="d-flex align-items-start gap-3">
+                                            <div
+                                                class="rounded-circle border d-flex align-items-center justify-content-center flex-shrink-0"
+                                                style="width: 52px; height: 52px; border-color: #e67e36 !important; color: #e67e36;">
+                                                <!-- Replace with your SVG or icon -->
+                                                <x-headphone/>
+                                            </div>
+                                            <div>
+                                                <h6 class="fw-bold mb-1 text-dark">Customer Support</h6>
+                                                <p class="small text-muted mb-0 lh-sm">
+                                                    23 Customer Facilitation Centers (CFCs) and 1199 call centres for
+                                                    customer convenience.
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+
+                            <!-- Descriptive Rows with Left Accent Border -->
+                            <div class="px-2">
+
+                                <!-- Row 1 -->
+                                <div class="py-3 border-bottom">
+                                    <div class="ps-3 border-start border-2" style="border-color: #e67e36 !important;">
+                                        <p class="mb-0 text-justify">
+                                            SSGC operates South Asia's only meter manufacturing plant which assembles
+                                            and manufactures G-4 and G-16 domestic gas meters in compliance with the
+                                            European standards. With an annual production capacity exceeding 1.5 million
+                                            units, the plant plays a critical role in meeting the nation's demand for
+                                            domestic gas meters.
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <!-- Row 2 -->
+                                <div class="py-3 border-bottom">
+                                    <div class="ps-3 border-start border-2" style="border-color: #e67e36 !important;">
+                                        <p class="mb-0 text-justify">
+                                            The gas utility aims to ensure top-class customer service through a right
+                                            blend of technology and human touch, while operating 23 Customer
+                                            Facilitation Centers (CFCs) in Sindh and Balochistan and 1199 call centres
+                                            to cater to customer's gas-related queries.
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <!-- Row 3 -->
+                                <div class="py-3 border-bottom">
+                                    <div class="ps-3 border-start border-2" style="border-color: #e67e36 !important;">
+                                        <p class="mb-0 text-justify">
+                                            SSGC-LPG Ltd. is SSGC's wholly-owned fully integrated subsidiary Company
+                                            engaged in the marketing and distribution of LPG across Pakistan. The
+                                            subsidiary company has been in operation since 2012. SSGC-Alternate Energy
+                                            (AB) (Pvt.) Ltd. is yet another wholly-owned subsidiary of SSGC, established
+                                            in 2022 to bring unallocated gas through alternate ways to the customers on
+                                            competitive terms. Diversification of business stream in order to earn
+                                            non-operating income has been one of the key company objectives.
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <!-- Row 4 -->
+                                <div class="py-3">
+                                    <div class="ps-3 border-start border-2" style="border-color: #e67e36 !important;">
+                                        <p class="mb-0 text-justify">
+                                            The last couple of years has seen an enhancement in the Company's
+                                            operational efficiency and turnaround in the financial performance and
+                                            consecutive decline in reported UFG losses. The Company is also undertaking
+                                            a massive rehabilitation program in its franchise areas to address system
+                                            leakages and strengthen network integrity.
+                                        </p>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </section>
                     </div>
                 </div>
             </div>

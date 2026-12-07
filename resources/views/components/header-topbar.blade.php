@@ -10,7 +10,7 @@
                             <i class="fal fa-clock"></i>
                         </div>
                         <div class="info">
-                            <span>Sun - Fri (09:00 - 17:00)</span>
+                            <span>Mon - Fri (09:00 - 5:00)</span>
                         </div>
                     </div>
                     <!-- single map area -->
@@ -21,7 +21,7 @@
                         </div>
                         <div class="info">
                                     <span><a class="hover-moving-primary"
-                                             href="call-to:00449922299">1199</a></span>
+                                             href="call-to:00449922299">1199 (24/7)</a></span>
                         </div>
                     </div>
                     <!-- single map area -->

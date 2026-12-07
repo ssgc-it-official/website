@@ -226,14 +226,30 @@ Route::get('document-sections/{documentSection:slug}/download', function (\App\M
 // urooj routes
 Route::livewire('document/{slug}', 'livewire.web.pdf-page')->name('documents.show');
 // Document Sections
-Route::livewire('document-sections', 'pages::document-sections.index')->name('document-sections.index');
-Route::livewire('document-sections/create', 'pages::document-sections.form')->name('document-sections.create');
-Route::livewire('document-sections/{documentSection}/edit', 'pages::document-sections.form')->name('document-sections.edit');
+
 // Flame Magazine
 // Route::livewire('flame-magazine', FlameMagazine::class)->name('flame-magazine');
-Route::livewire('media-posts', 'pages::media-posts.index')->name('media-posts.index');
-Route::livewire('media-posts/create', 'pages::media-posts.form')->name('media-posts.create');
-Route::livewire('media-posts/{mediaPost}/edit', 'pages::media-posts.form')->name('media-posts.edit');
 
 Route::get('media/{categorySlug}', MediaList::class)->name('media.list');
 Route::get('media/{categorySlug}/{postSlug}', MediaDetail::class)->name('media.show');
+
+Route::get('/php-check', fn() => [
+    'version'    => PHP_VERSION,
+    'sapi'       => PHP_SAPI,
+    'ini_file'   => php_ini_loaded_file(),
+    'extra_ini'  => php_ini_scanned_files(),
+    'gd_loaded'  => extension_loaded('gd'),
+    'ext_dir'    => ini_get('extension_dir'),
+]);
+
+Route::livewire('hero-slides', 'pages::hero-slides.index')->name('hero-slides.index');
+Route::livewire('hero-slides/create', 'pages::hero-slides.form')->name('hero-slides.create');
+Route::livewire('hero-slides/{heroSlide}/edit', 'pages::hero-slides.form')->name('hero-slides.edit');
+
+Route::livewire('document-sections', 'pages::document-sections.index')->name('document-sections.index');
+Route::livewire('document-sections/create', 'pages::document-sections.form')->name('document-sections.create');
+Route::livewire('document-sections/{documentSection}/edit', 'pages::document-sections.form')->name('document-sections.edit');
+
+Route::livewire('media-posts', 'pages::media-posts.index')->name('media-posts.index');
+Route::livewire('media-posts/create', 'pages::media-posts.form')->name('media-posts.create');
+Route::livewire('media-posts/{mediaPost}/edit', 'pages::media-posts.form')->name('media-posts.edit');

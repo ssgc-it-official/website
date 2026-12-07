@@ -17,7 +17,7 @@ class ChairmanMdDmd extends Component
     {
         $navItems = MenuItem::activeTree();
 
-        $title = 'Chairman, MD, and DMD';
+        $title = 'Chairman, MD and DMD';
 
 
         return view('livewire.web.chairman-md-dmd', compact('title'))

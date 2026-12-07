@@ -13,23 +13,23 @@
                                 <img src="{{ asset('assets/images/footer/line-2.svg') }}" alt="">
                             </h3>
                             <div class="use-full-link-wrapper">
-                                <a href="about.html" class="single hover-moving-primary">
+                                <a href="{{ route('profile') }}" class="single hover-moving-primary">
                                     About Company
                                 </a>
-                                <a href="service.html" class="single hover-moving-primary">
-                                    Services
+                                <a href="{{ route('vision') }}" class="single hover-moving-primary">
+                                    Vision &amp; Mission
                                 </a>
-                                <a href="clients.html" class="single hover-moving-primary">
-                                    Our Projects
+                                <a href="{{ route('core-values') }}" class="single hover-moving-primary">
+                                    Core Values
                                 </a>
-                                <a href="contact.html" class="single hover-moving-primary">
-                                    Contact Info
+                                <a href="{{ route('company-offices') }}" class="single hover-moving-primary">
+                                    Company Offices
                                 </a>
-                                <a href="pricing.html" class="single hover-moving-primary">
-                                    Project Pricing
+                                <a href="{{ route('board-of-directors') }}" class="single hover-moving-primary">
+                                    Board of Directors
                                 </a>
-                                <a href="gallery.html" class="single hover-moving-primary">
-                                    Work Gallery
+                                <a href="{{ route('meter-plant') }}" class="single hover-moving-primary">
+                                    Meter Plant
                                 </a>
                             </div>
                         </div>
@@ -44,22 +44,22 @@
                             </h3>
                             <div class="use-full-link-wrapper">
                                 <a href="service-details.html" class="single hover-moving-primary">
-                                    Structural Planning
+                                    Domestic Connection
                                 </a>
                                 <a href="service-details.html" class="single hover-moving-primary">
-                                    Building Design
+                                    Commercial Connection
                                 </a>
                                 <a href="service-details.html" class="single hover-moving-primary">
-                                    Project Documentation
+                                    Industrial Connection
                                 </a>
-                                <a href="service-details.html" class="single hover-moving-primary">
-                                    Site Construction
+                                <a href="https://viewbill.ssgc.com.pk/web/?page_id=188" class="single hover-moving-primary">
+                                    Update Your CNIC
                                 </a>
-                                <a href="service-details.html" class="single hover-moving-primary">
-                                    Repair & Renovation
+                                <a href="https://viewbill.ssgc.com.pk" class="single hover-moving-primary">
+                                    View Your Bill
                                 </a>
-                                <a href="service-details.html" class="single hover-moving-primary">
-                                    Quality Inspection
+                                <a href="{{ route('domestic-bill-calculator') }}" class="single hover-moving-primary">
+                                    Bill Calculator
                                 </a>
                             </div>
                         </div>
@@ -77,8 +77,14 @@
                                     <p class="text">Call Us Directly</p>
                                     <div class="phone">
                                         <p>Phone:</p>
-                                        <a href="call-to:254982156213" class="number hover-moving-primary">
-                                            +254 (98) 2156 213
+                                        <a href="#" class="number hover-moving-primary">
+                                            +92 21 9902 1000
+                                        </a>
+                                    </div>
+                                    <div class="phone">
+                                        <p>Helpline:</p>
+                                        <a href="#" class="number hover-moving-primary">
+                                            1199
                                         </a>
                                     </div>
                                 </div>
@@ -86,8 +92,8 @@
                                     <p class="text">Need Support?</p>
                                     <div class="phone">
                                         <p>Email:</p>
-                                        <a href="mail-to:help@constx.com" class="number hover-moving-primary">
-                                            support@constx.com
+                                        <a href="mailto:info@ssgc.com.pk" class="number hover-moving-primary">
+                                            info@ssgc.com.pk
                                         </a>
                                     </div>
                                 </div>
@@ -99,12 +105,12 @@
                     <div class="single-footer-inner newsletter">
                         <div class="body five">
                             <h3 class="footer-title">
-                                Subscribe Now
+                                Register for e-Bill
                                 <img src="{{ asset('assets/images/footer/line-2.svg') }}" alt="">
                             </h3>
                             <div class="newsletter-area">
                                 <p class="desc mb--20">
-                                    Subscribe for construction updates, project insights and industry news.
+                                    Register to receive e-bill every month in your inbox.
                                 </p>
                                 <form action="#" class="form">
                                     <div class="single-input-wrapper">
@@ -121,12 +127,12 @@
                     <div class="single-footer-inner logo-area">
                         <div class="body one">
                             <div class="logo mb--25">
-                                <a href="index.html">
+                                <a href="{{ route('home') }}">
                                     <img src="{{ asset('assets/images/logo/02-main.svg') }}" alt="">
                                 </a>
                             </div>
                             <p class="desc mb--10">
-                                We build strong, safe and innovative structures built to last.
+                                We deliver reliable, safe, and innovative energy solutions.
                             </p>
 
                             <div class="social-share-wrapper-1 style-footer">
@@ -158,20 +164,14 @@
             <div class="row justify-content-between">
                 <div class="col-md-6">
                     <div class="wrapper text-start">
-                        <p>© Copyright
-                            <span id="year"></span>
-                            by <a class="hover-moving-primary" target="_blank"
-                                  href="https://themeforest.net/user/inversweb">InversWeb</a>
+                        <p>© Copyright {{ date("Y") }} Sui Southern Gas Company Ltd.
                         </p>
                     </div>
                 </div>
                 <div class="col-md-6">
                     <ul class="copyright-links">
                         <li>
-                            <a class="hover-moving-primary" href="privacy-policy.html">Privacy policy</a>
-                        </li>
-                        <li>
-                            <a class="hover-moving-primary" href="terms-condition.html">Terms and Condition</a>
+                            All Rights Reserved
                         </li>
                     </ul>
                 </div>
@@ -398,74 +398,10 @@
 </div>
 
 <!-- side bar for desktop -->
-<div id="side-bar2" class="side-bar side-bar2">
-    <!-- inner menu area desktop start -->
-    <div class="inner-main-wrapper-desk style-one-sidebar d-none d-lg-block">
-        <div class="header-area-wrapper">
-            <a href="index.html" class="logo">
-                <img src="{{ asset('assets/images/logo/02.svg') }}" alt="logo">
-            </a>
-            <a href="index.html" class="logo logo-yellow">
-                <img src="{{ asset('assets/images/logo/01.svg') }}" alt="logo">
-            </a>
-            <button class="close-icon-menu" aria-label="close"><i class="far fa-times"></i></button>
-        </div>
-        <div class="header-bottom-qhick-action">
-            <p class="disc">
-                Constx is a Construction & Renovation company website You can customize all.
-            </p>
-            <div class="info-list-wrapper">
-                <ul>
-                    <li><a href="#"><i class="fa-solid fa-phone"></i><span
-                                class="hover-moving-primary">+66 55 66 88 99</span></a></li>
-                    <li><a href="#"><i class="fa-regular fa-envelope"></i><span class="hover-moving-primary">example@gmail.com</span></a>
-                    </li>
-                </ul>
-                <ul class="mt--20">
-                    <li><a href="#"><i class="fa-solid fa-location-crosshairs"></i><span class="hover-moving-primary">122, New York USA</span></a>
-                    </li>
-                    <li><a href="#"><i class="fa-regular fa-clock-three"></i>(Mon–Sat: 9:00–6:00)</a></li>
-                </ul>
-            </div>
+<x-sidebar-for-desktop />
 
-            <nav class="side-bar-nav">
-                <ul class="navbar-nav">
-                    <li>
-                        <a class="hover-moving-primary" href="index.html">Home</a>
-                    </li>
-                    <li>
-                        <a class="hover-moving-primary" href="service.html">Services</a>
-                    </li>
-                    <li>
-                        <a class="hover-moving-primary" href="shop.html">Shop / Products</a>
-                    </li>
-                    <li>
-                        <a class="hover-moving-primary" href="#projects">Our Projects</a>
-                    </li>
-                    <li>
-                        <a class="hover-moving-primary" href="career.html">Career</a>
-                    </li>
-                </ul>
-            </nav>
-
-            <div class="social-share-wrapper-1">
-                <span class="short-title">Find With Us</span>
-                <ul class="social-stylle-one justify-content-start mt--20">
-                    <li><a href="#"><i class="fa-brands fa-facebook-f"></i></a></li>
-                    <li><a href="#"><i class="fa-brands fa-twitter"></i></a></li>
-                    <li><a href="#"><i class="fa-brands fa-instagram"></i></a></li>
-                    <li><a href="#"><i class="fa-brands fa-linkedin-in"></i></a></li>
-                    <li><a href="#"><i class="fa-brands fa-tiktok"></i></a></li>
-                </ul>
-            </div>
-
-        </div>
-    </div>
-</div>
-
-
-<div class="mouse-cursor cursor-outer"></div>
-<div class="mouse-cursor cursor-inner"></div>
+{{--<div class="mouse-cursor cursor-outer"></div>--}}
+{{--<div class="mouse-cursor cursor-inner"></div>--}}
 
 
 <!-- cart area start -->
@@ -477,8 +413,9 @@
     <div class="product-area">
         <div class="product-item">
             <div class="product-detail">
-                <a href="shop-details.html" class="product-thumb"><img src="{{ asset('assets/images/slider/image1.webp') }}"
-                                                                       alt="product-thumb"></a>
+                <a href="shop-details.html" class="product-thumb"><img
+                        src="{{ asset('assets/images/slider/image1.webp') }}"
+                        alt="product-thumb"></a>
                 <div class="item-wrapper">
                     <a href="shop-details.html"><span class="product-name">Concrete Mixer Pro</span></a>
                     <div class="item-wrapper">
@@ -501,8 +438,9 @@
 
         <div class="product-item">
             <div class="product-detail">
-                <a href="shop-details.html" class="product-thumb"><img src="{{ asset('assets/images/slider/image2.webp') }}"
-                                                                       alt="product-thumb"></a>
+                <a href="shop-details.html" class="product-thumb"><img
+                        src="{{ asset('assets/images/slider/image2.webp') }}"
+                        alt="product-thumb"></a>
                 <div class="item-wrapper">
                     <a href="shop-details.html"><span class="product-name">Heavy Duty Drill 1700W</span></a>
                     <div class="item-wrapper">
@@ -525,8 +463,9 @@
 
         <div class="product-item last-child">
             <div class="product-detail">
-                <a href="shop-details.html" class="product-thumb"><img src="{{ asset('assets/images/slider/image5.webp') }}"
-                                                                       alt="product-thumb"></a>
+                <a href="shop-details.html" class="product-thumb"><img
+                        src="{{ asset('assets/images/slider/image5.webp') }}"
+                        alt="product-thumb"></a>
                 <div class="item-wrapper">
                     <a href="shop-details.html"><span class="product-name">Steel Beam Cutter 10KW</span></a>
                     <div class="item-wrapper">
@@ -549,8 +488,9 @@
 
         <div class="product-item">
             <div class="product-detail">
-                <a href="shop-details.html" class="product-thumb"><img src="{{ asset('assets/images/slider/image1.webp') }}"
-                                                                       alt="product-thumb"></a>
+                <a href="shop-details.html" class="product-thumb"><img
+                        src="{{ asset('assets/images/slider/image1.webp') }}"
+                        alt="product-thumb"></a>
                 <div class="item-wrapper">
                     <a href="shop-details.html"><span class="product-name">Concrete Mixer Pro</span></a>
                     <div class="item-wrapper">
@@ -656,7 +596,8 @@
                 <div class="tmp-grid-layout lg-col-3 md-col-2">
                     <div class="feature-post-item style-small d-flex align-items-center hover-image-rotate item-grid ">
                         <a href="service-details.html" class="img-style">
-                            <img src="{{ asset('assets/images/blog/feature-item-small-1.webp') }}" decoding="async" loading="lazy"
+                            <img src="{{ asset('assets/images/blog/feature-item-small-1.webp') }}" decoding="async"
+                                 loading="lazy"
                                  width="123" height="92" alt="feature">
                         </a>
                         <div class="content">
@@ -673,7 +614,8 @@
 
                     <div class="feature-post-item style-small d-flex align-items-center hover-image-rotate item-grid ">
                         <a href="service-details.html" class="img-style">
-                            <img src="{{ asset('assets/images/blog/feature-item-small-2.webp') }}" decoding="async" loading="lazy"
+                            <img src="{{ asset('assets/images/blog/feature-item-small-2.webp') }}" decoding="async"
+                                 loading="lazy"
                                  width="123" height="92" alt="feature">
                         </a>
                         <div class="content">
@@ -690,7 +632,8 @@
 
                     <div class="feature-post-item style-small d-flex align-items-center hover-image-rotate item-grid ">
                         <a href="service-details.html" class="img-style">
-                            <img src="{{ asset('assets/images/blog/feature-item-small-3.webp') }}" decoding="async" loading="lazy"
+                            <img src="{{ asset('assets/images/blog/feature-item-small-3.webp') }}" decoding="async"
+                                 loading="lazy"
                                  width="123" height="92" alt="feature">
                         </a>
                         <div class="content">
@@ -707,7 +650,8 @@
 
                     <div class="feature-post-item style-small d-flex align-items-center hover-image-rotate item-grid ">
                         <a href="service-details.html" class="img-style">
-                            <img src="{{ asset('assets/images/blog/feature-item-small-4.webp') }}" decoding="async" loading="lazy"
+                            <img src="{{ asset('assets/images/blog/feature-item-small-4.webp') }}" decoding="async"
+                                 loading="lazy"
                                  width="123" height="92" alt="feature">
                         </a>
                         <div class="content">
@@ -724,7 +668,8 @@
 
                     <div class="feature-post-item style-small d-flex align-items-center hover-image-rotate item-grid ">
                         <a href="service-details.html" class="img-style">
-                            <img src="{{ asset('assets/images/blog/feature-item-small-5.webp') }}" decoding="async" loading="lazy"
+                            <img src="{{ asset('assets/images/blog/feature-item-small-5.webp') }}" decoding="async"
+                                 loading="lazy"
                                  width="123" height="92" alt="feature">
                         </a>
                         <div class="content">
@@ -741,7 +686,8 @@
 
                     <div class="feature-post-item style-small d-flex align-items-center hover-image-rotate item-grid ">
                         <a href="service-details.html" class="img-style">
-                            <img src="{{ asset('assets/images/blog/feature-item-small-6.webp') }}" decoding="async" loading="lazy"
+                            <img src="{{ asset('assets/images/blog/feature-item-small-6.webp') }}" decoding="async"
+                                 loading="lazy"
                                  width="123" height="92" alt="feature">
                         </a>
                         <div class="content">
@@ -812,6 +758,7 @@
 
 <!-- header style two End -->
 
+<x-flame-pointer/>
 
 </body>
 

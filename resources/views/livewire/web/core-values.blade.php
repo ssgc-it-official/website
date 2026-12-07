@@ -6,6 +6,22 @@
         <div class="container-3 pt-5">
             <div class="section-inner pt-5">
                 <div class="row justify-content-center g-5 pt-5">
+
+                    <!-- Section Header -->
+                    <div class="row justify-content-center text-center mb-5">
+                        <div class="col-lg-8 col-xl-10">
+                            <h3 class="fw-bold mb-3">
+                                The Values That Define Us
+                            </h3>
+                            <p class="text-secondary">
+                                Rooted in integrity, excellence, teamwork, and transparency, our core values
+                                shape our culture, guide our decisions, and drive our commitment to creating
+                                lasting value for the communities we serve.
+                            </p>
+                        </div>
+                        <hr class="mt-5"/>
+                    </div>
+
                     <div class="col-xl-3 col-lg-4 col-md-6 col-sm-6" data-sal="slide-right" data-sal-duration="800" data-sal-delay="100">
                         <div class="working-process-wrapper4">
                             <span class="number">01</span>

@@ -11,7 +11,7 @@
                         <div class="section-inner">
                             @foreach($sgms as $sgm)
                                 <div class="row g-5 my-1">
-                                    <div class="col-4 d-flex align-items-center bg-gray-300"
+                                    <div class="col-4 d-flex align-items-center bg-info-500"
                                          data-sal="slide-up"
                                          data-sal-duration="2000"
                                          data-sal-delay="100">
@@ -32,14 +32,14 @@
 
                                     </div>
 
-                                    <div class="col-4 d-flex align-items-center bg-gray-200"
+                                    <div class="col-4 d-flex align-items-center bg-info-300"
                                          data-sal="slide-up"
                                          data-sal-duration="2000"
                                          data-sal-delay="100">
                                         {{ $sgm->designation }}
                                     </div>
 
-                                    <div class="col-4 d-flex align-items-center bg-gray-100"
+                                    <div class="col-4 d-flex align-items-center bg-info-100"
                                          data-sal="slide-up"
                                          data-sal-duration="2000"
                                          data-sal-delay="100">

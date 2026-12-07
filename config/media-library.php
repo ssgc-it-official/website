@@ -50,7 +50,7 @@ return [
      * The maximum file size of an item in bytes.
      * Adding a larger file will result in an exception.
      */
-    'max_file_size' => 1024 * 1024 * 10, // 10MB
+    'max_file_size' => 1024 * 1024 * 500, // 10MB
 
     /*
      * Uploads whose file name contains any of these extensions will be rejected.
@@ -157,6 +157,7 @@ return [
         // 'model_morph_alias' => PathGenerator::class
         \App\Models\FlameMagazine::class => \App\Support\FlameMagazinePathGenerator::class,
         \App\Models\MediaPost::class => \App\Support\MediaPostPathGenerator::class,
+        \App\Models\HeroSlide::class => \App\Support\HeroSlidePathGenerator::class,
     ],
 
     /*

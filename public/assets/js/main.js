@@ -176,7 +176,7 @@
 
 
     ursorAnimate: function () {
-      
+
         var myCursor = jQuery(".mouse-cursor");
         if (myCursor.length) {
           if ($("body")) {
@@ -333,7 +333,6 @@
           },
         })
       });
-
       $(document).ready(function () {
         var swiper = new Swiper(".tmpSlider-team-4", {
           spaceBetween: 30,
@@ -766,7 +765,7 @@
                     bullets[bullets.length - 1].remove();
                     bullets[bullets.length - 2].remove();
                   }
-                }, 100); // delay 
+                }, 100); // delay
               },
             },
           });
@@ -830,7 +829,7 @@
                     bullets[bullets.length - 1].remove();
                     bullets[bullets.length - 2].remove();
                   }
-                }, 100); // delay 
+                }, 100); // delay
               },
             },
           });
@@ -893,7 +892,7 @@
                     bullets[bullets.length - 1].remove();
                     bullets[bullets.length - 2].remove();
                   }
-                }, 100); // delay 
+                }, 100); // delay
               },
             },
           });
@@ -994,7 +993,7 @@
             },
           });
 
-  
+
 
       });
 
@@ -1445,7 +1444,7 @@
         $("#anywhere-home").removeClass("bgshow");
       });
     },
-    
+
     // cart bar show
     cartBarshow: function () {
       // Cart Bar show & hide
@@ -1580,7 +1579,7 @@
           // Scroll listener
           $(window).on('scroll', backToTopHandler);
 
-      }); 
+      });
 
     },
 
@@ -1626,7 +1625,7 @@
     preloader:function(){
       window.addEventListener('load', function () {
         document.querySelector('body').classList.add("loaded")
-      });    
+      });
     },
 
     serviceHover: function () {
@@ -1721,7 +1720,7 @@
           enabled: true,
         },
         zoom: {
-          enabled: true, 
+          enabled: true,
           duration: 300,
           easing: "ease-in-out",
           opener: function (openerElement) {
@@ -1960,13 +1959,13 @@
         $(".single-payment-option").find("p.desc").hide();
         $(".single-payment-option:first").find("p.desc").show();
 
-        // label 
+        // label
         $(".single-payment-option .option").on("click", function() {
           $(".single-payment-option").find("p.desc").slideUp();
 
           $(this).closest(".single-payment-option").find("p.desc").slideDown();
 
-          // checkbox handle 
+          // checkbox handle
           $(".single-payment-option input[type='checkbox']").prop("checked", false);
           $(this).find("input[type='checkbox']").prop("checked", true);
         });
@@ -1980,7 +1979,7 @@
     },
 
 
-    
+
 
   }
 
