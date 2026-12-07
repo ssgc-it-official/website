@@ -248,10 +248,12 @@
 
 <!-- our event area end -->
 @include('layouts.latest_news',['news'=>$news])
+@include('layouts.footer')
+
 
 
 <!-- tmp footer area start -->
-<div class="tmp-footer-area footer-one footer-five footer-bg pt--200 mt--120">
+{{-- <div class="tmp-footer-area footer-one footer-five footer-bg pt--200 mt--120">
     <div class="container-3">
         <div class="footer-cta-area cta-two">
             <div class="cta-image-area">
@@ -423,7 +425,8 @@
             </div>
         </div>
     </div>
-</div>
+</div> --}}
+
 <!-- tmp footer area end -->
 
 <!-- header style two -->
@@ -708,13 +711,8 @@
 </div>
 
 
-<<<<<<< HEAD
 <div class="mouse-cursor cursor-outer"></div>
 <div class="mouse-cursor cursor-inner"></div>
-=======
-{{--    <div class="mouse-cursor cursor-outer"></div>--}}
-{{--    <div class="mouse-cursor cursor-inner"></div>--}}
->>>>>>> origin/sharjeel
 
 
 <!-- cart area start -->

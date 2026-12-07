@@ -24,8 +24,7 @@
 
 <li class="{{ implode(' ', $liClasses) }} menu-shadow">
 
-    <a href="{{ url($item->url) ?? '#' }}" @if(!empty($item->target)) target="{{ $item->target }}"
-       @endif class="nav-link">
+    <a href="{{ url($item->url) ?? '#' }}" @if(!empty($item->target)) target="{{ $item->target }}" @endif>
         <span>{{ $item->title }}</span>
         @if(!$isRoot && $hasChildren)
             <i class="fa-solid fa-chevron-right"></i>

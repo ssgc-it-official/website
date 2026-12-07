@@ -1,5 +1,35 @@
 <div>
-    <x-breadcrumb-with-image title="Vision & Mission"/>
+    <!-- Breadcrumb Start -->
+    <!-- tmp breadcrumba area start -->
+
+    @php
+    $bg = $banner?->getFirstMediaUrl('image', 'desktop')
+    ?: $banner?->getFirstMediaUrl('image')
+    ?: asset('assets/images/banner/default.webp');
+    @endphp
+
+
+    <div class="tmp-bread-crumb-area bg-breadcrumb" style="background-image: url('{{ $bg }}')">
+        <div class="container-3">
+            <div class="row">
+                <div class="col-lg-12">
+                    <!-- bread crumb inner wrapper -->
+                    <div class="breadcrumb-inner ptb--100 ptb_sm--100 text-center">
+                        <h1 class="title">{{ $title }}</h1>
+                        <div class="meta">
+                            <a href="{{ url('/') }}" class="prev"><i class="fa-solid fa-house"></i> Home</a>
+                            <span><i class="fa-regular fa-chevron-right"></i></span>
+                            <a href="#" class="next">{{ $title }}</a>
+                        </div>
+                    </div>
+                    <!-- bread crumb inner wrapper end -->
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- tmp breadcrumba area end -->
+    <!-- Breadcrumb End -->
+
     <section class="tmp-top-contact-area my-5 pt-5">
         <div class="container text-center pt-5">
             <div class="row pt-5">
@@ -30,13 +60,13 @@
                                         <!-- Header Row: Icon Badge + Title -->
                                         <div class="d-flex align-items-center gap-3 mb-4">
                                             <div class="icon-badge flex-shrink-0">
-                                                <x-eye/>
+                                                <x-eye />
                                             </div>
                                             <div class="pt-4">
-                                              <span class="text-uppercase fw-semibold d-block"
+                                                <span class="text-uppercase fw-semibold d-block"
                                                     style="color: var(--brand-orange-dark);">
-                                                Where We Are Going
-                                              </span>
+                                                    Where We Are Going
+                                                </span>
                                                 <h4 class="text-start">Vision</h4>
                                             </div>
                                         </div>
@@ -50,9 +80,15 @@
 
                                     <!-- Subtle Key Pillars Footer -->
                                     <div class="pt-3 border-top border-light-subtle d-flex flex-wrap gap-2">
-                                        <span class="pillar-tag"><i class="bi bi-award me-1"></i>Quality Service</span>
-                                        <span class="pillar-tag"><i class="bi bi-shield-check me-1"></i>Ethical Standards</span>
-                                        <span class="pillar-tag"><i class="bi bi-graph-up-arrow me-1"></i>Resource Optimization</span>
+                                        <span class="pillar-tag">
+                                            <x-square />Quality Service
+                                        </span>
+                                        <span class="pillar-tag">
+                                            <x-square />Ethical Standards
+                                        </span>
+                                        <span class="pillar-tag">
+                                            <x-square />Resource Optimization
+                                        </span>
                                     </div>
 
                                     <!-- Background Decorative Watermark -->
@@ -68,13 +104,13 @@
                                         <!-- Header Row: Icon Badge + Title -->
                                         <div class="d-flex align-items-center gap-3 mb-4">
                                             <div class="icon-badge flex-shrink-0">
-                                                <x-target/>
+                                                <x-target />
                                             </div>
                                             <div class="pt-4">
-                                              <span class="text-uppercase fw-semibold d-block"
+                                                <span class="text-uppercase fw-semibold d-block"
                                                     style="color: var(--brand-orange-dark)">
-                                                How We Deliver
-                                              </span>
+                                                    How We Deliver
+                                                </span>
                                                 <h4 class="text-start">Mission</h4>
                                             </div>
                                         </div>
@@ -90,9 +126,15 @@
 
                                     <!-- Subtle Key Pillars Footer -->
                                     <div class="pt-3 border-top border-light-subtle d-flex flex-wrap gap-2">
-                                        <span class="pillar-tag"><i class="bi bi-lightning-charge me-1"></i>Reliable Supply</span>
-                                        <span class="pillar-tag"><i class="bi bi-leaf me-1"></i>Eco-Friendly</span>
-                                        <span class="pillar-tag"><i class="bi bi-people me-1"></i>Community Responsibility</span>
+                                        <span class="pillar-tag">
+                                            <x-square />Reliable Supply
+                                        </span>
+                                        <span class="pillar-tag">
+                                            <x-square />Eco-Friendly
+                                        </span>
+                                        <span class="pillar-tag">
+                                            <x-square />Community Responsibility
+                                        </span>
                                     </div>
 
                                     <!-- Background Decorative Watermark -->
@@ -149,8 +191,8 @@
                         border: 1px solid rgba(226, 232, 240, 0.9);
                         box-shadow: 0 10px 30px -5px rgba(15, 23, 42, 0.04), 0 4px 12px -2px rgba(15, 23, 42, 0.02);
                         transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
-                        box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1),
-                        border-color 0.35s ease;
+                            box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+                            border-color 0.35s ease;
                         overflow: hidden;
                         z-index: 1;
                     }

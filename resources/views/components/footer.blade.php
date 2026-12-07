@@ -400,45 +400,6 @@
 <!-- side bar for desktop -->
 <x-sidebar-for-desktop />
 
-<<<<<<< HEAD
-=======
-            <nav class="side-bar-nav">
-                <ul class="navbar-nav">
-                    <li>
-                        <a class="hover-moving-primary" href="index.html">Home</a>
-                    </li>
-                    <li>
-                        <a class="hover-moving-primary" href="service.html">Services</a>
-                    </li>
-                    <li>
-                        <a class="hover-moving-primary" href="shop.html">Shop / Products</a>
-                    </li>
-                    <li>
-                        <a class="hover-moving-primary" href="#projects">Our Projects</a>
-                    </li>
-                    <li>
-                        <a class="hover-moving-primary" href="career.html">Career</a>
-                    </li>
-                </ul>
-            </nav>
-
-            <div class="social-share-wrapper-1">
-                <span class="short-title">Find With Us</span>
-                <ul class="social-stylle-one justify-content-start mt--20">
-                    <li><a href="#"><i class="fa-brands fa-facebook-f"></i></a></li>
-                    <li><a href="#"><i class="fa-brands fa-twitter"></i></a></li>
-                    <li><a href="#"><i class="fa-brands fa-instagram"></i></a></li>
-                    <li><a href="#"><i class="fa-brands fa-linkedin-in"></i></a></li>
-                    <li><a href="#"><i class="fa-brands fa-tiktok"></i></a></li>
-                </ul>
-            </div>
-
-        </div>
-    </div>
-</div>
-
-
->>>>>>> origin/sharjeel
 {{--<div class="mouse-cursor cursor-outer"></div>--}}
 {{--<div class="mouse-cursor cursor-inner"></div>--}}
 
