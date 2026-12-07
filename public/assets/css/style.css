@@ -55226,3 +55226,33 @@ ul.mega-menu-item.parent-nav {
     -moz-box-shadow: 0px 0px 3px 3px rgba(255,94,20,1);
     box-shadow: 0px 0px 3px 3px rgba(255,94,20,1);
 }
+<<<<<<< HEAD
+=======
+
+.button-1 {
+    background-color: var(--primary-100);
+    border-radius: 7px !important;
+    padding: 7px !important;
+}
+
+.button-1:hover {
+    background-color: var(--primary-300);
+}
+
+.input-blue {
+    color: var(--color-heading-1);
+    background-color: var(--color-info);
+    border-radius:7px !important;
+}
+
+.input-orange {
+    color: var(--color-heading-1);
+    background-color: var(--primary-500);
+    border-radius:7px !important;
+}
+
+.input-orange:hover {
+    color: white;
+    background-color: var(--primary-700);
+}
+>>>>>>> origin/sharjeel

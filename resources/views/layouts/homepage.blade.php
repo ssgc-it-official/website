@@ -278,9 +278,14 @@
         <script src="{{ asset("assets/js/{$js}.js") }}" defer></script>
     @endforeach
 
+<<<<<<< HEAD
     <!-- Page scripts. Inline scripts run BEFORE the deferred ones above, so anything
          that uses jQuery or Swiper must wait for DOMContentLoaded or load. -->
     @stack('scripts')
+=======
+<x-flame-pointer/>
+
+>>>>>>> origin/sharjeel
 </body>
 
 </html>

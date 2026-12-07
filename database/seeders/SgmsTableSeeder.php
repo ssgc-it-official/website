@@ -58,6 +58,19 @@ class SgmsTableSeeder extends Seeder
                 'created_at' => '2026-11-21 20:10:51',
                 'updated_at' => '2026-11-21 20:10:51',
             ),
+            3 => 
+            array (
+                'id' => 4,
+                'name' => 'Ghulam Moeen Butt',
+                'designation' => 'Senior General Manager',
+                'department' => 'Technical Services',
+                'photo' => 'media',
+                'category_id' => 2,
+                'user_id' => 1,
+                'deleted_at' => NULL,
+                'created_at' => '2026-12-03 16:33:43',
+                'updated_at' => '2026-12-03 16:33:43',
+            ),
         ));
         
         

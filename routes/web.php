@@ -35,6 +35,7 @@ use App\Livewire\Web\DraftMinutes71stAgm;
 use App\Livewire\Web\EnvironmentalImpactAssessment;
 use App\Livewire\Web\FederalOmbudsmanNumbers;
 use App\Livewire\Web\FinancialReports;
+use App\Livewire\Web\FlameMagazine;
 use App\Livewire\Web\FocalPersons;
 use App\Livewire\Web\FormOfProxy71stAgm;
 use App\Livewire\Web\FrequentlyAskedQuestions;
@@ -51,6 +52,8 @@ use App\Livewire\Web\IndustrialRates;
 use App\Livewire\Web\InvestorRelation;
 use App\Livewire\Web\LicenseForTransmission;
 use App\Livewire\Web\LpgAirMix;
+use App\Livewire\Web\MediaDetail;
+use App\Livewire\Web\MediaList;
 use App\Livewire\Web\MeterPlant;
 use App\Livewire\Web\Mission;
 use App\Livewire\Web\NoticeOf71stAgm;
@@ -74,9 +77,7 @@ use App\Livewire\Web\TenYears;
 use App\Livewire\Web\ThreeQuotationTenders;
 use App\Livewire\Web\Vision;
 use App\Livewire\Web\WhistleBlowingMechanism;
-use App\Livewire\Web\FlameMagazine;
-use App\Livewire\Web\MediaDetail;
-use App\Livewire\Web\MediaList;
+use App\Models\DocumentSection;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
@@ -129,10 +130,10 @@ Route::get('commercial-connection-contract', CommercialConnectionContract::class
 Route::get('industrial-rates', IndustrialRates::class)->name('industrial-rates');
 Route::get('industrial-connection-form', IndustrialConnectionForm::class)->name('industrial-connection-form');
 Route::get('industrial-connection-contract', IndustrialConnectionContract::class)->name('industrial-connection-contract');
-Route::get('rlng-contract', RLNGContract::class)->name('rlng-contract');
+Route::get('rlng-contract', RlngContract::class)->name('rlng-contract');
 Route::get('process-of-gas-connection', ProcessOfGasConnection::class)->name('process-of-gas-connection');
 Route::get('lpg-air-mix', LpgAirMix::class)->name('lpg-air-mix');
-Route::get('rlng-provisional-price', RLNGProvisionalPrice::class)->name('rlng-provisional-price');
+Route::get('rlng-provisional-price', RlngProvisionalPrice::class)->name('rlng-provisional-price');
 Route::get('consumer-service-manual', ConsumerServiceManual::class)->name('consumer-service-manual');
 Route::get('domestic-bill-calculator', DomesticBillCalculator::class)->name('domestic-bill-calculator');
 Route::get('frequently-asked-questions', FrequentlyAskedQuestions::class)->name('frequently-asked-questions');
@@ -170,7 +171,7 @@ Route::get('important-numbers', ImportantNumbers::class)->name('important-number
 Route::get('customer-facilitation-centers', CustomerFacilitationCenters::class)->name('customer-facilitation-centers');
 Route::get('check-for-leakages', CheckForLeakages::class)->name('check-for-leakages');
 Route::get('safety-education', SafetyEducation::class)->name('safety-education');
-require __DIR__ . '/settings.php';
+require __DIR__.'/settings.php';
 
 // Admin Section
 Route::name('admin.')
@@ -211,21 +212,30 @@ Route::name('admin.')
         Route::livewire('/menus/{menu}/edit', 'pages::admin.menus.edit')->name('menus.edit');
     });
 
-Route::get('document-sections/{documentSection:slug}/file', function (\App\Models\DocumentSection $documentSection) {
+Route::get('document-sections/{documentSection:slug}/file', function (DocumentSection $documentSection) {
     $media = $documentSection->getFirstMedia('pdf');
     abort_unless($media, 404);
+
     return redirect($media->getUrl());
 })->name('document-sections.file');
 
-Route::get('document-sections/{documentSection:slug}/download', function (\App\Models\DocumentSection $documentSection) {
+Route::get('document-sections/{documentSection:slug}/download', function (DocumentSection $documentSection) {
     $media = $documentSection->getFirstMedia('pdf');
     abort_unless($media, 404);
+
     return $media;
 })->name('document-sections.download');
 
 // urooj routes
 Route::livewire('document/{slug}', 'livewire.web.pdf-page')->name('documents.show');
+
 // Document Sections
+<<<<<<< HEAD
+=======
+Route::livewire('document-sections', 'pages::document-sections.index')->name('document-sections.index');
+Route::livewire('document-sections/create', 'pages::document-sections.form')->name('document-sections.create');
+Route::livewire('document-sections/{documentSection}/edit', 'pages::document-sections.form')->name('document-sections.edit');
+>>>>>>> origin/sharjeel
 
 // Flame Magazine
 // Route::livewire('flame-magazine', FlameMagazine::class)->name('flame-magazine');

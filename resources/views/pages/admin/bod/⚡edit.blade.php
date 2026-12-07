@@ -53,11 +53,14 @@ class extends Component {
 
         // Add Media using Livewire temporary upload
         if ($this->picture) {
-            $board->addMedia($this->picture->getRealPath())
+            // Delete only the first existing image
+            $this->board->getFirstMedia('bod')?->delete();
+
+            // Upload the new image
+            $this->board->addMedia($this->picture->getRealPath())
                 ->usingFileName($this->picture->getClientOriginalName())
                 ->toMediaCollection('bod');
         }
-
 
         session()->flash('status', 'Director updated successfully.');
 
@@ -140,7 +143,7 @@ class extends Component {
 
                     <img
                         src="{{ $board->getFirstMediaUrl('bod') }}"
-                        class="h-[50px] object-cover"
+                        class="h-24 w-24 object-cover"
                         alt=""
                     />
                 </div>
@@ -151,7 +154,7 @@ class extends Component {
         <div class="mt-4">
             <flux:input
                 wire:model="picture"
-                :label="__('Replace Profile Picture (Optional)')"
+                :label="__('Change Profile Picture (Optional)')"
                 type="file"
                 :placeholder="__('Attach file')"
             />
