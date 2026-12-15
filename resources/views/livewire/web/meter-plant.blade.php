@@ -1,5 +1,5 @@
 <div>
-    <x-breadcrumb-with-image title="Meter Manufacturing Plant"/>
+    <x-breadcrumb-with-image title="Meter Manufacturing Plant" :bg="$bg"/>
 
     <!-- large breadcrumb area start -->
     <div class="bread-crumb-large-area tmp-section-gapBottom pt--80 pt_md--40 pt_sm--40">

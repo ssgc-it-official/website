@@ -95,16 +95,15 @@
                         </ul>
                     </div>
                     <div class="header-right">
-                        <!-- single map area -->
                         <div class="cart-search-area">
 
-                            <a class="search-btn hover-bg-light" href="#canvasSearch" data-bs-toggle="offcanvas">
+                            {{-- <a class="search-btn hover-bg-light" href="#canvasSearch" data-bs-toggle="offcanvas">
                                 <img src="{{ asset('assets/images/shop/search.svg') }}" alt="">
                             </a>
                             <a href="javascript:void(0)" class="cart-btn cart cart-icon hover-bg-light">
                                 <img src="{{ asset('assets/images/shop/cart.svg') }}" alt="">
                                 <span class="bg-green">2</span>
-                            </a>
+                            </a> --}}
                             <div class="dot-btn hover-bg-light">
                                     <span class="offcanvas-trigger">
                                             <span class="offcanvas-bars">

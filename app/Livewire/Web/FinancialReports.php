@@ -3,6 +3,7 @@
 namespace App\Livewire\Web;
 
 use App\Models\FinancialReport;
+use App\Models\HeroSlide;
 use App\Models\MenuItem;
 use Illuminate\Contracts\View\Factory;
 use Illuminate\Contracts\View\View;
@@ -28,7 +29,16 @@ class FinancialReports extends Component
 
         $title = 'Financial Reports';
 
-        return view('livewire.web.financial-reports', compact('title', 'reportsByYear'))
+        // Banner image
+        $banner = HeroSlide::with('media')
+            ->where('is_active', true)->where('key', 'financial-reports')
+            ->first();
+
+        $bg = $banner?->getFirstMediaUrl('image', 'desktop')
+            ?: $banner?->getFirstMediaUrl('image')
+                ?: asset('assets/images/banner/default.webp');
+
+        return view('livewire.web.financial-reports', compact('title', 'reportsByYear', 'bg'))
             ->layout('layouts.template-1', compact('navItems', 'title'));
     }
 }

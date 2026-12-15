@@ -1,6 +1,5 @@
 <div>
-    <x-breadcrumb title="Blacklisting Mechanism"
-                  watermark="Blacklisting Mechanism"/>
+    <x-breadcrumb-with-image title="Blacklisting Mechanism" :bg="$bg"/>
 
     <x-pdf href="#" :title="$title"/>
 </div>

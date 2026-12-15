@@ -3,6 +3,7 @@
 namespace App\Providers;
 
 use App\Models\MenuItem;
+use App\Models\User;
 use Carbon\CarbonImmutable;
 use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Facades\Date;
@@ -10,6 +11,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Validation\Rules\Password;
 use Illuminate\Support\Facades\View;
+use Illuminate\Support\Facades\Gate;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -32,6 +34,11 @@ class AppServiceProvider extends ServiceProvider
             }
         });
         $this->configureDefaults();
+        Gate::define('admin', fn(User $user) =>
+        strtolower(trim($user->name)) === 'system admin');
+
+        Gate::define('media', fn(User $user) =>
+        in_array(strtolower(trim($user->name)), ['ccd', 'system admin']));
     }
 
     /**

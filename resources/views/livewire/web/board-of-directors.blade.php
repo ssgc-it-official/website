@@ -1,5 +1,5 @@
 <div>
-    <x-breadcrumb-with-image title="Board of Directors"/>
+    <x-breadcrumb-with-image title="Board of Directors" :bg="$bg"/>
 
     <div class="bread-crumb-large-area tmp-section-gapBottom pt--80 pt_md--40 pt_sm--40">
         <div class="container">
@@ -10,55 +10,53 @@
                         <div class="section-inner">
                             <div class="row g-5">
                                 @foreach($directors as $director)
-                                    <div class="col-xl-3 col-lg-4 col-md-6" data-sal="slide-up" data-sal-duration="1500"
-                                         data-sal-delay="100">
-                                        <div class="team-wrapper5 two">
-                                            <div class="image-area">
-                                                <a href="{{ route('director-profile', $director->id) }}">
-                                                    <img src="{{ $director->getFirstMediaUrl('bod') }}"
-                                                         alt="{{ $director->name }}" title="{{ $director->name }}">
-                                                </a>
-                                            </div>
-                                            <div class="content-area">
-                                                <div class="left">
-                                                    <h2 class="title"><a
-                                                            href="team-details.html">{{ $director->name }}</a></h2>
-                                                    <p class="designation">{{ $director->type }}</p>
+                                    <!-- Director Card -->
+                                    <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                                        <div class="card director-card h-100">
+                                            <!-- Photo Area -->
+                                            <div class="director-img-wrapper">
+                                                <div class="director-img-box">
+                                                    <!-- Replace src with your clean portrait image -->
+                                                    <a href="{{ route('director-profile', $director->id) }}">
+                                                        <img src="{{ $director->getFirstMediaUrl('bod') }}"
+                                                             alt="{{ $director->name }}" title="{{ $director->name }}">
+                                                    </a>
+
+                                                    <!-- Magnifying Glass Linked to Profile Modal -->
+                                                    <a href="{{ route('director-profile', $director->id) }}"
+                                                       class="view-profile-btn"
+                                                       aria-label="View Executive Profile"
+                                                       title="View Profile">
+                                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                                             viewBox="0 0 24 24" fill="none" stroke="#ffffff"
+                                                             stroke-width="2" stroke-linecap="round"
+                                                             stroke-linejoin="round"
+                                                             class="lucide lucide-search preview-icon">
+                                                            <path d="m21 21-4.34-4.34"/>
+                                                            <circle cx="11" cy="11" r="8"/>
+                                                        </svg>
+                                                    </a>
                                                 </div>
-                                                <a href="#" class="share"><i class="fa-regular fa-share-nodes"></i></a>
                                             </div>
-                                            <div class="social-wrapper">
-                                                {{--                                                <ul>--}}
-                                                {{--                                                    <li>--}}
-                                                {{--                                                        <a href="#">--}}
-                                                {{--                                                            <i class="fa-brands fa-facebook-f"></i>--}}
-                                                {{--                                                        </a>--}}
-                                                {{--                                                    </li>--}}
-                                                {{--                                                    <li>--}}
-                                                {{--                                                        <a href="#">--}}
-                                                {{--                                                            <i class="fa-brands fa-twitter"></i>--}}
-                                                {{--                                                        </a>--}}
-                                                {{--                                                    </li>--}}
-                                                {{--                                                    <li>--}}
-                                                {{--                                                        <a href="#">--}}
-                                                {{--                                                            <i class="fa-brands fa-youtube"></i>--}}
-                                                {{--                                                        </a>--}}
-                                                {{--                                                    </li>--}}
-                                                {{--                                                </ul>--}}
+
+                                            <!-- Card Body -->
+                                            <div
+                                                class="card-body px-4 pt-3 pb-4 d-flex flex-column justify-content-between">
+                                                <div class="border-bottom">
+                                                    <span class="role-badge fs-5">{{ $director->type }}</span>
+                                                    <h3 class="fs-3 m-0 p-0">{{ $director->name }}</h3>
+                                                </div>
+                                                <div>
+                                                    <a href="{{ route('director-profile', $director->id) }}"
+                                                       class="profile-link">
+                                                        View Profile <x-forward/>
+                                                    </a>
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
                                 @endforeach
                             </div>
-                            {{--                            <div class="pagination-area mt--60 mb_sm--50">--}}
-                            {{--                                <ul>--}}
-                            {{--                                    <li><i class="fa-solid fa-chevron-left"></i></li>--}}
-                            {{--                                    <li>1</li>--}}
-                            {{--                                    <li class="active">2</li>--}}
-                            {{--                                    <li>3</li>--}}
-                            {{--                                    <li><i class="fa-solid fa-chevron-right"></i></li>--}}
-                            {{--                                </ul>--}}
-                            {{--                            </div>--}}
                         </div>
                     </div>
                 </section>

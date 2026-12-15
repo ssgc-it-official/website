@@ -1,7 +1,5 @@
 <div>
-    <x-breadcrumb title="Scrutinizer Report, 2025"
-                  watermark="Scrutinizer Report, 2025"/>
+    <x-breadcrumb-with-image title="Scrutinizer Report, 2025" :bg="$bg"/>
 
     <x-pdf href="#" :title="$title"/>
-
 </div>

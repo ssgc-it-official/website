@@ -1,5 +1,5 @@
 <div>
-    <x-breadcrumb-with-image title="Company Offices" watermark="Company Offices"/>
+    <x-breadcrumb-with-image title="Company Offices" watermark="Company Offices" :bg="$bg"/>
 
     <div class="bread-crumb-large-area tmp-section-gapBottom pt--80 pt_md--40 pt_sm--40">
         <div class="container">

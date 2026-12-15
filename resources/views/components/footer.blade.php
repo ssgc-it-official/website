@@ -52,7 +52,8 @@
                                 <a href="service-details.html" class="single hover-moving-primary">
                                     Industrial Connection
                                 </a>
-                                <a href="https://viewbill.ssgc.com.pk/web/?page_id=188" class="single hover-moving-primary">
+                                <a href="https://viewbill.ssgc.com.pk/web/?page_id=188"
+                                   class="single hover-moving-primary">
                                     Update Your CNIC
                                 </a>
                                 <a href="https://viewbill.ssgc.com.pk" class="single hover-moving-primary">
@@ -139,14 +140,20 @@
                                 <ul class="social-stylle-one justify-content-start mt--20">
                                     <li><a target="_blank" href="https://www.facebook.com/"><i
                                                 class="fa-brands fa-facebook-f"></i></a></li>
-                                    <li><a target="_blank" href="https://x.com/"><i
-                                                class="fa-brands fa-twitter"></i></a></li>
-                                    <li><a target="_blank" href="https://www.instagram.com/"><i
-                                                class="fa-brands fa-instagram"></i></a></li>
-                                    <li><a target="_blank" href="https://www.linkedin.com/"><i
-                                                class="fa-brands fa-linkedin-in"></i></a></li>
-                                    <li><a target="_blank" href="https://www.tiktok.com/"><i
-                                                class="fa-brands fa-tiktok"></i></a></li>
+                                    <li><a target="_blank" href="https://x.com/">
+                                            <svg id="Layer_1" xmlns="http://www.w3.org/2000/svg" version="1.1"
+                                                 viewBox="0 0 460.2 416" width="16" height="16">
+                                                <path
+                                                    d="M362.4,0h70.6l-154.2,176.2,181.4,239.8h-142l-111.3-145.4-127.2,145.4H9l164.9-188.5L0,0h145.6l100.5,132.9L362.4,0ZM337.6,373.8h39.1L124.3,40h-42l255.3,333.8Z"
+                                                    fill="#fff"/>
+                                            </svg>
+                                        </a></li>
+{{--                                    <li><a target="_blank" href="https://www.instagram.com/"><i--}}
+{{--                                                class="fa-brands fa-instagram"></i></a></li>--}}
+{{--                                    <li><a target="_blank" href="https://www.linkedin.com/"><i--}}
+{{--                                                class="fa-brands fa-linkedin-in"></i></a></li>--}}
+{{--                                    <li><a target="_blank" href="https://www.tiktok.com/"><i--}}
+{{--                                                class="fa-brands fa-tiktok"></i></a></li>--}}
                                 </ul>
                             </div>
 
@@ -398,7 +405,7 @@
 </div>
 
 <!-- side bar for desktop -->
-<x-sidebar-for-desktop />
+<x-sidebar-for-desktop/>
 
 {{--<div class="mouse-cursor cursor-outer"></div>--}}
 {{--<div class="mouse-cursor cursor-inner"></div>--}}

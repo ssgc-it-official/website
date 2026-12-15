@@ -1,6 +1,6 @@
 <div>
     <x-breadcrumb-with-image
-        title="RLNG Provisional Price"/>
+        title="RLNG Provisional Price" :bg="$bg"/>
 
     <!-- Working Process Area Start -->
     <section class="tmp-working-process-area3 tmp-section-gap pt-5">

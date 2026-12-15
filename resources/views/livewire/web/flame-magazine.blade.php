@@ -1,7 +1,6 @@
 <div>
-    <!-- Breadcrumb Start -->
-    <x-breadcrumb title="Flame Magazine" watermark="Flame Magazine" />
-    <!-- Breadcrumb End -->
+
+    <x-breadcrumb-with-image title="Flame Magazine" :bg="$bg"/>
 
     <div class="up-coming-events-grid tmp-section-gap">
         <div class="container-3">

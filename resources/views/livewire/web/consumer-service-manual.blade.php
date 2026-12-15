@@ -1,6 +1,5 @@
 <div>
-    <x-breadcrumb title="Consumer Service Manual"
-                  watermark="Consumer Service Manual"/>
+    <x-breadcrumb-with-image title="Consumer Service Manual" :bg="$bg"/>
 
     <x-pdf href="#" :title="$title"/>
 </div>

@@ -67,7 +67,7 @@ new class extends Component {
             'title'        => ['required', 'string', 'max:255'],
             'slug'         => [
                 'required', 'string', 'max:255', 'alpha_dash',
-                Rule::unique('media_posts', 'slug')->ignore($this->mediaPost?->id),
+                // Rule::unique('media_posts', 'slug')->ignore($this->mediaPost?->id),
             ],
             'excerpt'      => ['nullable', 'string', 'max:500'],
             'body'         => ['nullable', 'string'],
@@ -80,7 +80,7 @@ new class extends Component {
             'gallery.*'    => ['image', 'max:4096'],
         ];
     }
-    
+
 
     protected function validationAttributes(): array
     {

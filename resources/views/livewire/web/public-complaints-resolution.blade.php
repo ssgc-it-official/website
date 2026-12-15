@@ -1,9 +1,6 @@
 <div>
-    <!-- Breadcrumb Start -->
-    <!-- tmp breadcrumba area start -->
-    <x-breadcrumb title="Public Complaints Resolution Mechanism" watermark="Public Complaints Resolution Mechanism"/>
-    <!-- tmp breadcrumba area end -->
-    <!-- Breadcrumb End -->
+
+    <x-breadcrumb-with-image title="Public Complaints Resolution Mechanism" :bg="$bg"/>
 
     <div class="bread-crumb-large-area tmp-section-gapBottom pt--80 pt_md--40 pt_sm--40">
         <div class="container">

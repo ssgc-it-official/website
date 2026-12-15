@@ -10,20 +10,24 @@ class DocumentSection extends Model implements HasMedia
 {
     use InteractsWithMedia;
 
-    protected $fillable = ['name', 'slug','heading','sub_heading','title'];
+    protected $fillable = ['name', 'slug', 'heading', 'sub_heading', 'title'];
 
-    // One PDF per section, stored in the `media` table.
-    // Uploading a new PDF replaces the old one.
+    // Multiple PDFs per section, stored in the `media` table.
     public function registerMediaCollections(): void
     {
         $this->addMediaCollection('pdf')
-            ->singleFile()
             ->acceptsMimeTypes(['application/pdf']);
     }
 
-    // $section->pdf  => Media model or null
+    // $section->pdf  => first Media model or null
     public function getPdfAttribute()
     {
         return $this->getFirstMedia('pdf');
+    }
+
+    // $section->pdfs => all PDFs
+    public function getPdfsAttribute()
+    {
+        return $this->getMedia('pdf');
     }
 }

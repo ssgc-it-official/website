@@ -16,8 +16,8 @@ new class extends Component {
     public $heading = '';
     public $sub_heading = '';
     public $slug = '';
-    public $pdf;
-    public $title='';
+    public $pdfs = [];
+    public $title = '';
     public bool $slugEdited = false;
 
     public function mount(?DocumentSection $documentSection = null): void
@@ -55,24 +55,41 @@ new class extends Component {
     }
 
     protected function rules(): array
-{
-    return [
-        'name'        => ['required', 'string', 'max:255'],
-        'title'       => ['required', 'string', 'max:255'],
-        'heading'     => ['required', 'string', 'max:255'],
-        'sub_heading' => ['nullable', 'string', 'max:255'],
-        'slug'        => [
-            'required', 'string', 'max:255', 'alpha_dash',
-            Rule::unique('document_sections', 'slug')->ignore($this->documentSection?->id),
-        ],
-        'pdf' => [$this->documentSection ? 'nullable' : 'required', 'file', 'mimes:pdf', 'max:51200'],
-    ];
-}
+    {
+        // A PDF is required only when the section has none yet
+        $needsPdf = ! $this->documentSection?->getFirstMedia('pdf');
+
+        return [
+            'name'        => ['required', 'string', 'max:255'],
+            'title'       => ['required', 'string', 'max:255'],
+            'heading'     => ['required', 'string', 'max:255'],
+            'sub_heading' => ['nullable', 'string', 'max:255'],
+            'slug'        => [
+                'required', 'string', 'max:255', 'alpha_dash',
+                Rule::unique('document_sections', 'slug')->ignore($this->documentSection?->id),
+            ],
+            'pdfs'   => [$needsPdf ? 'required' : 'nullable', 'array', 'max:10'],
+            'pdfs.*' => ['file', 'mimes:pdf', 'max:51200'],
+        ];
+    }
 
     #[Computed]
-    public function currentPdf()
+    public function currentPdfs()
     {
-        return $this->documentSection?->getFirstMedia('pdf');
+        return $this->documentSection?->getMedia('pdf') ?? collect();
+    }
+
+    public function removePdf(int $mediaId): void
+    {
+        // Scoped to this section, so other records' files can't be deleted
+        $media = $this->documentSection?->media()
+            ->where('collection_name', 'pdf')
+            ->findOrFail($mediaId);
+
+        $media?->delete();
+
+        $this->documentSection?->unsetRelation('media');
+        unset($this->currentPdfs);
     }
 
     public function save()
@@ -81,13 +98,13 @@ new class extends Component {
 
         $data = $this->validate();
 
-       $attributes = [
-    'name'        => $data['name'],
-    'title'       => $data['title'],
-    'heading'     => $data['heading'],
-    'sub_heading' => $data['sub_heading'] ?: null,
-    'slug'        => $data['slug'],
-];
+        $attributes = [
+            'name'        => $data['name'],
+            'title'       => $data['title'],
+            'heading'     => $data['heading'],
+            'sub_heading' => $data['sub_heading'] ?: null,
+            'slug'        => $data['slug'],
+        ];
 
         if ($this->documentSection) {
             $this->documentSection->update($attributes);
@@ -98,10 +115,10 @@ new class extends Component {
             $message = 'Document section created.';
         }
 
-        if ($this->pdf) {
-            $section->addMedia($this->pdf->getRealPath())
-                ->usingName($section->name)
-                ->usingFileName($this->pdf->getClientOriginalName())
+        foreach ($this->pdfs as $pdf) {
+            $section->addMedia($pdf->getRealPath())
+                ->usingName(pathinfo($pdf->getClientOriginalName(), PATHINFO_FILENAME))
+                ->usingFileName($pdf->getClientOriginalName())
                 ->toMediaCollection('pdf');
         }
 
@@ -128,29 +145,33 @@ new class extends Component {
 
         <flux:input wire:model.blur="slug" label="Slug" placeholder="annual-report" />
 
-        {{-- PDF block unchanged --}}
         <div class="space-y-2">
-            @if ($this->currentPdf)
-            <div class="text-sm text-zinc-600 dark:text-zinc-300">
-                Current file:
-                <a href="{{ route('document-sections.file', $documentSection) }}" target="_blank"
-                    class="underline text-blue-600 dark:text-blue-400">{{ $this->currentPdf->file_name }}</a>
-                <span class="text-zinc-400">({{ $this->currentPdf->human_readable_size }})</span>
+            @foreach ($this->currentPdfs as $media)
+            <div wire:key="media-{{ $media->id }}" class="flex items-center gap-2 text-sm text-zinc-600 dark:text-zinc-300">
+                <a href="{{ route('document-sections.download', [$documentSection, $media]) }}" target="_blank"
+                    class="underline text-blue-600 dark:text-blue-400">{{ $media->file_name }}</a>
+                <span class="text-zinc-400">({{ $media->human_readable_size }})</span>
+
+                @if ($this->currentPdfs->count() > 1)
+                <flux:button size="xs" variant="danger" wire:click="removePdf({{ $media->id }})"
+                    wire:confirm="Delete this PDF?">Remove</flux:button>
+                @endif
             </div>
-            @endif
+            @endforeach
 
-            <flux:input type="file" wire:model="pdf" accept="application/pdf"
-                :label="$documentSection ? 'Replace PDF (optional)' : 'PDF file'" />
+            <flux:input type="file" wire:model="pdfs" accept="application/pdf" multiple
+                :label="$documentSection ? 'Add more PDFs (optional)' : 'PDF files'" />
+            <flux:error name="pdfs.*" />
 
-            <div wire:loading wire:target="pdf" class="text-sm text-zinc-500 dark:text-zinc-400">Uploading...</div>
+            <div wire:loading wire:target="pdfs" class="text-sm text-zinc-500 dark:text-zinc-400">Uploading...</div>
 
-            @if ($pdf)
+            @foreach ($pdfs as $pdf)
             <div class="text-sm text-green-600 dark:text-green-400">Selected: {{ $pdf->getClientOriginalName() }}</div>
-            @endif
+            @endforeach
         </div>
 
         <div class="flex gap-3">
-            <flux:button type="submit" variant="primary" wire:loading.attr="disabled" wire:target="pdf, save">
+            <flux:button type="submit" variant="primary" wire:loading.attr="disabled" wire:target="pdfs, save">
                 {{ $documentSection ? 'Update' : 'Save' }}
             </flux:button>
             <flux:button :href="route('document-sections.index')" wire:navigate>Cancel</flux:button>

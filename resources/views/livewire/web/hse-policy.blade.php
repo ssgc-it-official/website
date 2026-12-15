@@ -1,6 +1,5 @@
 <div>
-    <x-breadcrumb title="Health, Safety, Environment, and Quality Assurance Policy"
-                  watermark="Health, Safety, Environment, and Quality Assurance Policy"/>
+    <x-breadcrumb-with-image title="Health, Safety, Environment, and Quality Assurance Policy" :bg="$bg"/>
 
     <div class="bread-crumb-large-area tmp-section-gapBottom pt--80 pt_md--40 pt_sm--40">
         <div class="container">

@@ -1,5 +1,5 @@
 <div>
-    <x-breadcrumb title="Important Circulars / Notifications" watermark="Important Circulars / Notifications"/>
+    <x-breadcrumb-with-image title="Important Circulars / Notifications" :bg="$bg"/>
 
     <div class="bread-crumb-large-area tmp-section-gapBottom pt--80 pt_md--40 pt_sm--40">
         <div class="container">

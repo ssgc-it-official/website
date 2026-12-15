@@ -3,6 +3,7 @@
 namespace App\Livewire\Web;
 
 use App\Models\CompanyOffice;
+use App\Models\HeroSlide;
 use App\Models\MenuItem;
 use Illuminate\Contracts\View\Factory;
 use Illuminate\Contracts\View\View;
@@ -89,7 +90,16 @@ class CompanyOffices extends Component
 
         $title = 'Company Offices';
 
-        return view('livewire.web.company-offices')
+        // Banner image
+        $banner = HeroSlide::with('media')
+            ->where('is_active', true)->where('key', 'company-offices')
+            ->first();
+
+        $bg = $banner?->getFirstMediaUrl('image', 'desktop')
+            ?: $banner?->getFirstMediaUrl('image')
+                ?: asset('assets/images/banner/default.webp');
+
+        return view('livewire.web.company-offices', compact('title', 'bg'))
             ->layout('layouts.template-1', compact('navItems', 'title'));
     }
 }

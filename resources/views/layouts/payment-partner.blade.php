@@ -1,48 +1,20 @@
 @php
-    // 'file' is relative to public/assets/images/landing_page/
-    $partners = [
-        ['name' => 'Easypaisa',          'file' => 'easypaisa.png'],
-        ['name' => 'Bank Alfalah',       'file' => 'bankalfalah.png'],
-        ['name' => 'JazzCash',           'file' => 'jazz-cash.png'],
-        ['name' => 'Askari Bank',        'file' => 'askaribank.png'],
-        ['name' => 'Bank AL Habib',      'file' => 'bankalhabib.png'],
-        ['name' => 'Bank Islami',        'file' => 'bankislami.png'],
-        ['name' => 'Faysal Bank',        'file' => 'faysalbank.png'],
-        ['name' => 'HBL',                'file' => 'hbl.png'],
-        ['name' => 'Standard Chartered', 'file' => 'standardchartered.png'],
-        ['name' => 'Timepey',            'file' => 'timepey.png'],
-        ['name' => 'Al Baraka Bank',     'file' => 'albaraka.png'],
-    ];
+// 'file' is relative to public/assets/images/landing_page/
+$partners = [
+['name' => 'Easypaisa', 'file' => 'easypaisa.png'],
+['name' => 'Bank Alfalah', 'file' => 'bankalfalah.png'],
+['name' => 'JazzCash', 'file' => 'jazz-cash.png'],
+['name' => 'Askari Bank', 'file' => 'askaribank.png'],
+['name' => 'Bank AL Habib', 'file' => 'bankalhabib.png'],
+['name' => 'Bank Islami', 'file' => 'bankislami.png'],
+['name' => 'Faysal Bank', 'file' => 'faysalbank.png'],
+['name' => 'HBL', 'file' => 'hbl.png'],
+['name' => 'Standard Chartered', 'file' => 'standardchartered.png'],
+['name' => 'Timepey', 'file' => 'timepey.png'],
+['name' => 'Al Baraka Bank', 'file' => 'albaraka.png'],
+];
 @endphp
-
-<section class="tmp-working-process-area tmp-section-gap bg-white pp" aria-labelledby="pp-heading">
-    <div class="section-title-area-3">
-        <p class="sub-title cg" data-sal="slide-up" data-sal-duration="800" data-sal-delay="100">Our business partners</p>
-        <h2 id="pp-heading" class="section-title tmp-title-split" data-sal="slide-up" data-sal-duration="800"
-            data-sal-delay="300">Pay your gas bill your way</h2>
-        <p class="pp-intro" data-sal="slide-up" data-sal-duration="800" data-sal-delay="400">
-            Use any of these banks and mobile wallets to pay online.
-        </p>
-    </div>
-
-    <div class="container-3 section-inner mt--60 mt_sm--40">
-        {{-- Do NOT add the theme's .tmpWorkingSlider class here: main.js would start it with its own settings --}}
-        <div class="swiper pp-slider" aria-label="Payment partners">
-            <div class="swiper-wrapper">
-                @foreach ($partners as $partner)
-                    <div class="swiper-slide">
-                        <div class="pp-logo">
-                            <img src="{{ asset('assets/images/landing_page/' . $partner['file']) }}"
-                                alt="{{ $partner['name'] }}" loading="lazy">
-                        </div>
-                    </div>
-                @endforeach
-            </div>
-        </div>
-    </div>
-</section>
-
-{{-- Move this block into your stylesheet when convenient --}}
+@push('css')
 <style>
     .pp .pp-intro {
         max-width: 60ch;
@@ -93,9 +65,40 @@
     }
 </style>
 
+@endpush
+<section class="tmp-service-area tmp-working-process-area tmp-section-gap pp" aria-labelledby="pp-heading">
+    <div class="section-title-area-3">
+        <p class="sub-title cg" data-sal="slide-up" data-sal-duration="800" data-sal-delay="100">Our Business Partners
+        </p>
+        <h2 id="pp-heading" class="section-title tmp-title-split" data-sal="slide-up" data-sal-duration="800"
+            data-sal-delay="300">Pay your gas bill your way</h2>
+        <p class="pp-intro" data-sal="slide-up" data-sal-duration="800" data-sal-delay="400">
+            Use any of these banks and mobile wallets to pay online.
+        </p>
+    </div>
+
+    <div class="container-3 section-inner mt--60 mt_sm--40">
+        {{-- Do NOT add the theme's .tmpWorkingSlider class here: main.js would start it with its own settings --}}
+        <div class="swiper pp-slider" aria-label="Payment partners">
+            <div class="swiper-wrapper">
+                @foreach ($partners as $partner)
+                <div class="swiper-slide">
+                    <div class="pp-logo">
+                        <img src="{{ asset('assets/images/landing_page/' . $partner['file']) }}"
+                            alt="{{ $partner['name'] }}" loading="lazy">
+                    </div>
+                </div>
+                @endforeach
+            </div>
+        </div>
+    </div>
+</section>
+
+{{-- Move this block into your stylesheet when convenient --}}
+
 @push('scripts')
-    <script>
-        // Runs after the deferred theme scripts.
+<script>
+    // Runs after the deferred theme scripts.
         function initPartnersSlider() {
             var el = document.querySelector('.pp-slider');
             if (!el || el.swiper || typeof Swiper === 'undefined') return;
@@ -118,5 +121,5 @@
 
         document.addEventListener('DOMContentLoaded', initPartnersSlider);
         document.addEventListener('livewire:navigated', initPartnersSlider);
-    </script>
+</script>
 @endpush

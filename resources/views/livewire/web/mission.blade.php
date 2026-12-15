@@ -1,5 +1,5 @@
 <div>
-    <x-breadcrumb-with-image title="Mission"/>
+    <x-breadcrumb-with-image title="Mission" :bg="$bg"/>
 
     <section class="tmp-top-contact-area my-5 pt-5">
         <div class="container text-center pt-5">

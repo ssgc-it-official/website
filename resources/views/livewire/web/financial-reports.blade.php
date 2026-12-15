@@ -1,5 +1,5 @@
 <div>
-    <x-breadcrumb-with-image title="Financial Reports"/>
+    <x-breadcrumb-with-image title="Financial Reports" :bg="$bg"/>
 
     <!-- Working Process Area Start -->
     <section class="tmp-working-process-area3 tmp-section-gap pt-5">

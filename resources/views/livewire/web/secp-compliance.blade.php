@@ -1,5 +1,5 @@
 <div>
-    <x-breadcrumb title="SECP Compliance Certificate" watermark="SECP Compliance Certificate"/>
+    <x-breadcrumb-with-image title="SECP Compliance Certificate" watermark="SECP Compliance Certificate" :bg="$bg"/>
 
     <!-- Working Process Area Start -->
     <section class="tmp-working-process-area3 tmp-section-gap pt-5">

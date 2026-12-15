@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Web;
 
+use App\Models\HeroSlide;
 use App\Models\MediaCategory;
 use App\Models\MediaPost;
 use Livewire\Attributes\Layout;
@@ -15,11 +16,24 @@ class MediaList extends Component
 
     public MediaCategory $category;
 
+    public ?HeroSlide $banner = null;
+
+    public string $bg = '';
+
     public function mount(string $categorySlug): void
     {
         $this->category = MediaCategory::where('slug', $categorySlug)
             ->where('status', 'active')
             ->firstOrFail();
+
+        $this->banner = HeroSlide::with('media')
+            ->where('is_active', true)
+            ->where('key', $this->category->slug)
+            ->first();
+
+        $this->bg = $this->banner?->getFirstMediaUrl('image', 'desktop')
+            ?: $this->banner?->getFirstMediaUrl('image')
+            ?: asset('assets/images/banner/default.webp');
     }
 
     public function render()
@@ -37,6 +51,9 @@ class MediaList extends Component
             ->orderByDesc('published_at')
             ->paginate(9);
 
-        return view('livewire.web.media-list', compact('posts'));
+        return view('livewire.web.media-list', [
+            'posts'  => $posts,
+            'images' => null,
+        ]);
     }
 }

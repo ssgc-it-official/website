@@ -113,10 +113,10 @@ class DocumentSectionsTableSeeder extends Seeder
                 'name' => 'Ten Years At a Glance',
                 'title' => 'Ten Years At a Glance',
                 'heading' => 'Ten Years At a Glance',
-                'sub_heading' => 'Download Ten Years At A Glance PDF document',
+                'sub_heading' => 'Download Ten Years At A Glance',
                 'slug' => 'ten-years-at-a-glance',
                 'created_at' => '2026-11-25 16:05:36',
-                'updated_at' => '2026-11-25 16:05:36',
+                'updated_at' => '2026-12-11 11:24:18',
             ),
             9 => 
             array (
@@ -209,10 +209,10 @@ class DocumentSectionsTableSeeder extends Seeder
             17 => 
             array (
                 'id' => 19,
-                'name' => 'Scrutinizer Report',
-                'title' => 'Scrutinizer Report',
+                'name' => 'Scrutinizer Report, 2025',
+                'title' => 'Scrutinizer Report, 2025',
                 'heading' => 'Scrutinizer Report',
-                'sub_heading' => 'Download Scrutinizer Report',
+                'sub_heading' => 'Download Scrutinizer Report, 2025',
                 'slug' => 'scrutinizer-report-2025',
                 'created_at' => '2026-11-25 16:17:58',
                 'updated_at' => '2026-11-26 10:08:54',
@@ -230,39 +230,6 @@ class DocumentSectionsTableSeeder extends Seeder
             ),
             19 => 
             array (
-                'id' => 21,
-                'name' => 'Notice of the 71st Annual General Meeting',
-                'title' => 'Notice of the 71st Annual General Meeting',
-                'heading' => 'Notice of the 71st Annual General Meeting',
-                'sub_heading' => 'Download Notice of the 71st Annual General Meeting',
-                'slug' => 'notice-of-71st-agm',
-                'created_at' => '2026-11-25 16:19:38',
-                'updated_at' => '2026-11-26 10:10:34',
-            ),
-            20 => 
-            array (
-                'id' => 22,
-            'name' => 'Form of Proxy (71st AGM)',
-            'title' => 'Form of Proxy (71st AGM)',
-            'heading' => 'Form of Proxy (71st AGM)',
-            'sub_heading' => 'Download Form of Proxy (71st AGM)',
-                'slug' => 'form-of-proxy-71st-agm',
-                'created_at' => '2026-11-25 16:20:47',
-                'updated_at' => '2026-11-25 16:20:47',
-            ),
-            21 => 
-            array (
-                'id' => 23,
-                'name' => 'Minutes of the 71st Annual General Meeting',
-                'title' => 'Draft Minutes of the 71st Annual General Meeting',
-                'heading' => 'Draft Minutes of the 71st Annual General Meeting',
-                'sub_heading' => 'Download Draft Minutes of the 71st Annual General Meeting',
-                'slug' => 'minutes-of-the-71st-annual-general-meeting',
-                'created_at' => '2026-11-25 16:22:35',
-                'updated_at' => '2026-11-25 16:22:35',
-            ),
-            22 => 
-            array (
                 'id' => 24,
                 'name' => 'Corporate Briefing Presentation',
                 'title' => 'Corporate Briefing Presentation',
@@ -272,29 +239,29 @@ class DocumentSectionsTableSeeder extends Seeder
                 'created_at' => '2026-11-25 16:24:20',
                 'updated_at' => '2026-11-25 16:24:20',
             ),
-            23 => 
+            20 => 
             array (
                 'id' => 25,
                 'name' => 'Notice Corporate Briefing Session',
-                'title' => 'Notice of the Corporate Briefing Session',
+            'title' => 'Notice of the Corporate Briefing Session (Dec-2025)',
                 'heading' => 'Notice of the Corporate Briefing Session',
                 'sub_heading' => 'Download Notice of the Corporate Briefing Session',
                 'slug' => 'notice-corporate-briefing-session',
                 'created_at' => '2026-11-25 16:25:20',
-                'updated_at' => '2026-11-25 16:26:05',
+                'updated_at' => '2026-12-03 17:16:31',
             ),
-            24 => 
+            21 => 
             array (
                 'id' => 26,
-            'name' => 'Corporate Briefing Session (CBS)',
-            'title' => 'Corporate Briefing Session (CBS)',
-            'heading' => 'Corporate Briefing Session (CBS)',
-            'sub_heading' => 'Downlaod Corporate Briefing Session (CBS)',
-                'slug' => 'corporate-briefing-session',
+            'name' => 'Corporate Briefing Session (Dec-2025)',
+            'title' => 'Corporate Briefing Session (Dec-2025)',
+            'heading' => 'Corporate Briefing Session (Dec-2025)',
+            'sub_heading' => 'Downlaod Corporate Briefing Session (Dec-2025)',
+                'slug' => 'corporate-briefing-session-dec-2025',
                 'created_at' => '2026-11-25 16:26:24',
                 'updated_at' => '2026-11-26 10:16:18',
             ),
-            25 => 
+            22 => 
             array (
                 'id' => 27,
                 'name' => 'Annual Audited Financial Statements',
@@ -305,7 +272,7 @@ class DocumentSectionsTableSeeder extends Seeder
                 'created_at' => '2026-11-26 08:55:47',
                 'updated_at' => '2026-11-26 08:55:47',
             ),
-            26 => 
+            23 => 
             array (
                 'id' => 28,
                 'name' => 'Dividend Mandate Form',
@@ -316,18 +283,7 @@ class DocumentSectionsTableSeeder extends Seeder
                 'created_at' => '2026-11-26 08:56:48',
                 'updated_at' => '2026-11-26 08:56:48',
             ),
-            27 => 
-            array (
-                'id' => 29,
-                'name' => 'Report for AGM 29 December 2023',
-                'title' => 'Scrutinizer Report for AGM 2022 held on 29 December 2023',
-                'heading' => 'Scrutinizer Report for AGM 2022 held on 29 December 2023',
-                'sub_heading' => 'Download Scrutinizer Report for AGM',
-                'slug' => 'report-for-agm-29-december-2023',
-                'created_at' => '2026-11-26 09:01:59',
-                'updated_at' => '2026-11-26 09:01:59',
-            ),
-            28 => 
+            24 => 
             array (
                 'id' => 30,
                 'name' => 'Blacklisting Mechanism',
@@ -338,7 +294,7 @@ class DocumentSectionsTableSeeder extends Seeder
                 'created_at' => '2026-11-26 09:17:50',
                 'updated_at' => '2026-11-26 09:17:50',
             ),
-            29 => 
+            25 => 
             array (
                 'id' => 31,
                 'name' => 'Annual Procurement Plan 2026-27',
@@ -349,7 +305,7 @@ class DocumentSectionsTableSeeder extends Seeder
                 'created_at' => '2026-11-26 09:18:32',
                 'updated_at' => '2026-11-26 10:21:36',
             ),
-            30 => 
+            26 => 
             array (
                 'id' => 32,
                 'name' => 'Industrial Connection Contract',
@@ -360,7 +316,7 @@ class DocumentSectionsTableSeeder extends Seeder
                 'created_at' => '2026-11-26 10:05:36',
                 'updated_at' => '2026-11-26 10:05:36',
             ),
-            31 => 
+            27 => 
             array (
                 'id' => 33,
             'name' => 'Draft Minutes of the Extraordinary General Meeting (EOGM), 2025',
@@ -371,16 +327,60 @@ class DocumentSectionsTableSeeder extends Seeder
                 'created_at' => '2026-11-26 10:14:31',
                 'updated_at' => '2026-11-26 10:14:31',
             ),
-            32 => 
+            28 => 
             array (
-                'id' => 34,
+                'id' => 35,
                 'name' => 'Consent for Electronic Transmission of Annual Audited Financial Statements',
                 'title' => 'Consent for Electronic Transmission of Annual Audited Financial Statements',
                 'heading' => 'Consent for Electronic Transmission of Annual Audited Financial Statements',
-                'sub_heading' => 'download Consent for Electronic Transmission of Annual Audited Financial Statements',
+                'sub_heading' => NULL,
                 'slug' => 'consent-for-electronic-transmission',
-                'created_at' => '2026-11-26 10:19:05',
-                'updated_at' => '2026-11-26 10:19:05',
+                'created_at' => '2026-12-01 12:08:38',
+                'updated_at' => '2026-12-01 12:10:49',
+            ),
+            29 => 
+            array (
+                'id' => 37,
+                'name' => 'New Gas Connection Application Processing',
+                'title' => 'New Domestic & Commercial Gas Connection Application Processing',
+                'heading' => 'New Domestic & Commercial Gas Connection Application Processing',
+                'sub_heading' => 'Download New Domestic & Commercial Gas Connection Application Processing',
+                'slug' => 'new-gas-connection-application-processing',
+                'created_at' => '2026-11-25 16:05:36',
+                'updated_at' => '2026-11-25 16:05:36',
+            ),
+            30 => 
+            array (
+                'id' => 38,
+                'name' => 'Notice of the 72nd Annual General Meeting',
+                'title' => 'Notice of the 72nd Annual General Meeting',
+                'heading' => NULL,
+                'sub_heading' => 'Download Notice of the 72nd Annual General Meeting',
+                'slug' => 'notice-of-72nd-agm',
+                'created_at' => '2026-11-25 16:05:36',
+                'updated_at' => '2026-11-25 16:05:36',
+            ),
+            31 => 
+            array (
+                'id' => 39,
+                'name' => 'Proxy Form for 72nd AGM',
+                'title' => 'Proxy Form for 72nd AGM',
+                'heading' => 'Proxy Form for 72nd AGM',
+                'sub_heading' => 'Download Proxy Form for 72nd AGM',
+                'slug' => 'form-of-proxy-72nd-agm',
+                'created_at' => NULL,
+                'updated_at' => NULL,
+            ),
+            32 => 
+            array (
+                'id' => 40,
+                'name' => 'Defaulters\' List',
+                'title' => 'Defaulters\' List',
+                'heading' => 'Defaulters\' List',
+                'sub_heading' => NULL,
+                'slug' => 'defaulters-list',
+                'created_at' => '2026-12-13 18:11:57',
+                'updated_at' => '2026-12-13 18:11:57',
             ),
         ));
         

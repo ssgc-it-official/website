@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Web;
 
+use App\Models\HeroSlide;
 use App\Models\MenuItem;
 use Illuminate\Contracts\View\Factory;
 use Illuminate\Contracts\View\View;
@@ -18,7 +19,16 @@ class HseHandbook extends Component
 
         $title = 'HSE Integrated Management System Handbook';
 
-        return view('livewire.web.hse-handbook', compact('title'))
+        // Banner image
+        $banner = HeroSlide::with('media')
+            ->where('is_active', true)->where('key', 'hse-handbook')
+            ->first();
+
+        $bg = $banner?->getFirstMediaUrl('image', 'desktop')
+            ?: $banner?->getFirstMediaUrl('image')
+                ?: asset('assets/images/banner/default.webp');
+
+        return view('livewire.web.hse-handbook', compact('title', 'bg'))
             ->layout('layouts.template-1', compact('navItems', 'title'));
     }
 }

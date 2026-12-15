@@ -20,21 +20,35 @@
 
                             <div class="single-component info-con">
                                 <div class="icon"><i class="fal fa-map-marker-alt"></i></div>
-                                <div class="info"><span>ST-4/B, Sir Shah Suleman Road</span></div>
+                                <div class="info"><span>ST-4/B, Sir Shah Suleman Road, Block 14, Gulshan-e-Iqbal</span></div>
                             </div>
                         </div>
 
                         <div class="right">
                             {{-- Replace with SSGC's official accounts --}}
                             <ul class="social-wrapper-1 hover-bg-white">
-                                <li class="single"><a target="_blank" rel="noopener noreferrer"
-                                        href="https://www.facebook.com/" aria-label="Facebook"><i
-                                            class="fab fa-facebook-f"></i></a></li>
-                                <li class="single"><a target="_blank" rel="noopener noreferrer" href="https://x.com/"
-                                        aria-label="X"><i class="fab fa-twitter"></i></a></li>
-                                <li class="single"><a target="_blank" rel="noopener noreferrer"
-                                        href="https://www.instagram.com/" aria-label="Instagram"><i
-                                            class="fab fa-instagram"></i></a></li>
+                                <li class="single">
+                                    <a target="_blank" rel="noopener noreferrer" href="https://www.facebook.com/"
+                                        aria-label="Facebook">
+                                        <i class="fab fa-facebook-f"></i>
+                                    </a>
+                                </li>
+
+                                <li class="single">
+                                    <a target="_blank" rel="noopener noreferrer" href="https://x.com/" aria-label="X">
+                                        <svg class="x-icon" viewBox="0 0 24 24" aria-hidden="true">
+                                            <path
+                                                d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z" />
+                                        </svg>
+                                    </a>
+                                </li>
+
+                                <li class="single">
+                                    <a target="_blank" rel="noopener noreferrer" href="https://www.instagram.com/"
+                                        aria-label="Instagram">
+                                        <i class="fab fa-instagram"></i>
+                                    </a>
+                                </li>
                             </ul>
 
                             <div class="header-info ml--10">
@@ -95,7 +109,7 @@
                             <div class="single-component">
                                 <a href="{{ route('login') }}" wire:navigate
                                     class="tmp-btn btn-primary button-flip btn-sm">
-                                    <span data-text="Customer login">Contact Us</span>
+                                    <span data-text="Contact Us">Contact Us</span>
                                 </a>
                                 <div class="menu-area d-block" id="menu-btn">
                                     <div class="icon">

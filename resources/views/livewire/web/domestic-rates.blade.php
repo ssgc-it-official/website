@@ -1,5 +1,5 @@
 <div>
-    <x-breadcrumb-with-image title="Domestic Connection Rates"/>
+    <x-breadcrumb-with-image title="Domestic Connection Rates" :bg="$bg"/>
 
     <!-- Working Process Area Start -->
     <section class="tmp-working-process-area3 tmp-section-gap pt-5">

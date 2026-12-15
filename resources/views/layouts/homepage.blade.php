@@ -259,6 +259,79 @@
             -webkit-box-orient: vertical;
             overflow: hidden;
         }
+        <style>
+        /* Equal-height slides and cards */
+        .nws .swiper-slide { height: auto; }
+
+        .nws .single-events-area-grid {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        /* Same image size for every card */
+        .nws .single-events-area-grid .thumbnail {
+            display: block;
+            width: 100%;
+            aspect-ratio: 16 / 10;
+            overflow: hidden;
+        }
+
+        .nws .single-events-area-grid .thumbnail img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Text area fills the card */
+        .nws .single-events-area-grid .inner-content {
+            display: flex;
+            flex: 1;
+            flex-direction: column;
+        }
+
+        /* Category and date on one aligned line */
+        .nws .top-area {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px 16px;
+        }
+
+        .nws .top-area .single {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nws .top-area .single p {
+            margin: 0;
+            line-height: 1.4;
+        }
+
+        /* Title limited to 2 lines, same height on every card */
+        .nws .single-events-area-grid .title {
+            margin: 0;
+            line-height: 1.4;
+            min-height: calc(1.4em * 2);
+            display: -webkit-box;
+            -webkit-box-orient: vertical;
+            -webkit-line-clamp: 2;
+            overflow: hidden;
+        }
+
+        /* Only one item: center it and hide the arrows */
+        .nws--single .swiper-wrapper { justify-content: center; }
+
+        .nws--single .swiper-slide {
+            width: min(100%, 420px) !important;
+            margin-right: 0 !important;
+        }
+
+        .nws--single .swiper-navigation { display: none; }
+    </style>
 
     </style>
     @stack('css')

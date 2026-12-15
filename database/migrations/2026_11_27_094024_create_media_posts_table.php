@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->foreignId('category_id')->constrained('media_categories')->cascadeOnDelete();
             $table->string('title');
-            $table->string('slug')->unique();
+            $table->string('slug');
             $table->text('excerpt')->nullable();      // short text on the listing card
             $table->longText('body')->nullable();     // full description on the detail page
             $table->string('external_url')->nullable(); // e.g. the original social media post

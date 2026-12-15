@@ -58,10 +58,10 @@ class extends Component {
 
         if ($this->picture) {
             // Delete only the first existing image
-            $this->sgm->getFirstMedia('gms')?->delete();
+            $this->gm->getFirstMedia('gms')?->delete();
 
             // Upload the new image
-            $this->sgm->addMedia($this->picture->getRealPath())
+            $this->gm->addMedia($this->picture->getRealPath())
                 ->usingFileName($this->picture->getClientOriginalName())
                 ->toMediaCollection('gms');
         }

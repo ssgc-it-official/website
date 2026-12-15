@@ -1,9 +1,6 @@
 <div>
-    <!-- Breadcrumb Start -->
-    <!-- tmp breadcrumba area start -->
-    <x-breadcrumb title="How Customers Can Complain" watermark="How Customers Can Complain"/>
-    <!-- tmp breadcrumba area end -->
-    <!-- Breadcrumb End -->
+
+    <x-breadcrumb-with-image title="How Customers Can Complain" :bg="$bg"/>
 
     <div class="bread-crumb-large-area tmp-section-gapBottom pt--80 pt_md--40 pt_sm--40">
         <div class="container">

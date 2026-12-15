@@ -6,6 +6,7 @@ use App\Models\MenuItem;
 use Illuminate\Contracts\View\Factory;
 use Illuminate\Contracts\View\View;
 use Livewire\Component;
+use App\Models\HeroSlide;
 
 class TenYears extends Component
 {
@@ -18,7 +19,16 @@ class TenYears extends Component
 
         $title = 'Ten Years at a Glance';
 
-        return view('livewire.web.ten-years', compact('title'))
+        // Banner image
+        $banner = HeroSlide::with('media')
+            ->where('is_active', true)->where('key', 'ten-years-at-a-glance')
+            ->first();
+
+        $bg = $banner?->getFirstMediaUrl('image', 'desktop')
+            ?: $banner?->getFirstMediaUrl('image')
+                ?: asset('assets/images/banner/default.webp');
+
+        return view('livewire.web.ten-years', compact('title', 'bg'))
             ->layout('layouts.template-1', compact('navItems', 'title'));
     }
 }

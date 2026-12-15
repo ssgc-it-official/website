@@ -35,5 +35,11 @@ class DatabaseSeeder extends Seeder
         $this->call(FinancialReportsTableSeeder::class);
         $this->call(DocumentSectionsTableSeeder::class);
         $this->call(CompanyOfficesTableSeeder::class);
+        $this->call(MediaCategoriesTableSeeder::class);
+        $this->call(MediaPostsTableSeeder::class);
+        $this->call(PopupsTableSeeder::class);
+        $this->call(DividendRecordsTableSeeder::class);
+        $this->call(UnclaimedSharesTableSeeder::class);
+        $this->call(HeroSlidesTableSeeder::class);
     }
 }

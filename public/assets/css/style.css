@@ -46,6 +46,7 @@
 @import url("https://fonts.googleapis.com/css2?family=Rouge+Script&display=swap");
 
 :root {
+    --orange-soft: #fff1e8;
     --color-primary: #FF5E14;
     --color-primary-2: #FF5E14;
     --color-secondary: #FF7029;
@@ -315,10 +316,10 @@ h6 a,
         font-size: 28px;
     }
 
-    h4,
+    /* h4,
     .h4 {
         font-size: 24px;
-    }
+    } */
 
     h5,
     .h5 {
@@ -342,10 +343,10 @@ h6 a,
         font-size: 24px;
     }
 
-    h4,
+    /* h4,
     .h4 {
         font-size: 20px;
-    }
+    } */
 
     h5,
     .h5 {
@@ -362,12 +363,12 @@ h3,
     font-weight: var(--s-semi-bold);
 }
 
-h4,
+/* h4,
 .h4,
 h5,
 .h5 {
     font-weight: var(--s-semi-bold);
-}
+} */
 
 h6,
 .h6 {
@@ -26740,9 +26741,9 @@ edit .quantity-edit button {
     transition: var(--transition);
 }
 
-.tmp-banner-slider-area .pagination-area2 .swiper-wrapper .swiper-slide-thumb-active .banner-single-thumb {
+/* .tmp-banner-slider-area .pagination-area2 .swiper-wrapper .swiper-slide-thumb-active .banner-single-thumb {
     border: 2px solid var(--color-primary-2);
-}
+} */
 
 .tmp-banner-slider-area .pagination-area2 .swiper-wrapper .banner-single-thumb {
     width: 100%;
@@ -26761,7 +26762,7 @@ edit .quantity-edit button {
 }
 
 .tmp-banner-slider-area .pagination-area2 .swiper-wrapper .banner-single-thumb .content .title {
-    font-size: 16px;
+    font-size: 13px;
     line-height: 24px;
     font-family: var(--font-primary);
     font-weight: 600;
@@ -36963,9 +36964,7 @@ edit .quantity-edit button {
     background: rgba(255, 112, 41, 0.05);
 }
 
-.tmp-service-area.area-3 {
-    background: #F6F6F6;
-}
+
 
 .tmp-service-area.area-3 .section-title-area-4 .right-side-text {
     max-width: 561px;
@@ -37019,7 +37018,7 @@ edit .quantity-edit button {
 }
 
 .tmp-service-area.area-3 .slider-inner .slider-button .swiper-btn:hover span {
-    background: var(--color-primary-2);
+    /* background: var(--color-primary-2); */
     color: var(--color-white);
 }
 
@@ -52499,7 +52498,7 @@ ul.mega-menu-item.parent-nav {
     background: rgba(255, 112, 41, 0.19);
 }
 
-.mouse-cursor {
+/* .mouse-cursor {
     position: fixed;
     left: 0;
     top: 0;
@@ -52549,7 +52548,7 @@ ul.mega-menu-item.parent-nav {
 
 .cursor-outer.cursor-hover {
     opacity: 0;
-}
+} */
 
 .main-wrapper[data-magic-cursor=hide] .mouse-cursor {
     display: none;
@@ -55253,3 +55252,148 @@ ul.mega-menu-item.parent-nav {
     color: white;
     background-color: var(--primary-700);
 }
+
+.heading-shadow {
+	text-shadow: 1px 2px 2px rgba(0, 0, 0, 0.8);
+}
+
+.border-orange {
+	border: 1px solid #FF5E14;
+}
+
+.management-bg-1 {
+    background-color: #9abbdb !important;
+}
+
+.management-bg-2 {
+    background-color: #b3cce4 !important;
+}
+
+.management-bg-3 {
+    background-color: #ccdded !important;
+}
+
+.grad-1 {
+    background: #EAEAEA;
+    background: linear-gradient(90deg, rgba(234, 234, 234, 1) 0%, rgba(255, 255, 255, 1) 100%);
+}
+
+/* Executive Director Card */
+.director-card {
+    border: none;
+    border-radius: 20px;
+    background: #ffffff;
+    box-shadow: 0 10px 30px rgba(15, 37, 55, 0.06);
+    transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+    overflow: hidden;
+    position: relative;
+}
+
+.director-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(15, 37, 55, 0.12);
+}
+
+/* Top Decorative Accent Bar */
+.director-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 5px;
+    background: linear-gradient(90deg, var(--color-primary), #ff9e5e);
+    z-index: 2;
+}
+
+/* Image Frame */
+.director-img-wrapper {
+    position: relative;
+    padding: 24px 24px 0 24px;
+}
+
+.director-img-box {
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+    background: linear-gradient(145deg, #f8fafc, #e2e8f0);
+    aspect-ratio: 4 / 4.2;
+}
+
+.director-img-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    transition: transform 0.5s ease;
+}
+
+.director-card:hover .director-img-box img {
+    transform: scale(1.04);
+}
+
+/* Floating Magnifying Glass Button */
+.view-profile-btn {
+    position: absolute;
+    bottom: 12px;
+    right: 12px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--color-primary);
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(255, 102, 0, 0.35);
+    text-decoration: none;
+    transition: all 0.25s ease;
+}
+
+.view-profile-btn:hover {
+    background: #e05500;
+    color: #ffffff;
+    transform: scale(1.08);
+}
+
+/* Typography & Role Pill */
+.role-badge {
+    display: inline-block;
+    background-color: var(--orange-soft);
+    color: var(--color-primary);
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    margin-top: 5px;
+    border-radius: 50px;
+}
+
+.director-name {
+    color: var(--color-primary);
+    font-weight: 700;
+    font-size: 1.25rem;
+    line-height: 1.3;
+    margin-top: 10px;
+    margin-bottom: 6px;
+}
+
+.profile-link {
+    font-weight: 600;
+    color: #64748b;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    transition: color 0.2s ease;
+}
+
+.profile-link:hover {
+    color: var(--color-primary);
+}
+.border-b-orange {
+    border-bottom: 1px solid; border-color: var(--color-primary)
+}
+.h2-title{
+        font-size: 20px
+    }

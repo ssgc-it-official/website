@@ -5,10 +5,23 @@ use Livewire\Attributes\Computed;
 use Livewire\Component;
 
 new class extends Component {
+    public string $search = '';
+
     #[Computed]
     public function slides()
     {
-        return HeroSlide::with('media')->orderBy('sort')->get();
+        $term = trim($this->search);
+
+        return HeroSlide::with('media')
+            ->when($term !== '', function ($query) use ($term) {
+                $query->where(function ($q) use ($term) {
+                    $q->where('key', 'like', "%{$term}%")
+                        ->orWhere('title_line1', 'like', "%{$term}%")
+                        ->orWhere('title_line2', 'like', "%{$term}%");
+                });
+            })
+            ->orderBy('key')
+            ->get();
     }
 
     public function toggleActive(int $id): void
@@ -37,6 +50,9 @@ new class extends Component {
         <flux:callout variant="success" icon="check-circle" :heading="session('success')" />
     @endif
 
+    <flux:input wire:model.live.debounce.300ms="search" icon="magnifying-glass"
+        placeholder="Search by key or title..." class="max-w-sm" clearable />
+
     <flux:table>
         <flux:table.columns>
             <flux:table.column>Image</flux:table.column>
@@ -47,7 +63,7 @@ new class extends Component {
             <flux:table.column></flux:table.column>
         </flux:table.columns>
         <flux:table.rows>
-            @foreach ($this->slides as $slide)
+            @forelse ($this->slides as $slide)
             <flux:table.row :key="$slide->id">
                 <flux:table.cell>
                     @if ($url = $slide->getFirstMediaUrl('image', 'tablet') ?: $slide->getFirstMediaUrl('image'))
@@ -70,7 +86,11 @@ new class extends Component {
                         wire:confirm="Delete this slide?">Delete</flux:button>
                 </flux:table.cell>
             </flux:table.row>
-            @endforeach
+            @empty
+            <flux:table.row>
+                <flux:table.cell colspan="6">No slides found.</flux:table.cell>
+            </flux:table.row>
+            @endforelse
         </flux:table.rows>
     </flux:table>
 </div>

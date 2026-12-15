@@ -1,5 +1,6 @@
 <div>
-    <x-breadcrumb title="Complaints / Feedback" watermark="Complaints / Feedback"/>
+
+    <x-breadcrumb-with-image title="Complaints / Feedback" :bg="$bg"/>
 
     <div class="bread-crumb-large-area tmp-section-gapBottom pt--80 pt_md--40 pt_sm--40">
         <div class="container">

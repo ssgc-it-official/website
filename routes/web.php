@@ -3,6 +3,7 @@
 use App\Http\Controllers\HomeController;
 use App\Livewire\Web\AnnualProcurementPlan202627;
 use App\Livewire\Web\AnnualProgressOnBusinessPlan;
+use App\Livewire\Web\BillPaymentOptions;
 use App\Livewire\Web\BlacklistedFirms;
 use App\Livewire\Web\BlacklistingMechanism;
 use App\Livewire\Web\BoardOfDirectors;
@@ -24,7 +25,9 @@ use App\Livewire\Web\ConsumerServiceManual;
 use App\Livewire\Web\ContactForInvestmentAssistance;
 use App\Livewire\Web\ConversionOfPhysicalShares;
 use App\Livewire\Web\CoreValues;
+use App\Livewire\Web\CorporateBriefingSessionDec2025;
 use App\Livewire\Web\CustomerFacilitationCenters;
+use App\Livewire\Web\DefaultersList;
 use App\Livewire\Web\DirectorProfile;
 use App\Livewire\Web\DividendMandateForm;
 use App\Livewire\Web\DomesticBillCalculator;
@@ -56,7 +59,9 @@ use App\Livewire\Web\MediaDetail;
 use App\Livewire\Web\MediaList;
 use App\Livewire\Web\MeterPlant;
 use App\Livewire\Web\Mission;
+use App\Livewire\Web\NewGasConnectionApplicationProcessing;
 use App\Livewire\Web\NoticeOf71stAgm;
+use App\Livewire\Web\NoticeOf72ndAgm;
 use App\Livewire\Web\PakistanGasNetworkCode;
 use App\Livewire\Web\PakistanGasNetworkCodeAmend;
 use App\Livewire\Web\ProcessOfGasConnection;
@@ -75,11 +80,13 @@ use App\Livewire\Web\StateOwnedEnterprises;
 use App\Livewire\Web\Tenders;
 use App\Livewire\Web\TenYears;
 use App\Livewire\Web\ThreeQuotationTenders;
+use App\Livewire\Web\UnclaimedDividendAndShares;
 use App\Livewire\Web\Vision;
 use App\Livewire\Web\WhistleBlowingMechanism;
 use App\Models\DocumentSection;
 use Illuminate\Support\Facades\Route;
-
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
 Route::middleware(['auth', 'verified'])->group(function () {
@@ -112,6 +119,8 @@ Route::get('capacity-info-sindh', CapacityInfoSindh::class)->name('capacity-info
 Route::get('capacity-info-karachi', CapacityInfoKarachi::class)->name('capacity-info-karachi');
 Route::get('capacity-info-balochistan', CapacityInfoBalochistan::class)->name('capacity-info-balochistan');
 Route::get('list-of-focal-persons', FocalPersons::class)->name('list-of-focal-persons');
+Route::get('bill-payment-options', BillPaymentOptions::class)->name('bill-payment-options');
+Route::get('defaulters-list', DefaultersList::class)->name('defaulters-list');
 // Route::get('environmental-impact-assessment', EnvironmentalImpactAssessment::class)->name('environmental-impact-assessment');
 // Route::get('web/{slug}', EnvironmentalImpactAssessment::class);
 Route::get('whistle-blowing-mechanism', WhistleBlowingMechanism::class)->name('whistle-blowing-mechanism');
@@ -137,13 +146,15 @@ Route::get('rlng-provisional-price', RlngProvisionalPrice::class)->name('rlng-pr
 Route::get('consumer-service-manual', ConsumerServiceManual::class)->name('consumer-service-manual');
 Route::get('domestic-bill-calculator', DomesticBillCalculator::class)->name('domestic-bill-calculator');
 Route::get('frequently-asked-questions', FrequentlyAskedQuestions::class)->name('frequently-asked-questions');
-
+Route::get('new-gas-connection-application-processing', NewGasConnectionApplicationProcessing::class)->name('new-gas-connection-application-processing');
 // Investors
+Route::get('unclaimed-dividend-and-shares', UnclaimedDividendAndShares::class)->name('unclaimed-dividend-and-shares');
 Route::get('scrutinizer-report-2025', ScrutinizerReport2025::class)->name('scrutinizer-report-2025');
 Route::get('statement-of-corporate-intent', StatementOfCorporateIntent::class)->name('statement-of-corporate-intent');
-Route::get('notice-of-71st-agm', NoticeOf71stAgm::class)->name('notice-of-71st-agm');
+Route::get('notice-of-72nd-agm', NoticeOf72ndAgm::class)->name('notice-of-72nd-agm');
 Route::get('form-of-proxy-71st-agm', FormOfProxy71stAgm::class)->name('form-of-proxy-71st-agm');
 Route::get('draft-minutes-71st-agm', DraftMinutes71stAgm::class)->name('draft-minutes-71st-agm');
+Route::get('corporate-briefing-session-dec-2025', CorporateBriefingSessionDec2025::class)->name('corporate-briefing-session-dec-2025');
 Route::get('consent-for-electronic-transmission', ConsentForElectronicTransmission::class);
 Route::get('contact-for-investment-assistance', ContactForInvestmentAssistance::class);
 Route::get('dividend-mandate-form', DividendMandateForm::class);
@@ -210,6 +221,8 @@ Route::name('admin.')
         Route::livewire('/menus', 'pages::admin.menus.index')->name('menus.index');
         Route::livewire('/menus/create', 'pages::admin.menus.create')->name('menus.create');
         Route::livewire('/menus/{menu}/edit', 'pages::admin.menus.edit')->name('menus.edit');
+
+        Route::livewire('/popup', 'pages::admin.popup.create')->name('popup.index');
     });
 
 Route::get('document-sections/{documentSection:slug}/file', function (DocumentSection $documentSection) {
@@ -237,13 +250,13 @@ Route::livewire('document/{slug}', 'livewire.web.pdf-page')->name('documents.sho
 Route::get('media/{categorySlug}', MediaList::class)->name('media.list');
 Route::get('media/{categorySlug}/{postSlug}', MediaDetail::class)->name('media.show');
 
-Route::get('/php-check', fn() => [
-    'version'    => PHP_VERSION,
-    'sapi'       => PHP_SAPI,
-    'ini_file'   => php_ini_loaded_file(),
-    'extra_ini'  => php_ini_scanned_files(),
-    'gd_loaded'  => extension_loaded('gd'),
-    'ext_dir'    => ini_get('extension_dir'),
+Route::get('/php-check', fn () => [
+    'version' => PHP_VERSION,
+    'sapi' => PHP_SAPI,
+    'ini_file' => php_ini_loaded_file(),
+    'extra_ini' => php_ini_scanned_files(),
+    'gd_loaded' => extension_loaded('gd'),
+    'ext_dir' => ini_get('extension_dir'),
 ]);
 
 Route::livewire('hero-slides', 'pages::hero-slides.index')->name('hero-slides.index');
@@ -257,3 +270,19 @@ Route::livewire('document-sections/{documentSection}/edit', 'pages::document-sec
 Route::livewire('media-posts', 'pages::media-posts.index')->name('media-posts.index');
 Route::livewire('media-posts/create', 'pages::media-posts.form')->name('media-posts.create');
 Route::livewire('media-posts/{mediaPost}/edit', 'pages::media-posts.form')->name('media-posts.edit');
+
+Route::get('/capacity-information', [HomeController::class, 'capacityInformation'])
+    ->name('capacity-information');
+
+// Feedback Form
+Route::livewire('feedback-form', FeedbackForm::class);
+
+Route::get('logout', function (Request $request) {
+    Auth::guard('web')->logout();
+
+    $request->session()->invalidate();
+    $request->session()->regenerateToken();
+
+    return redirect('/');
+})->middleware('auth')->name('logout');
+Route::view('register', 'pages.auth.register');

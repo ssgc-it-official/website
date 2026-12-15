@@ -1,5 +1,5 @@
 <div>
-    <x-breadcrumb title="Important Numbers" watermark="Important Numbers"/>
+    <x-breadcrumb-with-image title="Important Numbers" :bg="$bg"/>
 
     <div class="bread-crumb-large-area tmp-section-gapBottom pt--80 pt_md--40 pt_sm--40">
         <div class="container">
@@ -8,27 +8,6 @@
                     <tbody>
                     <tr>
                         <td class="border-0">
-                            <table class="table">
-                                <tbody>
-                                <tr>
-                                    <td class="text-center border-0">
-                                        <h4>WHATSAPP</h4>
-                                    </td>
-                                </tr>
-                                </tbody>
-                            </table>
-                            <table class="table table-striped mt-5">
-                                <tbody>
-                                <tr>
-                                    <td class="col-6"><strong></strong></td>
-                                    <td class="col-6"><strong>Phone No.</strong></td>
-                                </tr>
-                                <tr>
-                                    <td>Official WhatsApp Number</td>
-                                    <td>0330-3999179 and 0330-3999178</td>
-                                </tr>
-                                </tbody>
-                            </table>
                             <table class="table mt-5">
                                 <tbody>
                                 <tr>

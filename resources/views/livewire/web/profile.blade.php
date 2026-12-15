@@ -44,8 +44,8 @@
                 <div class="col-lg-6 pl--20 pl_md--10 mt_md--20 pl_sm--10 mt_sm--20 pt-5">
                     <div class="thumbnail-breadcrumb-large pt--20 sal-animate pt-5" data-sal="slide-left"
                          data-sal-duration="1000" data-sal-delay="100">
-                        <img src="assets/images/about/about-banner-1.webp" alt="Sui Southern Gas Company - SSGC"
-                             class="pt-5">
+                        <img src="{{ $bg }}" alt="Sui Southern Gas Company - SSGC"
+                             class="border-orange">
                     </div>
                 </div>
             </div>
@@ -54,12 +54,12 @@
                     <div class="large-bread-crumb-left-content p-0">
                         <section class="container my-5 p-0">
                             <!-- Top Highlights Banner -->
-                            <div class="rounded-4 mb-5 border shadow py-1" style="background-color: #fbf7f4;">
+                            <div class="rounded-4 mb-5 border shadow py-4" style="background-color: #fbf7f4;">
                                 <div class="row g-4">
 
                                     <!-- Feature 1: Extensive Network -->
                                     <div class="col-12 col-md-6 col-lg-3 border-end">
-                                        <div class="d-flex align-items-start gap-3">
+                                        <div class="d-flex align-items-start gap-3 px-3">
                                             <div
                                                 class="rounded-circle border d-flex align-items-center justify-content-center flex-shrink-0"
                                                 style="width: 52px; height: 52px; border-color: #e67e36 !important; color: #e67e36;">
@@ -78,7 +78,7 @@
 
                                     <!-- Feature 2: Serving Millions -->
                                     <div class="col-12 col-md-6 col-lg-3 border-end">
-                                        <div class="d-flex align-items-start gap-3">
+                                        <div class="d-flex align-items-start gap-3 px-3">
                                             <div
                                                 class="rounded-circle border d-flex align-items-center justify-content-center flex-shrink-0"
                                                 style="width: 52px; height: 52px; border-color: #e67e36 !important; color: #e67e36;">
@@ -97,7 +97,7 @@
 
                                     <!-- Feature 3: Domestic Gas Meters -->
                                     <div class="col-12 col-md-6 col-lg-3 border-end">
-                                        <div class="d-flex align-items-start gap-3">
+                                        <div class="d-flex align-items-start gap-3 px-3">
                                             <div
                                                 class="rounded-circle border d-flex align-items-center justify-content-center flex-shrink-0"
                                                 style="width: 52px; height: 52px; border-color: #e67e36 !important; color: #e67e36;">
@@ -116,7 +116,7 @@
 
                                     <!-- Feature 4: Customer Support -->
                                     <div class="col-12 col-md-6 col-lg-3">
-                                        <div class="d-flex align-items-start gap-3">
+                                        <div class="d-flex align-items-start gap-3 px-3">
                                             <div
                                                 class="rounded-circle border d-flex align-items-center justify-content-center flex-shrink-0"
                                                 style="width: 52px; height: 52px; border-color: #e67e36 !important; color: #e67e36;">

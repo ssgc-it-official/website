@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Web;
 
+use App\Models\HeroSlide;
 use App\Models\MenuItem;
 use App\Models\Gm;
 use Illuminate\Contracts\View\Factory;
@@ -21,7 +22,17 @@ class GeneralManagers extends Component
 
         $gms = Gm::all();
 
-        return view('livewire.web.general-managers', compact('title', 'gms'))
+        // Banner image
+        $banner = HeroSlide::with('media')
+            ->where('is_active', true)->where('key', 'gms')
+            ->first();
+
+        $bg = $banner?->getFirstMediaUrl('image', 'desktop')
+            ?: $banner?->getFirstMediaUrl('image')
+                ?: asset('assets/images/banner/default.webp');
+
+
+        return view('livewire.web.general-managers', compact('title', 'gms', 'bg'))
             ->layout('layouts.template-1', compact('navItems', 'title'));
     }
 }

@@ -1,6 +1,5 @@
 <div>
-    <x-breadcrumb title="Contact for Investment Assistance / Grievances"
-                  watermark="Contact for Investment Assistance / Grievances"/>
+    <x-breadcrumb-with-image title="Contact for Investment Assistance / Grievances" :bg="$bg"/>
 
     <!-- Working Process Area Start -->
     <section class="tmp-working-process-area3 tmp-section-gap pt-5">

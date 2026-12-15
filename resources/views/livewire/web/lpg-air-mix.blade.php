@@ -1,14 +1,14 @@
 <div>
-    <x-breadcrumb-with-image title="LPG Air Mix"/>
+    <x-breadcrumb-with-image title="LPG Air Mix" :bg="$bg"/>
 
     <!-- Working Process Area Start -->
     <section class="tmp-working-process-area3 tmp-section-gap pt-5">
         <div class="container-3 pt-5">
             <div class="section-inner pt-5">
                 <div class="row justify-content-center g-5 pt-5">
-                    <h3>Sale Prices and Minimum Charges for Air Mix LPG Supplied Through SSGC Distribution Network
+                    <h4>Sale Prices and Minimum Charges for Air Mix LPG Supplied Through SSGC Distribution Network
                         Effective September 1, 2015, based on prevalent natural gas consumers prices vide OGRA’s
-                        notification dated September 1, 2015 in accordance with Government decision</h3>
+                        notification dated September 1, 2015 in accordance with Government decision</h4>
 
                     <table class="table table-striped">
                         <tbody>

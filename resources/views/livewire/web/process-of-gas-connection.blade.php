@@ -1,6 +1,5 @@
 <div>
-    <x-breadcrumb title="Process of Gas Connection (Domestic/ Commercial/ Industrial)"
-                  watermark="Process of Gas Connection"/>
+    <x-breadcrumb-with-image title="Process of Gas Connection (Domestic/ Commercial/ Industrial)" :bg="$bg"/>
 
     <x-pdf href="#" :title="$title"/>
 </div>

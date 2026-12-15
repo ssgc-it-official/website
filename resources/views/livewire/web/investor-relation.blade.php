@@ -1,5 +1,5 @@
 <div>
-    <x-breadcrumb title="Investor Relation" watermark="Investor Relation"/>
+    <x-breadcrumb-with-image title="Investor Relation" :bg="$bg"/>
 
     <div class="bread-crumb-large-area tmp-section-gapBottom pt--80 pt_md--40 pt_sm--40">
         <div class="container">

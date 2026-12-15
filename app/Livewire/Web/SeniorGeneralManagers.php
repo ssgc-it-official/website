@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Web;
 
+use App\Models\HeroSlide;
 use App\Models\MenuItem;
 use App\Models\Sgm;
 use Illuminate\Contracts\View\Factory;
@@ -21,7 +22,17 @@ class SeniorGeneralManagers extends Component
 
         $sgms = Sgm::all();
 
-        return view('livewire.web.senior-general-managers', compact('title', 'sgms'))
+        // Banner image
+        $banner = HeroSlide::with('media')
+            ->where('is_active', true)->where('key', 'sgms')
+            ->first();
+
+        $bg = $banner?->getFirstMediaUrl('image', 'desktop')
+            ?: $banner?->getFirstMediaUrl('image')
+                ?: asset('assets/images/banner/default.webp');
+
+
+        return view('livewire.web.senior-general-managers', compact('title', 'sgms', 'bg', 'title'))
             ->layout('layouts.template-1', compact('navItems', 'title'));
     }
 }
